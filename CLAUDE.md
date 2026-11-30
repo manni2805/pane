@@ -83,7 +83,7 @@ Building blocks: **Tokens → Styles → Components**, with **i18n** and **Icons
 - The same applies to **push, creating a PR, merge, tag and release**, and to any `gh` command that changes repository settings.
 - `.claude/settings.json` enforces this technically with `ask` rules. Never bypass them (no `git -C … commit`, no wrappers, no aliases).
 - This rule holds until the owner explicitly relaxes it. Approved exceptions are listed here:
-  - _(none yet)_
+  - **Commits on work branches** (`feature/*`, `release/*`, `hotfix/*`) may be made without prior approval (granted 2026-11-30). Commits still follow rules 2 and 6 and are listed in the report to the owner. Push, PRs, merges, tags, releases and repository settings still need his approval.
 
 ### 4. Pinned versions everywhere
 - `package.json`: exact versions only – no `^`, `~` or ranges. `.npmrc` has `save-exact=true` and `engine-strict=true`.
