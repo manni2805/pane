@@ -1,0 +1,61 @@
+# Development
+
+How to set up and work on the `pane` repository. For the rules of collaboration see [CONTRIBUTING.md](../CONTRIBUTING.md); for the agent working agreement see [CLAUDE.md](../CLAUDE.md).
+
+## Requirements
+
+| Tool | Version | Source of truth |
+|---|---|---|
+| Node.js | 26.13.1 (LTS) | `.nvmrc`, `engines.node` in `package.json` |
+| pnpm | exact version | `packageManager` in `package.json` |
+| Git | current release | – |
+| GitHub CLI (`gh`) | current release | – |
+| Docker | current release | needed for visual tests only |
+| D2 | pinned, downloaded automatically | `tools/d2.lock.json` |
+
+### Windows (PowerShell, nvm-windows)
+
+```powershell
+nvm install 26.13.1
+nvm use 26.13.1
+npm install -g pnpm@<version from packageManager>
+```
+
+- With nvm-windows, global npm packages belong to one Node version: after switching Node, install pnpm again.
+- Corepack is not used (it is no longer bundled from Node 25 on).
+- The repository uses LF line endings everywhere (`.gitattributes`); your global `core.autocrlf` setting does not matter for this repository.
+- In Windows PowerShell 5.1, pass multi-line commit messages with `git commit -F <file>`.
+
+### Linux / macOS
+
+Use any Node version manager that reads `.nvmrc`, then install pnpm with npm as above.
+
+## Everyday commands
+
+| Command | Purpose |
+|---|---|
+| `pnpm install --frozen-lockfile` | install exactly the locked dependencies |
+| `pnpm lint` / `pnpm format` | check / fix lint and formatting |
+| `pnpm test` | unit tests (library and tooling) |
+| `pnpm build` | build the library |
+| `pnpm check:pinning` | verify that every version is pinned |
+
+Further commands (tokens, Storybook, visual tests, diagrams) are documented here as they are added.
+
+## Scripts must be cross-platform
+
+Development happens on Windows and CI runs on Linux. Scripts in `package.json` call Node scripts in `tools/` – no bash-only syntax (`rm -rf`, `&&` chains with POSIX tools, `$VAR`).
+
+## Working with Claude Code
+
+The repository ships shared Claude Code configuration in `.claude/`:
+
+| Path | Content |
+|---|---|
+| `CLAUDE.md` | project context, rules 1–11, Definition of Done |
+| `.claude/settings.json` | permission rules: allowed read and check commands; commit, push, merge, tag, PR and release commands ask first; destructive commands are denied |
+| `.claude/hooks/format.mjs` | formats every file Claude edits with Prettier |
+| `.claude/skills/` | `new-component-tdd`, `prepare-commit`, `feature-pr`, `release-start`, `release-finish`, `hotfix`, `pane-conformance`, `check-pinning` |
+| `.claude/agents/pr-reviewer.md` | read-only reviewer run before every PR |
+
+Personal settings go into `.claude/settings.local.json`, which is ignored by Git.
