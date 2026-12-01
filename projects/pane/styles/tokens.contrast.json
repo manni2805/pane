@@ -1,0 +1,83 @@
+{
+  "$comment": "Contrast pairs required by docs/explanation/brand-book.md, checked in light and dark by tools/tokens/contrast.spec.mjs (WCAG 2.2 contrast ratio). Every foreground is checked against every background of its pair. Glass fills are translucent and the soft data colours are deliberately below 3:1 (brand book, Charts); neither is checked here.",
+  "pairs": [
+    {
+      "foreground": ["ink", "ink-muted", "ink-subtle"],
+      "background": ["bg", "surface", "surface-2"],
+      "min": 4.5,
+      "source": "Colour: text, secondary text and placeholders meet 4.5:1 on bg, surface and surface-2"
+    },
+    {
+      "foreground": ["outline"],
+      "background": ["bg", "surface", "surface-2"],
+      "min": 3,
+      "source": "Colour: borders of controls at least 3:1"
+    },
+    {
+      "foreground": ["focus", "accent-petrol", "accent-blue", "accent-violet", "accent-berry"],
+      "background": ["bg", "surface", "surface-2"],
+      "min": 3,
+      "source": "Focus and states: the focus ring (the accent of each variant) at least 3:1 on all surfaces"
+    },
+    {
+      "foreground": ["on-accent"],
+      "background": ["accent", "accent-petrol"],
+      "min": 4.5,
+      "source": "Colour: text on accent is always on-accent"
+    },
+    {
+      "foreground": ["on-accent-blue"],
+      "background": ["accent-blue"],
+      "min": 4.5,
+      "source": "Colour: text on accent is always on-accent (blue)"
+    },
+    {
+      "foreground": ["on-accent-violet"],
+      "background": ["accent-violet"],
+      "min": 4.5,
+      "source": "Colour: text on accent is always on-accent (violet)"
+    },
+    {
+      "foreground": ["on-accent-berry"],
+      "background": ["accent-berry"],
+      "min": 4.5,
+      "source": "Colour: text on accent is always on-accent (berry)"
+    },
+    {
+      "foreground": ["ink", "accent", "accent-petrol"],
+      "background": ["accent-tint"],
+      "min": 4.5,
+      "source": "Colour: on accent-tint only ink and accent are used"
+    },
+    {
+      "foreground": ["ink", "accent-blue"],
+      "background": ["accent-tint-blue"],
+      "min": 4.5,
+      "source": "Colour: on accent-tint only ink and accent are used (blue)"
+    },
+    {
+      "foreground": ["ink", "accent-violet"],
+      "background": ["accent-tint-violet"],
+      "min": 4.5,
+      "source": "Colour: on accent-tint only ink and accent are used (violet)"
+    },
+    {
+      "foreground": ["ink", "accent-berry"],
+      "background": ["accent-tint-berry"],
+      "min": 4.5,
+      "source": "Colour: on accent-tint only ink and accent are used (berry)"
+    },
+    {
+      "foreground": ["success", "warning", "danger"],
+      "background": ["bg", "surface"],
+      "min": 4.5,
+      "source": "Colour: status colours are used as text and icon colours (danger is the text of destructive buttons)"
+    },
+    {
+      "foreground": ["data-teal", "data-orange", "data-violet", "data-magenta", "data-blue", "data-gold"],
+      "background": ["bg", "surface"],
+      "min": 3,
+      "source": "Charts: the default data colours meet the 3:1 WCAG requires for graphics"
+    }
+  ]
+}
