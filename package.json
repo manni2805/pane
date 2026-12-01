@@ -23,6 +23,8 @@
     "test:lib": "ng test pane --watch=false",
     "test:tools": "vitest run --config vitest.tools.config.mjs",
     "check:pinning": "node tools/check-pinning.mjs",
+    "tokens:build": "node tools/tokens/generate.mjs",
+    "tokens:check": "node tools/tokens/generate.mjs --check",
     "prepare": "lefthook install",
     "lint:commits": "commitlint --from origin/develop --to HEAD --verbose",
     "docs:diagrams": "node tools/render-diagrams.mjs",
