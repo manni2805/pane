@@ -41,7 +41,10 @@ Use any Node version manager that reads `.nvmrc`, then install pnpm with npm as 
 | `pnpm check:pinning` | verify that every version is pinned (`tools/check-pinning.mjs`) |
 | `pnpm lint:commits` | check the commits of the current branch against `origin/develop` with commitlint |
 
-Further commands (tokens, Storybook, visual tests, diagrams) are documented here as they are added.
+| `pnpm docs:diagrams` | render every `docs/diagrams/**/*.d2` to SVG with D2 and TALA |
+| `pnpm docs:diagrams:check` | re-render into a temporary folder and fail if a committed SVG differs |
+
+Further commands (tokens, Storybook, visual tests) are documented here as they are added.
 
 ## Workspace layout
 
@@ -76,6 +79,7 @@ Never skip the hooks (`--no-verify`); fix the finding instead.
 |---|---|
 | Install (frozen lockfile) | `pnpm install --frozen-lockfile` with Node from `.nvmrc` and pnpm from `packageManager` |
 | Pinning check | `node tools/check-pinning.mjs` |
+| Diagrams up to date | `pnpm docs:diagrams:check` |
 | Commit messages | commitlint over the commits of the pull request |
 | Lint | `pnpm lint` |
 | Test | `pnpm test` |
@@ -85,6 +89,14 @@ Never skip the hooks (`--no-verify`); fix the finding instead.
 - The shared setup steps live in `.github/actions/setup`.
 - Actions are pinned by commit SHA with the release in a comment. To update one, wait for the Dependabot PR – or, if needed by hand, look up the commit of the release tag and update SHA and comment together.
 - Dependabot (`.github/dependabot.yml`) opens weekly PRs for npm packages and actions into `develop`, after a cooldown of 7 days.
+
+## Diagrams
+
+- Diagrams are D2 files in `docs/diagrams/`; each imports the shared style with `...@_style` (`_style.d2`: theme, Pane colours, classes `block`, `focus`, `external`, `actor`, `file`, `group`, `flow`, `later`). Do not style single diagrams.
+- `pnpm docs:diagrams` renders them with **D2 0.10.1** and the TALA layout engine, a fixed seed and the Geist fonts. Commit the SVG together with the `.d2` file.
+- D2 is not installed globally: `tools/d2.mjs` downloads the release asset for your platform into `.tools/` and verifies its SHA-256 from `tools/d2.lock.json` before extracting. `node tools/d2.mjs <args>` runs the pinned binary directly.
+- Updating D2: change the version and **all** checksums in `tools/d2.lock.json` (from the release's `SHA256SUMS`), re-render, commit everything in one pull request ([ADR-0007](adr/0007-d2-with-tala-pinned-binary.md)).
+- Avoid D2 keywords as names (`steps`, `layers`, `scenarios`) and HTML-like text such as `<html>` in labels or tooltips.
 
 ## Scripts must be cross-platform
 

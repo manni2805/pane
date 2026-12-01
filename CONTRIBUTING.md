@@ -50,4 +50,34 @@ while loading.
 - Fill in the PR template checklist: tests, Pane conformance, docs, diagrams, changelog, breaking change, pinned versions.
 - CI must be green.
 
-More on tests, docs, diagrams and releases follows in this guide as the tooling lands.
+## Tests (TDD)
+
+- New behaviour is written **test-first** (red → green → refactor): inputs and outputs, two-way binding and forms, keyboard, ARIA, focus, disabled and loading states, German and English texts and formats.
+- Every commit is green: run `pnpm lint`, `pnpm test` and `pnpm build` before committing.
+- Appearance is checked with Storybook stories, screenshot tests and axe – they serve acceptance, not as drivers.
+
+## Documentation
+
+Docs are updated **in the same pull request** as the code ([docs/README.md](docs/README.md)):
+
+- user docs after Diátaxis: `docs/tutorials/`, `docs/how-to/`, `docs/reference/`, `docs/explanation/`;
+- architecture after arc42 in `docs/architecture/`;
+- every non-obvious decision as an ADR in `docs/adr/` ([template](docs/adr/template.md));
+- `CHANGELOG.md` → `Unreleased`;
+- a migration guide `docs/migration/vX.md` for every new major version.
+
+## Diagrams
+
+Diagrams are D2 files in `docs/diagrams/` that import `_style.d2`. Run `pnpm docs:diagrams` and commit the SVG next to the source; CI fails if they differ. Details: [docs/development.md](docs/development.md#diagrams).
+
+## Releases
+
+Releases follow Git Flow and Semantic Versioning ([policy](docs/policies/versioning-and-deprecation.md)):
+
+1. branch `release/x.y.z` from `develop`;
+2. bump the version and move the `Unreleased` changelog entries into the release section;
+3. pull request into `main`;
+4. tag `vX.Y.Z` on `main` and publish the GitHub release;
+5. back-merge `main` into `develop` through a pull request.
+
+Hotfixes work the same way from `main` with `hotfix/x.y.z`.
