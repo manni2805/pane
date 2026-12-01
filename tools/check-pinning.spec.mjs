@@ -1,13 +1,61 @@
-import { describe, expect, it } from 'vitest';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
 import {
   checkDependencies,
   checkEngines,
   checkImages,
   checkPackageManager,
+  checkRepository,
   checkToolLock,
   checkWorkflow,
   isExactVersion,
 } from './check-pinning.mjs';
+
+describe('checkRepository', () => {
+  let root;
+  const write = (file, content) => {
+    mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+    writeFileSync(path.join(root, file), content);
+  };
+  const pinnedRepo = () => {
+    root = mkdtempSync(path.join(tmpdir(), 'pinning-'));
+    write(
+      'package.json',
+      JSON.stringify({ packageManager: 'pnpm@12.23.0', engines: { node: '26.13.1' } }),
+    );
+    write('.nvmrc', '26.13.1\n');
+  };
+
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  it('passes a fully pinned repository', () => {
+    pinnedRepo();
+    expect(checkRepository(root)).toEqual([]);
+  });
+
+  it('checks composite actions under .github/actions', () => {
+    pinnedRepo();
+    write(
+      '.github/actions/setup/action.yml',
+      'runs:\n  steps:\n    - uses: actions/setup-node@v7\n',
+    );
+    expect(checkRepository(root)).toEqual([
+      '.github/actions/setup/action.yml:3: action "actions/setup-node@v7" is not pinned to a commit SHA',
+    ]);
+  });
+
+  it('checks workflows and library packages', () => {
+    pinnedRepo();
+    write('.github/workflows/ci.yml', 'steps:\n  - uses: actions/checkout@v7\n');
+    write('projects/lib/package.json', JSON.stringify({ dependencies: { x: '^1.0.0' } }));
+    expect(checkRepository(root)).toEqual([
+      'projects/lib/package.json: dependencies.x is "^1.0.0" – use an exact version',
+      '.github/workflows/ci.yml:2: action "actions/checkout@v7" is not pinned to a commit SHA',
+    ]);
+  });
+});
 
 describe('isExactVersion', () => {
   it.each(['1.2.3', '22.3.0', '0.0.1', '1.0.0-rc.1', '1.0.0+build.5', 'npm:other@1.2.3'])(

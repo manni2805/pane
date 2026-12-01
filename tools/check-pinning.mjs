@@ -162,9 +162,19 @@ export function checkRepository(root) {
     }
   }
 
-  for (const file of listFiles(path.join(root, '.github', 'workflows'), (n) =>
-    /\.ya?ml$/.test(n),
-  )) {
+  const isYaml = (name) => /\.ya?ml$/.test(name);
+  const actionsDir = path.join(root, '.github', 'actions');
+  const compositeActions = existsSync(actionsDir)
+    ? readdirSync(actionsDir, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .flatMap((entry) =>
+          listFiles(path.join(actionsDir, entry.name), (n) => /^action\.ya?ml$/.test(n)),
+        )
+    : [];
+  for (const file of [
+    ...listFiles(path.join(root, '.github', 'workflows'), isYaml),
+    ...compositeActions,
+  ]) {
     const text = readFileSync(file, 'utf8');
     findings.push(...checkWorkflow(text, rel(file)), ...checkImages(text, rel(file)));
   }
