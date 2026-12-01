@@ -1,0 +1,37 @@
+name: Component request
+description: Ask for a component to be ported from the specification, or propose a new one.
+labels: [component]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of request
+      options:
+        - Port a component that exists in the Pane specification
+        - Propose a component that the specification does not have yet
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Component
+      placeholder: 'DateField, Sheet, …'
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: Which app needs it, on which screen, and how often?
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Expected API
+      description: Inputs, outputs, slots, keyboard behaviour – or a link to docs/reference/components/<Name>.md.
+  - type: textarea
+    id: accessibility
+    attributes:
+      label: Accessibility
+      description: Which ARIA pattern or native element fits? Anything special for screen readers or keyboard?

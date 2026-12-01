@@ -21,5 +21,7 @@ The package version is independent of the version of the Pane specification it i
 - GitHub Actions CI (install, pinning, commit messages, lint, test, build) and Dependabot for npm and actions.
 - Diagrams as code: D2 0.10.1 with TALA, pinned by checksum and downloaded on demand; shared style in Pane colours with Geist; `pnpm docs:diagrams` and a CI check for stale SVGs; diagrams for context, building blocks, token pipeline and Git Flow.
 - Documentation: Diátaxis structure (getting started, how-to guides for theming, accent colour, language, icons and forms), lean arc42 architecture, ADRs 0001–0010, policies for versioning and deprecation, browser support and accessibility, migration guide folder.
+- Community files: code of conduct (Contributor Covenant 3.0), security policy, support page, issue forms (bug, feature, component), pull request template with the Definition of Done, CODEOWNERS.
+- Checklist of the GitHub repository settings (`docs/github-settings.md`) with the ruleset for `main` and `develop` as JSON.
 
 [Unreleased]: https://github.com/manni2805/pane/commits/develop

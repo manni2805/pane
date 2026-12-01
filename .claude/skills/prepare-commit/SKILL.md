@@ -26,5 +26,5 @@ Rules: CLAUDE.md rules 2, 3, 6, 8 and 9.
    - `scope`: the component (kebab case) or area: `tokens`, `styles`, `icons`, `i18n`, `storybook`, `ci`, `deps`, `docs`, `claude`, `tools`, `release`.
    - Breaking for Pane: renamed/removed tokens, CSS classes, inputs, outputs or slots; changed defaults or markup. See `docs/policies/versioning-and-deprecation.md`.
 5. **Validate** the message: `pnpm exec commitlint --edit <file>` (once commitlint is installed).
-6. **Approval.** Unless an exception in CLAUDE.md rule 3 applies, show the owner (in German) the full message, the `--stat` output and a short explanation, then wait for his OK.
+6. **Approval.** Unless an exception in CLAUDE.md rule 3 applies, show the owner (in German) the full message, the `--stat` output and a short explanation, then wait for their OK.
 7. **Commit** with `git commit -F <file>` (never an inline multi-line `-m` on Windows PowerShell). Verify that the author email is the noreply address (`git log -1 --format=%ae`) and that the `Co-Authored-By` trailer is present.
