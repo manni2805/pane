@@ -35,12 +35,38 @@ Use any Node version manager that reads `.nvmrc`, then install pnpm with npm as 
 | Command | Purpose |
 |---|---|
 | `pnpm install --frozen-lockfile` | install exactly the locked dependencies |
-| `pnpm lint` / `pnpm format` | check / fix lint and formatting |
-| `pnpm test` | unit tests (library and tooling) |
-| `pnpm build` | build the library |
-| `pnpm check:pinning` | verify that every version is pinned |
+| `pnpm lint` / `pnpm format` | check (ESLint + Prettier) / fix formatting |
+| `pnpm test` | all unit tests: `test:lib` (library, Vitest through `ng test`) and `test:tools` (Node scripts in `tools/`) |
+| `pnpm build` | build the library into `dist/pane` |
+| `pnpm check:pinning` | verify that every version is pinned (`tools/check-pinning.mjs`) |
+| `pnpm lint:commits` | check the commits of the current branch against `origin/develop` with commitlint |
 
 Further commands (tokens, Storybook, visual tests, diagrams) are documented here as they are added.
+
+## Workspace layout
+
+| Path | Content |
+|---|---|
+| `angular.json` | one library project `pane` (prefix `pn`), built by `@angular/build:library`, tested by `@angular/build:unit-test` |
+| `projects/pane/` | the package `@manni2805/pane`; `src/public-api.ts` lists every export |
+| `tools/` | cross-platform Node scripts and their tests (`*.spec.mjs`, run by `vitest.tools.config.mjs`) |
+| `tsconfig.json` | strict compiler settings for the whole workspace (`strict`, `noUncheckedIndexedAccess`, `strictTemplates`) |
+
+## Dependencies and pinning
+
+- Add dependencies **without** a range on the command line: `pnpm add -D <name>`. pnpm then saves the exact version (`saveExact`). With `pnpm add -D <name>@^1` it would keep the range.
+- `minimumReleaseAge` in `pnpm-workspace.yaml` makes pnpm ignore versions younger than 7 days.
+- Install scripts of dependencies are disabled (`allowBuilds`); allow one only with a reason.
+- Run `pnpm check:pinning` before committing dependency changes.
+
+## Git hooks
+
+`pnpm install` installs the hooks of [lefthook](https://lefthook.dev) (`lefthook.yml`):
+
+- `commit-msg`: commitlint – Conventional Commits with a body of at least 20 characters.
+- `pre-commit`: Prettier and ESLint on the staged files.
+
+Never skip the hooks (`--no-verify`); fix the finding instead.
 
 ## Scripts must be cross-platform
 
