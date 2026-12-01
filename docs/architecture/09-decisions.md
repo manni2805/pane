@@ -1,0 +1,9 @@
+# 9 Architecture decisions
+
+All decisions are recorded as ADRs in [`docs/adr/`](../adr/README.md). The most important ones for the architecture:
+
+- [ADR-0003](../adr/0003-package-version-independent-of-specification.md) – package version `0.x`, independent of specification 3.17.1
+- [ADR-0004](../adr/0004-pin-exact-versions.md) – exact versions and minimum release age
+- [ADR-0005](../adr/0005-vitest-as-unit-test-runner.md) – Vitest as unit test runner
+- [ADR-0007](../adr/0007-d2-with-tala-pinned-binary.md) – diagrams with D2 and TALA
+- [ADR-0009](../adr/0009-angular-library-builder.md) – `@angular/build:library` instead of ng-packagr
