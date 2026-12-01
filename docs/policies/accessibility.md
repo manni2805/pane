@@ -10,7 +10,7 @@ Documented exception: the soft chart palette (`data-palette="soft"`) is below 3:
 
 | Check | When | Tool |
 |---|---|---|
-| Contrast of the defined token pairs (text 4.5:1, borders and focus 3:1) | every change to `tokens.json` | unit test in CI |
+| Contrast of the token pairs in `projects/pane/styles/tokens.contrast.json` (text 4.5:1; borders, focus and data colours 3:1; light and dark, all four accents) | every change to `tokens.json` | unit test in CI (`tools/tokens/contrast.spec.mjs`) |
 | Keyboard, focus and ARIA behaviour | written before each component | Vitest unit tests |
 | Automated rules (axe) on every story | every pull request | Playwright + axe-core in CI; violations fail the build |
 | Visual states (focus ring, disabled, error) | every pull request with UI changes | Storybook and screenshot tests |
