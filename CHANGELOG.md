@@ -13,5 +13,10 @@ The package version is independent of the version of the Pane specification it i
 - Repository bootstrap: Apache-2.0 license, NOTICE, line ending and editor settings, pinned Node.js version.
 - Claude Code setup: `CLAUDE.md` working agreement, permission rules and format hook, project skills, read-only PR reviewer agent.
 - Contributing guide and development documentation.
+- Angular 22 workspace with the library `@manni2805/pane` (prefix `pn`), strict TypeScript and template checks, Vitest unit tests.
+- `PANE_SPEC_VERSION`: the version of the Pane specification the package implements (3.17.1).
+- ESLint (angular-eslint, typescript-eslint) and Prettier.
+- Pinning check `pnpm check:pinning` for dependencies, Node and pnpm versions, GitHub Actions, container images and tool checksums.
+- Git hooks with lefthook: commitlint (body required) and Prettier/ESLint on staged files.
 
 [Unreleased]: https://github.com/manni2805/pane/commits/develop

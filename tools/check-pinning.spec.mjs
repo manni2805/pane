@@ -1,0 +1,191 @@
+import { describe, expect, it } from 'vitest';
+import {
+  checkDependencies,
+  checkEngines,
+  checkImages,
+  checkPackageManager,
+  checkToolLock,
+  checkWorkflow,
+  isExactVersion,
+} from './check-pinning.mjs';
+
+describe('isExactVersion', () => {
+  it.each(['1.2.3', '22.3.0', '0.0.1', '1.0.0-rc.1', '1.0.0+build.5', 'npm:other@1.2.3'])(
+    'accepts %s',
+    (spec) => expect(isExactVersion(spec)).toBe(true),
+  );
+
+  it.each([
+    '^1.2.3',
+    '~1.2.3',
+    '>=1.2.3',
+    '<2',
+    '1.2',
+    '1.x',
+    '*',
+    'latest',
+    'next',
+    '1.2.3 || 2.0.0',
+    '1.2.3 - 2.0.0',
+    'github:owner/repo',
+    'https://example.com/pkg.tgz',
+    'npm:other@^1.2.3',
+  ])('rejects %s', (spec) => expect(isExactVersion(spec)).toBe(false));
+});
+
+describe('checkDependencies', () => {
+  it('reports ranges in every dependency section with file and name', () => {
+    const pkg = {
+      dependencies: { a: '1.0.0', b: '^1.0.0' },
+      devDependencies: { c: '~2.0.0' },
+      optionalDependencies: { d: 'latest' },
+    };
+    expect(checkDependencies(pkg, 'package.json')).toEqual([
+      'package.json: dependencies.b is "^1.0.0" – use an exact version',
+      'package.json: devDependencies.c is "~2.0.0" – use an exact version',
+      'package.json: optionalDependencies.d is "latest" – use an exact version',
+    ]);
+  });
+
+  it('allows peer dependency ranges only when the package is a published library', () => {
+    const pkg = { peerDependencies: { '@angular/core': '>=22.0.0 <23.0.0' } };
+    expect(checkDependencies(pkg, 'lib/package.json', { allowPeerRanges: true })).toEqual([]);
+    expect(checkDependencies(pkg, 'package.json')).toEqual([
+      'package.json: peerDependencies.@angular/core is ">=22.0.0 <23.0.0" – use an exact version',
+    ]);
+  });
+
+  it('checks pnpm overrides as well', () => {
+    expect(checkDependencies({ pnpm: { overrides: { x: '^1.0.0' } } }, 'package.json')).toEqual([
+      'package.json: pnpm.overrides.x is "^1.0.0" – use an exact version',
+    ]);
+  });
+
+  it('returns no findings for a fully pinned package', () => {
+    expect(checkDependencies({ devDependencies: { a: '1.0.0' } }, 'package.json')).toEqual([]);
+  });
+});
+
+describe('checkPackageManager', () => {
+  it('requires pnpm with an exact version', () => {
+    expect(checkPackageManager({ packageManager: 'pnpm@12.23.0' })).toEqual([]);
+    expect(checkPackageManager({ packageManager: 'pnpm@12' })).toHaveLength(1);
+    expect(checkPackageManager({ packageManager: 'npm@11.0.0' })).toHaveLength(1);
+    expect(checkPackageManager({})).toHaveLength(1);
+  });
+
+  it('accepts an integrity hash after the version', () => {
+    expect(checkPackageManager({ packageManager: 'pnpm@12.23.0+sha512.abc' })).toEqual([]);
+  });
+});
+
+describe('checkEngines', () => {
+  it('requires engines.node to be exact and equal to .nvmrc', () => {
+    expect(checkEngines({ engines: { node: '26.13.1' } }, '26.13.1\n')).toEqual([]);
+    expect(checkEngines({ engines: { node: '>=26' } }, '26.13.1')).toHaveLength(1);
+    expect(checkEngines({ engines: { node: '26.13.0' } }, '26.13.1')).toEqual([
+      'package.json: engines.node "26.13.0" differs from .nvmrc "26.13.1"',
+    ]);
+    expect(checkEngines({}, '26.13.1')).toHaveLength(1);
+  });
+
+  it('requires .nvmrc to hold an exact version', () => {
+    expect(checkEngines({ engines: { node: '26' } }, '26\n')).toContain(
+      '.nvmrc: "26" is not an exact version',
+    );
+  });
+});
+
+describe('checkWorkflow', () => {
+  const sha = 'a'.repeat(40);
+
+  it('accepts actions pinned by commit SHA with a version comment', () => {
+    const yml = `steps:\n  - uses: actions/checkout@${sha} # v5.0.0\n  - uses: ./local-action\n`;
+    expect(checkWorkflow(yml, 'ci.yml')).toEqual([]);
+  });
+
+  it('rejects tags, branches and missing comments', () => {
+    const yml = [
+      'steps:',
+      '  - uses: actions/checkout@v5',
+      '  - uses: actions/setup-node@main',
+      `  - uses: pnpm/action-setup@${sha}`,
+    ].join('\n');
+    expect(checkWorkflow(yml, 'ci.yml')).toEqual([
+      'ci.yml:2: action "actions/checkout@v5" is not pinned to a commit SHA',
+      'ci.yml:3: action "actions/setup-node@main" is not pinned to a commit SHA',
+      `ci.yml:4: action "pnpm/action-setup@${sha}" needs a version comment like "# v1.2.3"`,
+    ]);
+  });
+
+  it('handles quoted values and reusable workflows', () => {
+    const yml = `jobs:\n  x:\n    uses: "owner/repo/.github/workflows/w.yml@${sha}" # v1.0.0\n`;
+    expect(checkWorkflow(yml, 'ci.yml')).toEqual([]);
+  });
+
+  it('requires docker actions to use a digest', () => {
+    expect(checkWorkflow('  - uses: docker://alpine:3.20\n', 'ci.yml')).toHaveLength(1);
+    expect(checkWorkflow(`  - uses: docker://alpine@sha256:${'b'.repeat(64)}\n`, 'ci.yml')).toEqual(
+      [],
+    );
+  });
+});
+
+describe('checkImages', () => {
+  const digest = `sha256:${'c'.repeat(64)}`;
+
+  it('requires container images in workflows to be pinned by digest', () => {
+    const yml = [
+      'jobs:',
+      '  visual:',
+      `    container: mcr.microsoft.com/playwright:v1.65.1-noble@${digest}`,
+      '  other:',
+      '    container:',
+      '      image: node:26',
+    ].join('\n');
+    expect(checkImages(yml, 'ci.yml')).toEqual([
+      'ci.yml:6: image "node:26" is not pinned by digest (@sha256:…)',
+    ]);
+  });
+
+  it('checks FROM lines in Dockerfiles', () => {
+    expect(checkImages(`FROM node:26@${digest}\nFROM scratch\n`, 'Dockerfile')).toEqual([]);
+    expect(checkImages('FROM node:26 AS build\n', 'Dockerfile')).toEqual([
+      'Dockerfile:1: image "node:26" is not pinned by digest (@sha256:…)',
+    ]);
+  });
+
+  it('checks image references in JSON tool configuration', () => {
+    expect(checkImages(`{ "image": "mcr.microsoft.com/playwright:v1.65.1" }`, 'x.json')).toEqual([
+      'x.json:1: image "mcr.microsoft.com/playwright:v1.65.1" is not pinned by digest (@sha256:…)',
+    ]);
+  });
+});
+
+describe('checkToolLock', () => {
+  const hash = 'd'.repeat(64);
+
+  it('accepts an exact version with a SHA-256 for every asset', () => {
+    const lock = {
+      name: 'd2',
+      version: '0.10.1',
+      assets: { 'linux-x64': { file: 'f', sha256: hash } },
+    };
+    expect(checkToolLock(lock, 'tools/d2.lock.json')).toEqual([]);
+  });
+
+  it('reports a range, missing assets and malformed checksums', () => {
+    const lock = {
+      name: 'd2',
+      version: '^0.10',
+      assets: { 'linux-x64': { file: 'f', sha256: 'x' } },
+    };
+    expect(checkToolLock(lock, 'l.json')).toEqual([
+      'l.json: version "^0.10" is not exact',
+      'l.json: assets.linux-x64.sha256 is not a SHA-256 hex digest',
+    ]);
+    expect(checkToolLock({ name: 'd2', version: '0.10.1', assets: {} }, 'l.json')).toEqual([
+      'l.json: no assets with checksums',
+    ]);
+  });
+});

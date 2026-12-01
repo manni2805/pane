@@ -32,15 +32,20 @@ if (typeof filePath !== 'string' || filePath.length === 0) process.exit(0);
 
 const absolute = path.resolve(projectDir, filePath);
 const relative = path.relative(projectDir, absolute);
-if (relative.startsWith('..') || path.isAbsolute(relative) || !existsSync(absolute)) process.exit(0);
+if (relative.startsWith('..') || path.isAbsolute(relative) || !existsSync(absolute))
+  process.exit(0);
 
 const prettierBin = path.join(projectDir, 'node_modules', 'prettier', 'bin', 'prettier.cjs');
 if (!existsSync(prettierBin)) process.exit(0);
 
-const result = spawnSync(process.execPath, [prettierBin, '--write', '--ignore-unknown', '--log-level', 'warn', absolute], {
-  cwd: projectDir,
-  encoding: 'utf8',
-});
+const result = spawnSync(
+  process.execPath,
+  [prettierBin, '--write', '--ignore-unknown', '--log-level', 'warn', absolute],
+  {
+    cwd: projectDir,
+    encoding: 'utf8',
+  },
+);
 
 if (result.status !== 0) {
   process.stderr.write(`Prettier could not format ${relative}:\n${result.stderr || result.stdout}`);

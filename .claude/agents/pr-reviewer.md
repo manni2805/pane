@@ -16,6 +16,7 @@ You review a branch of the `pane` repository from the perspective of a strict ma
 ## Inputs
 
 The caller tells you the branch and the base (default: `develop`). Start with:
+
 - `git log --format="%h %s%n%b" <base>..HEAD`
 - `git diff --stat <base>...HEAD` and `git diff <base>...HEAD`
 - `CLAUDE.md` (rules 1–11 and the Definition of Done)

@@ -1,7 +1,7 @@
 ---
 name: release-finish
 description: Finish a release or hotfix after its PR into main is merged – tag vX.Y.Z on main, create the GitHub release and back-merge main into develop via PR.
-argument-hint: "<x.y.z>"
+argument-hint: '<x.y.z>'
 disable-model-invocation: true
 ---
 
