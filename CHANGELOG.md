@@ -23,5 +23,7 @@ The package version is independent of the version of the Pane specification it i
 - Documentation: Diátaxis structure (getting started, how-to guides for theming, accent colour, language, icons and forms), lean arc42 architecture, ADRs 0001–0010, policies for versioning and deprecation, browser support and accessibility, migration guide folder.
 - Community files: code of conduct (Contributor Covenant 3.0), security policy, support page, issue forms (bug, feature, component), pull request template with the Definition of Done, CODEOWNERS.
 - Checklist of the GitHub repository settings (`docs/github-settings.md`) with the ruleset for `main` and `develop` as JSON.
+- Pane specification 3.17.1 imported: `tokens.json`, `tokens.css` and `components.css` shipped under `styles/`, Geist and Geist Mono under `fonts/` (OFL-1.1, `LICENSES/`, `THIRD_PARTY_NOTICES.md`), icon paths (58 icons), `PnI18n` with `PN_TEXTS_DE`/`PN_TEXTS_EN`, and the example components `PnIcon`, `PnSpinner`, `PnButton` and `PnSegmented`.
+- Icon and brand SVG files in `assets/`; component docs, brand book, Angular component list, Storybook plan and the specification changelog in `docs/`; token, icon and brand asset reference pages.
 
 [Unreleased]: https://github.com/manni2805/pane/commits/develop
