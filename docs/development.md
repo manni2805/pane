@@ -40,11 +40,12 @@ Use any Node version manager that reads `.nvmrc`, then install pnpm with npm as 
 | `pnpm build` | build the library into `dist/pane` |
 | `pnpm check:pinning` | verify that every version is pinned (`tools/check-pinning.mjs`) |
 | `pnpm lint:commits` | check the commits of the current branch against `origin/develop` with commitlint |
-
+| `pnpm tokens:build` | generate `projects/pane/styles/tokens.css` from `tokens.json` |
+| `pnpm tokens:check` | fail if the committed `tokens.css` differs from the generated one |
 | `pnpm docs:diagrams` | render every `docs/diagrams/**/*.d2` to SVG with D2 and TALA |
 | `pnpm docs:diagrams:check` | re-render into a temporary folder and fail if a committed SVG differs |
 
-Further commands (tokens, Storybook, visual tests) are documented here as they are added.
+Further commands (Storybook, visual tests) are documented here as they are added.
 
 ## Workspace layout
 
@@ -79,6 +80,7 @@ Never skip the hooks (`--no-verify`); fix the finding instead.
 |---|---|
 | Install (frozen lockfile) | `pnpm install --frozen-lockfile` with Node from `.nvmrc` and pnpm from `packageManager` |
 | Pinning check | `node tools/check-pinning.mjs` |
+| Tokens up to date | `pnpm tokens:check` |
 | Diagrams up to date | `pnpm docs:diagrams:check` |
 | Commit messages | commitlint over the commits of the pull request |
 | Lint | `pnpm lint` |
@@ -89,6 +91,13 @@ Never skip the hooks (`--no-verify`); fix the finding instead.
 - The shared setup steps live in `.github/actions/setup`.
 - Actions are pinned by commit SHA with the release in a comment. To update one, wait for the Dependabot PR – or, if needed by hand, look up the commit of the release tag and update SHA and comment together.
 - Dependabot (`.github/dependabot.yml`) opens weekly PRs for npm packages and actions into `develop`, after a cooldown of 7 days.
+
+## Tokens
+
+- `projects/pane/styles/tokens.json` is the only source of the tokens. Never edit `tokens.css` by hand: change `tokens.json`, run `pnpm tokens:build` and commit both files.
+- `tools/tokens/generate.mjs` writes the same layout as the specification: font faces, theme-independent tokens in `:root`, one block per theme (light is also the default) and the `.t-*` type classes scaled by `--pn-text-scale`. The header names `PANE_SPEC_VERSION`.
+- A golden test asserts that the generator reproduces the committed `tokens.css` byte for byte; CI runs `pnpm tokens:check`.
+- `projects/pane/styles/tokens.contrast.json` lists the contrast pairs of the brand book (text 4.5:1, borders, focus and data colours 3:1, `on-accent` and `accent-tint` per accent). `tools/tokens/contrast.spec.mjs` checks them in light and dark with the WCAG 2.2 formula. A new colour token that carries text or a boundary gets a pair there.
 
 ## Diagrams
 
