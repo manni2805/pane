@@ -1,7 +1,7 @@
 ---
 name: release-start
 description: Start a release – create release/x.y.z from develop, bump the version and turn the Unreleased changelog into the release section, then open the PR to main.
-argument-hint: "<x.y.z>"
+argument-hint: '<x.y.z>'
 disable-model-invocation: true
 ---
 

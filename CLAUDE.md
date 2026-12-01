@@ -12,36 +12,36 @@ This file is read by Claude Code at the start of every session. It is binding. T
 
 ## Stack
 
-| Area | Choice |
-|---|---|
-| Framework | Angular 22 – standalone components, signals, `model()`, zoneless, `strictTemplates` |
-| Language | TypeScript 6.0 (Angular 22 requires `>=6.0 <6.1`), `strict` |
-| Runtime | Node.js 26 LTS – exact version in `.nvmrc` and `engines` |
-| Package manager | pnpm, installed globally via npm (no corepack); exact version in `packageManager` |
-| Library build | ng-packagr |
-| Unit tests | Vitest via `@angular/build:unit-test` (jsdom) |
-| Lint / format | angular-eslint, typescript-eslint, Prettier |
-| Visual reference | Storybook (`@storybook/angular`), a11y addon; Playwright for axe and screenshot tests in Docker |
-| Diagrams | D2 with the TALA layout engine, pinned binary verified by checksum |
-| Git hooks | lefthook + commitlint |
-| Later in the apps | NestJS 12, TypeORM, PostgreSQL, PWA |
+| Area              | Choice                                                                                          |
+| ----------------- | ----------------------------------------------------------------------------------------------- |
+| Framework         | Angular 22 – standalone components, signals, `model()`, zoneless, `strictTemplates`             |
+| Language          | TypeScript 6.0 (Angular 22 requires `>=6.0 <6.1`), `strict`                                     |
+| Runtime           | Node.js 26 LTS – exact version in `.nvmrc` and `engines`                                        |
+| Package manager   | pnpm, installed globally via npm (no corepack); exact version in `packageManager`               |
+| Library build     | ng-packagr                                                                                      |
+| Unit tests        | Vitest via `@angular/build:unit-test` (jsdom)                                                   |
+| Lint / format     | angular-eslint, typescript-eslint, Prettier                                                     |
+| Visual reference  | Storybook (`@storybook/angular`), a11y addon; Playwright for axe and screenshot tests in Docker |
+| Diagrams          | D2 with the TALA layout engine, pinned binary verified by checksum                              |
+| Git hooks         | lefthook + commitlint                                                                           |
+| Later in the apps | NestJS 12, TypeORM, PostgreSQL, PWA                                                             |
 
 Development happens on Windows (PowerShell, nvm4w) and in CI on Linux. **Every script must run on both**: write tooling as Node scripts (`tools/*.mjs`), never as bash-only commands in `package.json`.
 
 ## Commands
 
-| Command | Purpose |
-|---|---|
-| `pnpm install --frozen-lockfile` | install exactly what the lockfile says |
-| `pnpm lint` | ESLint and Prettier check |
-| `pnpm format` | Prettier write |
-| `pnpm test` | unit tests (library and tooling) |
-| `pnpm build` | build the library with ng-packagr |
-| `pnpm check:pinning` | fail on version ranges or unpinned actions/images/tools |
-| `pnpm tokens:build` / `pnpm tokens:check` | generate `tokens.css` from `tokens.json` / fail on drift |
-| `pnpm storybook` / `pnpm build-storybook` | Storybook dev server / static build |
-| `pnpm test:visual` / `pnpm test:visual:update` | axe + screenshot tests in the pinned Playwright Docker image |
-| `pnpm docs:diagrams` / `pnpm docs:diagrams:check` | render all `.d2` files to SVG / fail if an SVG is stale |
+| Command                                           | Purpose                                                      |
+| ------------------------------------------------- | ------------------------------------------------------------ |
+| `pnpm install --frozen-lockfile`                  | install exactly what the lockfile says                       |
+| `pnpm lint`                                       | ESLint and Prettier check                                    |
+| `pnpm format`                                     | Prettier write                                               |
+| `pnpm test`                                       | unit tests (library and tooling)                             |
+| `pnpm build`                                      | build the library with ng-packagr                            |
+| `pnpm check:pinning`                              | fail on version ranges or unpinned actions/images/tools      |
+| `pnpm tokens:build` / `pnpm tokens:check`         | generate `tokens.css` from `tokens.json` / fail on drift     |
+| `pnpm storybook` / `pnpm build-storybook`         | Storybook dev server / static build                          |
+| `pnpm test:visual` / `pnpm test:visual:update`    | axe + screenshot tests in the pinned Playwright Docker image |
+| `pnpm docs:diagrams` / `pnpm docs:diagrams:check` | render all `.d2` files to SVG / fail if an SVG is stale      |
 
 Some commands are introduced step by step during the initial setup; if a script does not exist yet, say so instead of improvising.
 
@@ -65,6 +65,7 @@ Building blocks: **Tokens → Styles → Components**, with **i18n** and **Icons
 ## Rules
 
 ### 1. Git Flow
+
 - `main`: releases only, every release tagged. `develop`: integration and default branch.
 - Work branches: `feature/*`, `release/x.y.z`, `hotfix/x.y.z`.
 - Never commit directly to `main` or `develop` (the only exception was the bootstrap commit).
@@ -72,6 +73,7 @@ Building blocks: **Tokens → Styles → Components**, with **i18n** and **Icons
 - Forbidden: squash merges, rebase merges, force-push to shared branches.
 
 ### 2. Conventional Commits
+
 - Format `type(scope): subject`; `scope` is the component or area (e.g. `button`, `tokens`, `ci`, `docs`).
 - Every commit has a **body** explaining why and what.
 - Breaking changes: `!` after the type/scope and a `BREAKING CHANGE:` footer.
@@ -79,6 +81,7 @@ Building blocks: **Tokens → Styles → Components**, with **i18n** and **Icons
 - On Windows PowerShell 5.1, pass messages with `git commit -F <file>` (write the message to a file in the scratchpad); inline multi-line messages get split into separate arguments.
 
 ### 3. Approval by the owner
+
 - Before **every commit** show the owner: (a) the full commit message, (b) the changed files with `git diff --cached --stat`, (c) a short explanation. Then wait for his OK.
 - The same applies to **push, creating a PR, merge, tag and release**, and to any `gh` command that changes repository settings.
 - `.claude/settings.json` enforces this technically with `ask` rules. Never bypass them (no `git -C … commit`, no wrappers, no aliases).
@@ -86,6 +89,7 @@ Building blocks: **Tokens → Styles → Components**, with **i18n** and **Icons
   - **Commits on work branches** (`feature/*`, `release/*`, `hotfix/*`) may be made without prior approval (granted 2026-11-30). Commits still follow rules 2 and 6 and are listed in the report to the owner. Push, PRs, merges, tags, releases and repository settings still need his approval.
 
 ### 4. Pinned versions everywhere
+
 - `package.json`: exact versions only – no `^`, `~` or ranges. `.npmrc` has `save-exact=true` and `engine-strict=true`.
 - The lockfile is committed; CI installs with `--frozen-lockfile`.
 - `packageManager` pins pnpm; `.nvmrc` and `engines` pin Node; CI reads the Node version from `.nvmrc`.
@@ -94,11 +98,13 @@ Building blocks: **Tokens → Styles → Components**, with **i18n** and **Icons
 - Updates only via Dependabot PRs that the owner approves. `pnpm check:pinning` fails in CI if a range appears.
 
 ### 5. Semantic Versioning
+
 - The version lives in `package.json`. `CHANGELOG.md` follows Keep a Changelog and is derived from the commits.
 - Release: branch `release/x.y.z` from `develop` → bump version and CHANGELOG → PR to `main` → tag `vX.Y.Z` on `main` → back-merge `main` → `develop` via PR.
 - Hotfix: the same, starting from `main` with `hotfix/x.y.z`.
 
 ### 6. TDD (red → green → refactor)
+
 - Write the tests **first** for behaviour: inputs/outputs, `model()` / `ControlValueAccessor`, keyboard, ARIA, focus, disabled and loading states, i18n `de`/`en` (texts and number formats).
 - Tokens: a test asserts that `tokens.css` is generated from `tokens.json`; a test asserts that the defined contrast pairs meet WCAG AA.
 - Appearance: Storybook stories plus visual regression tests (light/dark, `de`/`en`, accents). They serve acceptance, not as TDD drivers. axe checks run on every story.
@@ -106,18 +112,22 @@ Building blocks: **Tokens → Styles → Components**, with **i18n** and **Icons
 - Test runner: Vitest via the Angular builder (Angular 22 default).
 
 ### 7. Pane conformance
+
 Check every UI change against `docs/explanation/brand-book.md` and the component docs, and state the result in the PR (use the `pane-conformance` skill).
 
 ### 8. Security
+
 - No secrets, no `.env` files, no tokens in code, logs or URLs.
 - Commits only with the owner's noreply address (set globally – verify, never change).
 
 ### 9. Language
+
 - **English** for everything in the repository: branch names, commit messages, tags, release notes, PR titles and descriptions, issues, labels, code (identifiers, comments, test names, error messages), docs, CHANGELOG, this file, skills, commands and templates.
 - Exception: German content that is part of the product, e.g. the built-in `de` texts in `PN_TEXTS_DE` and German test data for i18n.
 - Talk to the owner in **German**, including when presenting commits or PRs for approval; the text that goes into the repository stays English.
 
 ### 10. Documentation
+
 - User docs follow **Diátaxis**: `docs/tutorials/`, `docs/how-to/`, `docs/reference/`, `docs/explanation/`. Storybook stories are the living reference.
 - Architecture follows a lean **arc42** in `docs/architecture/` (sections 1–12; 6 and 7 short; 9 links to the ADRs).
 - Every non-obvious decision gets a numbered **ADR** in MADR format in `docs/adr/`.
@@ -126,6 +136,7 @@ Check every UI change against `docs/explanation/brand-book.md` and the component
 - Docs are updated **in the same PR** as the code.
 
 ### 11. Diagrams
+
 - All diagrams are D2 files in `docs/diagrams/`, rendered with `--layout=tala` to SVG; the SVG is committed next to the `.d2` file.
 - Every diagram imports `docs/diagrams/_style.d2`; no per-diagram styles.
 - The D2 version is pinned and verified by checksum; `pnpm docs:diagrams` renders, CI fails if an SVG does not match its source.

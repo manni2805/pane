@@ -16,7 +16,11 @@
     "ng": "ng",
     "build": "ng build pane",
     "test": "ng test pane --watch=false",
-    "test:watch": "ng test pane"
+    "test:watch": "ng test pane",
+    "lint": "pnpm run lint:es && pnpm run lint:format",
+    "lint:es": "eslint .",
+    "lint:format": "prettier --check .",
+    "format": "prettier --write ."
   },
   "devDependencies": {
     "@angular/build": "22.3.0",
@@ -29,6 +33,7 @@
     "@angular/platform-browser": "22.3.0",
     "@commitlint/cli": "21.2.4",
     "@commitlint/config-conventional": "21.2.4",
+    "@eslint/js": "10.0.1",
     "angular-eslint": "22.8.0",
     "eslint": "10.15.0",
     "jsdom": "31.0.1",

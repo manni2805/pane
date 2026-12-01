@@ -1,0 +1,17 @@
+dist/
+coverage/
+out-tsc/
+storybook-static/
+.angular/
+.tools/
+node_modules/
+pnpm-lock.yaml
+
+# Specification and generated files are kept byte-for-byte
+CHANGELOG.md
+LICENSE
+LICENSES/
+NOTICE
+docs/
+projects/pane/styles/
+*.svg

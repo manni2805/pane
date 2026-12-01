@@ -1,7 +1,7 @@
 ---
 name: hotfix
 description: Fix a bug in a released version – branch hotfix/x.y.z from main, fix it test-first, bump the patch version and open the PR to main.
-argument-hint: "<x.y.z>"
+argument-hint: '<x.y.z>'
 disable-model-invocation: true
 ---
 

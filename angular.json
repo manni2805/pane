@@ -45,12 +45,6 @@
           "options": {
             "tsConfig": "projects/pane/tsconfig.spec.json"
           }
-        },
-        "lint": {
-          "builder": "@angular-eslint/builder:lint",
-          "options": {
-            "lintFilePatterns": ["projects/pane/**/*.ts", "projects/pane/**/*.html"]
-          }
         }
       }
     }

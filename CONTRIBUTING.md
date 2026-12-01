@@ -14,13 +14,13 @@ Details, the Windows notes and every command: [docs/development.md](docs/develop
 
 ## Git Flow
 
-| Branch | Purpose |
-|---|---|
-| `main` | releases only; every release is tagged `vX.Y.Z` |
-| `develop` | integration; default branch |
+| Branch                 | Purpose                                                                |
+| ---------------------- | ---------------------------------------------------------------------- |
+| `main`                 | releases only; every release is tagged `vX.Y.Z`                        |
+| `develop`              | integration; default branch                                            |
 | `feature/<short-name>` | new work, branched from `develop`, e.g. `feature/button-loading-state` |
-| `release/x.y.z` | release preparation, from `develop` |
-| `hotfix/x.y.z` | urgent fixes, from `main` |
+| `release/x.y.z`        | release preparation, from `develop`                                    |
+| `hotfix/x.y.z`         | urgent fixes, from `main`                                              |
 
 - Never commit directly to `main` or `develop`.
 - Every change reaches `develop` and `main` through a pull request merged with a **merge commit**. Squash and rebase merges are not allowed, and nobody force-pushes shared branches.
