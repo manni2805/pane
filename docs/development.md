@@ -70,7 +70,7 @@ Never skip the hooks (`--no-verify`); fix the finding instead.
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on pull requests into `develop` and `main`, on every push and on demand:
+`.github/workflows/ci.yml` runs on pull requests into `develop` and `main`, on pushes to `develop` and `main` and on demand:
 
 | Job | What it checks |
 |---|---|
