@@ -22,7 +22,9 @@
     "format": "prettier --write .",
     "test:lib": "ng test pane --watch=false",
     "test:tools": "vitest run --config vitest.tools.config.mjs",
-    "check:pinning": "node tools/check-pinning.mjs"
+    "check:pinning": "node tools/check-pinning.mjs",
+    "prepare": "lefthook install",
+    "lint:commits": "commitlint --from origin/develop --to HEAD --verbose"
   },
   "devDependencies": {
     "@angular/build": "22.3.0",
