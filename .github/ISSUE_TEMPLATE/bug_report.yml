@@ -1,0 +1,62 @@
+name: Bug report
+description: Something in Pane does not work or does not match the specification.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Security problems are **not** reported here – see SECURITY.md.
+        Accessibility problems are bugs: please use this form.
+  - type: input
+    id: version
+    attributes:
+      label: Pane version
+      description: Version of @manni2805/pane (and Angular) you use.
+      placeholder: '0.1.0, Angular 22.3.0'
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Component or area
+      placeholder: 'Button, tokens, icons, i18n …'
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happens?
+      description: Describe the problem. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: If possible, link the rule in the brand book or the component doc.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. …
+        2. …
+    validations:
+      required: true
+  - type: checkboxes
+    id: context
+    attributes:
+      label: Where does it happen?
+      options:
+        - label: Light theme
+        - label: Dark theme
+        - label: German (de)
+        - label: English (en)
+        - label: With keyboard or screen reader
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      placeholder: 'Safari 19 on iOS 19, Chrome 140 on Windows 11 …'
