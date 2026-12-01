@@ -82,7 +82,7 @@ Families: `sans`: "Geist", -apple-system, "SF Pro Text", "Roboto Flex", system-u
 | `caption` | 11px | 14px | 500 |
 | `numeral` | 28px | 32px | 650 |
 
-The styles of the `Numerals` group (`numeral`) also set `font-variant-numeric: tabular-nums`, so that figures line up in columns (brand book, Typography). `tokens.json` has no field for this; the generator derives it from the group name, and a unit test checks that `.t-numeral` keeps tabular figures.
+The styles of the `Numerals` group (`numeral`) also set `font-variant-numeric: tabular-nums`, so that figures line up in columns (brand book, Typography). The `numeral` usage text says so, but `tokens.json` has no field for it; the generator derives it from the group name, and a unit test checks that `.t-numeral` keeps tabular figures.
 
 ## Spacing
 
