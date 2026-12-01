@@ -97,6 +97,17 @@ describe('generateTokensCss', () => {
     );
   });
 
+  it('gives the numeral style of the specification tabular figures', () => {
+    const tokens = JSON.parse(read('projects/pane/styles/tokens.json'));
+    const real = generateTokensCss(tokens, { specVersion: '1.0.0' });
+    expect(real).toMatch(/^\.t-numeral\{[^}]*font-variant-numeric:tabular-nums;\}$/m);
+  });
+
+  it('fails on a top-level group it does not know how to write', () => {
+    const extended = { ...minimal, motion: { tokens: [{ name: 'ease', value: 'linear' }] } };
+    expect(() => generateTokensCss(extended, { specVersion: '1.0.0' })).toThrow(/motion/);
+  });
+
   it('fails on a reference to an unknown token', () => {
     const broken = JSON.parse(JSON.stringify(minimal));
     broken.color.tokens[1].value.dark = '{missing}';

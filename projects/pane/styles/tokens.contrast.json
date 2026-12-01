@@ -1,5 +1,5 @@
 {
-  "$comment": "Contrast pairs required by docs/explanation/brand-book.md, checked in light and dark by tools/tokens/contrast.spec.mjs (WCAG 2.2 contrast ratio). Every foreground is checked against every background of its pair. Glass fills are translucent and the soft data colours are deliberately below 3:1 (brand book, Charts); neither is checked here.",
+  "$comment": "Contrast pairs required by docs/explanation/brand-book.md, checked in light and dark by tools/tokens/contrast.spec.mjs (WCAG 2.2 contrast ratio). Every foreground is checked against every background of its pair. Glass fills are translucent and the soft data colours are deliberately below 3:1 (brand book, Charts); neither is checked here. The same applies to the other translucent tokens (accent-soft, hover, scrim, separator); the rule that accent and danger text on tinted surfaces must keep 4.5:1 (brand book, hover) is left to the component and visual tests.",
   "pairs": [
     {
       "foreground": ["ink", "ink-muted", "ink-subtle"],
@@ -14,10 +14,16 @@
       "source": "Colour: borders of controls at least 3:1"
     },
     {
-      "foreground": ["focus", "accent-petrol", "accent-blue", "accent-violet", "accent-berry"],
+      "foreground": ["focus"],
       "background": ["bg", "surface", "surface-2"],
       "min": 3,
-      "source": "Focus and states: the focus ring (the accent of each variant) at least 3:1 on all surfaces"
+      "source": "Focus and states: the focus ring at least 3:1 on all surfaces"
+    },
+    {
+      "foreground": ["accent", "accent-petrol", "accent-blue", "accent-violet", "accent-berry"],
+      "background": ["bg", "surface", "surface-2"],
+      "min": 4.5,
+      "source": "Colour: accent is used as a text colour (links, active tab) and is the focus ring of each variant – text needs 4.5:1"
     },
     {
       "foreground": ["on-accent"],
@@ -69,7 +75,7 @@
     },
     {
       "foreground": ["success", "warning", "danger"],
-      "background": ["bg", "surface"],
+      "background": ["bg", "surface", "surface-2"],
       "min": 4.5,
       "source": "Colour: status colours are used as text and icon colours (danger is the text of destructive buttons)"
     },

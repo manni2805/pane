@@ -3,10 +3,12 @@
 //   node tools/tokens/generate.mjs --check  fail if tokens.css differs from the generated output
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // Order of the theme-independent groups in :root, as in the shipped tokens.css of the specification.
 const ROOT_GROUPS = ['spacing', 'radius', 'backdrop', 'size', 'opacity', 'layer', 'breakpoint'];
+// Every other top-level key the generator writes; an unknown group fails instead of being dropped.
+const KNOWN_KEYS = new Set(['name', 'version', 'color', 'type', 'shadow', ...ROOT_GROUPS]);
 // Type groups whose styles use tabular figures (brand book, Typography: numerals).
 const TABULAR_GROUPS = new Set(['Numerals']);
 
@@ -19,6 +21,10 @@ export function readSpecVersion(source) {
 
 /** Returns the content of tokens.css for the given tokens.json object. */
 export function generateTokensCss(tokens, { specVersion }) {
+  const unknown = Object.keys(tokens).filter((key) => !KNOWN_KEYS.has(key));
+  if (unknown.length > 0) {
+    throw new Error(`tokens.json has groups the generator does not write: ${unknown.join(', ')}`);
+  }
   const names = new Set(tokens.color.tokens.map((token) => token.name));
   const value = (raw) => {
     const ref = /^\{(.+)\}$/.exec(raw);
@@ -92,4 +98,5 @@ function main() {
   console.log('Wrote projects/pane/styles/tokens.css');
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url)
+  main();
