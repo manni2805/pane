@@ -19,3 +19,4 @@ For maintainers and contributors:
 | Migration guides per major version | [migration/](migration/README.md) |
 | Diagrams (D2) | [diagrams/](diagrams/) |
 | Development setup | [development.md](development.md) |
+| GitHub repository settings | [github-settings.md](github-settings.md) |
