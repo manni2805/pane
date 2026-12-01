@@ -19,5 +19,7 @@ The package version is independent of the version of the Pane specification it i
 - Pinning check `pnpm check:pinning` for dependencies, Node and pnpm versions, GitHub Actions, container images and tool checksums.
 - Git hooks with lefthook: commitlint (body required) and Prettier/ESLint on staged files.
 - GitHub Actions CI (install, pinning, commit messages, lint, test, build) and Dependabot for npm and actions.
+- Diagrams as code: D2 0.10.1 with TALA, pinned by checksum and downloaded on demand; shared style in Pane colours with Geist; `pnpm docs:diagrams` and a CI check for stale SVGs; diagrams for context, building blocks, token pipeline and Git Flow.
+- Documentation: Diátaxis structure (getting started, how-to guides for theming, accent colour, language, icons and forms), lean arc42 architecture, ADRs 0001–0010, policies for versioning and deprecation, browser support and accessibility, migration guide folder.
 
 [Unreleased]: https://github.com/manni2805/pane/commits/develop

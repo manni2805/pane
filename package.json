@@ -24,7 +24,9 @@
     "test:tools": "vitest run --config vitest.tools.config.mjs",
     "check:pinning": "node tools/check-pinning.mjs",
     "prepare": "lefthook install",
-    "lint:commits": "commitlint --from origin/develop --to HEAD --verbose"
+    "lint:commits": "commitlint --from origin/develop --to HEAD --verbose",
+    "docs:diagrams": "node tools/render-diagrams.mjs",
+    "docs:diagrams:check": "node tools/render-diagrams.mjs --check"
   },
   "devDependencies": {
     "@angular/build": "22.3.0",
@@ -40,6 +42,7 @@
     "@eslint/js": "10.0.1",
     "angular-eslint": "22.8.0",
     "eslint": "10.15.0",
+    "geist": "1.9.2",
     "jsdom": "31.0.1",
     "lefthook": "2.2.2",
     "prettier": "3.10.1",
