@@ -82,6 +82,8 @@ Families: `sans`: "Geist", -apple-system, "SF Pro Text", "Roboto Flex", system-u
 | `caption` | 11px | 14px | 500 |
 | `numeral` | 28px | 32px | 650 |
 
+The styles of the `Numerals` group (`numeral`) also set `font-variant-numeric: tabular-nums`, so that figures line up in columns (brand book, Typography). `tokens.json` has no field for this; the generator derives it from the group name, and a unit test checks that `.t-numeral` keeps tabular figures.
+
 ## Spacing
 
 | Token | Value | Usage |
@@ -100,7 +102,7 @@ Families: `sans`: "Geist", -apple-system, "SF Pro Text", "Roboto Flex", system-u
 | Token | Value | Usage |
 |---|---|---|
 | `radius-xs` | `8px` | Badges, list icons, checkbox, small thumbnails. |
-| `radius-sm` | `12px` | Eingabefelder. |
+| `radius-sm` | `12px` | Input fields. |
 | `radius-md` | `16px` | Cards, list groups. |
 | `radius-lg` | `22px` | Large cards, media tiles, menus, toasts, sidebar. |
 | `radius-xl` | `32px` | Sheets (top corners), tab bar capsule, dialogs. |
@@ -172,5 +174,5 @@ Stacking order (z-index). Components set their layer themselves.
 | `layer-scrim` | `20` | `scrim` behind sheets and dialogs. |
 | `layer-sheet` | `30` | Sheets. |
 | `layer-menu` | `40` | Menus and popovers. |
-| `layer-dialog` | `50` | Dialoge. |
+| `layer-dialog` | `50` | Dialogs. |
 | `layer-toast` | `60` | Toasts – above everything. |
