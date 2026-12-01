@@ -18,7 +18,7 @@ This file is read by Claude Code at the start of every session. It is binding. T
 | Language | TypeScript 6.0 (Angular 22 requires `>=6.0 <6.1`), `strict` |
 | Runtime | Node.js 26 LTS – exact version in `.nvmrc` and `engines` |
 | Package manager | pnpm, installed globally via npm (no corepack); exact version in `packageManager` |
-| Library build | ng-packagr |
+| Library build | Angular library builder `@angular/build:library` (Angular 22 default; the ng-packagr builder is deprecated) |
 | Unit tests | Vitest via `@angular/build:unit-test` (jsdom) |
 | Lint / format | angular-eslint, typescript-eslint, Prettier |
 | Visual reference | Storybook (`@storybook/angular`), a11y addon; Playwright for axe and screenshot tests in Docker |
@@ -36,7 +36,7 @@ Development happens on Windows (PowerShell, nvm4w) and in CI on Linux. **Every s
 | `pnpm lint` | ESLint and Prettier check |
 | `pnpm format` | Prettier write |
 | `pnpm test` | unit tests (library and tooling) |
-| `pnpm build` | build the library with ng-packagr |
+| `pnpm build` | build the library into `dist/pane` |
 | `pnpm check:pinning` | fail on version ranges or unpinned actions/images/tools |
 | `pnpm tokens:build` / `pnpm tokens:check` | generate `tokens.css` from `tokens.json` / fail on drift |
 | `pnpm storybook` / `pnpm build-storybook` | Storybook dev server / static build |
