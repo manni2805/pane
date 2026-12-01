@@ -1,0 +1,18 @@
+# Button
+
+Pill-shaped button in five variants; `filled` is the one primary action of a screen.
+
+**Consumer provides:** label as `children` (verb first, sentence case: “Book appointment”), `variant`, optionally `size`, `icon`, `block` for full width, `loading` (shows a spinner and disables the button).
+
+| Variant | Use |
+|---|---|
+| `filled` | Primary action, at most one per screen. `accent` with `on-accent`. |
+| `glass` | Secondary action over content or media. |
+| `tinted` | Secondary action in content, e.g. “Save for later”. |
+| `plain` | Tertiary, in bars and sheets (“Cancel”). |
+| `destructive` | Delete/remove – `danger` text on thick glass (`glass-thick`), never filled red. |
+
+- Height `size-control-md` (44px); `sm` only in dense toolbars and section headers; `lg` + `block` for the final action at the bottom of the screen. If several buttons stack there, all are `lg` + `block` (3.15.0).
+- An action for a section (“Add savings rate”) is `tinted` `sm` on the right of the section header – never `filled`, so that the one primary action of the screen stays unambiguous.
+- Press feedback (3.7.0): the button lifts (scale 1.05, `lg`/`block` 1.02) with a light rim and springs back on release; filled and tinted with a sheen, `plain` with a hover background. With reduced motion only darkening.
+- The label stays on one line and is truncated with “…” if needed – keep it short (check the German text, it is usually longer).

@@ -1,0 +1,11 @@
+# Segmented
+
+Switch between 2–5 equal views of the same data.
+
+**Consumer provides:** `options` (`value`, short `label`), `value`/`onChange` or `defaultValue`, `label` for screen readers.
+
+- The thumb glides with a spring (`--pn-spring`) – no jump.
+- Since 3.4.0: selecting also by sliding – put a finger down, drag sideways, release. The thumb follows the finger and lifts like glass; the selection happens on release. Tapping still works.
+- Selected (since 2.6.0): thumb in `accent-tint`, text `ink` and semibold. The `outline` border stays so that the outline has ≥3:1 on `bg` too. The `Chip` keeps selecting inverted: it sets a filter, the Segmented only switches the view.
+- Behaves like a radio group: arrow keys change the selection.
+- Not for navigation between different areas; use the TabBar for that.

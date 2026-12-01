@@ -1,0 +1,9 @@
+# ListRow
+
+A row in a `List`: title, optionally subtitle, icon, value, switch or chevron.
+
+**Consumer provides:** `title`, optionally `subtitle`, `icon` (+ `iconColor` for a filled tile), `value`, `trailing`, `chevron` (makes the row a button), `onClick`, `selected`.
+
+- Minimum height `size-touch`; the separator starts after the icon.
+- Chevron only when the row navigates. For selection in lists: `selected` + a tick as `trailing`; the row then sits on `accent-tint`, all texts in `ink`.
+- Title on one line with “…”, subtitle at most two lines (since 2.6.0).

@@ -25,6 +25,9 @@ export default tseslint.config(
     ],
     processor: angular.processInlineTemplates,
     rules: {
+      // Component selectors are kebab-case with the pn prefix (pn-icon). The attribute component
+      // button[pnButton] keeps the camelCase selector of the specification through an inline,
+      // justified eslint-disable; every other component stays checked.
       '@angular-eslint/component-selector': [
         'error',
         { type: ['element', 'attribute'], prefix: 'pn', style: 'kebab-case' },
@@ -36,6 +39,8 @@ export default tseslint.config(
       '@angular-eslint/prefer-on-push-component-change-detection': 'error',
       '@angular-eslint/prefer-signals': 'error',
       '@typescript-eslint/explicit-member-accessibility': ['error', { accessibility: 'no-public' }],
+      // ControlValueAccessor callbacks start as no-op arrow functions until Angular registers them.
+      '@typescript-eslint/no-empty-function': ['error', { allow: ['arrowFunctions'] }],
     },
   },
   {

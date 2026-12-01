@@ -24,9 +24,46 @@
             "tsConfig": "projects/pane/tsconfig.lib.json",
             "outputPath": "dist/pane",
             "assets": [
-              { "glob": "LICENSE", "input": ".", "output": "." },
-              { "glob": "NOTICE", "input": ".", "output": "." },
-              { "glob": "README.md", "input": "projects/pane", "output": "." }
+              {
+                "glob": "LICENSE",
+                "input": ".",
+                "output": "."
+              },
+              {
+                "glob": "NOTICE",
+                "input": ".",
+                "output": "."
+              },
+              {
+                "glob": "THIRD_PARTY_NOTICES.md",
+                "input": ".",
+                "output": "."
+              },
+              {
+                "glob": "**/*",
+                "input": "LICENSES",
+                "output": "LICENSES"
+              },
+              {
+                "glob": "README.md",
+                "input": "projects/pane",
+                "output": "."
+              },
+              {
+                "glob": "**/*.css",
+                "input": "projects/pane/styles",
+                "output": "styles"
+              },
+              {
+                "glob": "tokens.json",
+                "input": "projects/pane/styles",
+                "output": "styles"
+              },
+              {
+                "glob": "**/*.woff2",
+                "input": "projects/pane/fonts",
+                "output": "fonts"
+              }
             ]
           },
           "configurations": {
