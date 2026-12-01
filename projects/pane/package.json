@@ -1,0 +1,20 @@
+{
+  "name": "@manni2805/pane",
+  "version": "0.0.0",
+  "description": "Pane – the design system of a collection of self-hostable everyday apps, as an Angular library",
+  "license": "Apache-2.0 AND OFL-1.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manni2805/pane.git",
+    "directory": "projects/pane"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=22.0.0 <23.0.0",
+    "@angular/core": ">=22.0.0 <23.0.0",
+    "@angular/forms": ">=22.0.0 <23.0.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts"
+  }
+}

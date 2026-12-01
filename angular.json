@@ -1,0 +1,58 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "pnpm",
+    "analytics": false
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "pane": {
+      "projectType": "library",
+      "root": "projects/pane",
+      "sourceRoot": "projects/pane/src",
+      "prefix": "pn",
+      "schematics": {
+        "@schematics/angular:component": {
+          "changeDetection": "OnPush"
+        }
+      },
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/pane/tsconfig.lib.json",
+            "outputPath": "dist/pane",
+            "assets": [
+              { "glob": "LICENSE", "input": ".", "output": "." },
+              { "glob": "NOTICE", "input": ".", "output": "." },
+              { "glob": "README.md", "input": "projects/pane", "output": "." }
+            ]
+          },
+          "configurations": {
+            "production": {
+              "compilationMode": "partial"
+            },
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/pane/tsconfig.spec.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": ["projects/pane/**/*.ts", "projects/pane/**/*.html"]
+          }
+        }
+      }
+    }
+  }
+}
