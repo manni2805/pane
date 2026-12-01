@@ -15,12 +15,14 @@
   "scripts": {
     "ng": "ng",
     "build": "ng build pane",
-    "test": "ng test pane --watch=false",
-    "test:watch": "ng test pane",
+    "test": "pnpm run test:lib && pnpm run test:tools",
     "lint": "pnpm run lint:es && pnpm run lint:format",
     "lint:es": "eslint .",
     "lint:format": "prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test:lib": "ng test pane --watch=false",
+    "test:tools": "vitest run --config vitest.tools.config.mjs",
+    "check:pinning": "node tools/check-pinning.mjs"
   },
   "devDependencies": {
     "@angular/build": "22.3.0",
