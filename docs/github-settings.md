@@ -1,6 +1,6 @@
 # GitHub settings checklist
 
-Settings of the repository `manni2805/pane` that the rules in `CLAUDE.md` rely on. The owner is the only maintainer and cannot approve his own pull requests, so protection works through **required pull requests and green checks**, not approvals.
+Settings of the repository `manni2805/pane` that the rules in `CLAUDE.md` rely on. The owner is the only maintainer and cannot approve their own pull requests, so protection works through **required pull requests and green checks**, not approvals.
 
 Every `gh` command below changes settings and is only run after the owner's approval.
 
@@ -15,7 +15,7 @@ Every `gh` command below changes settings and is only run after the owner's appr
 | Allow squash merging | **off** | ✅ |
 | Allow rebase merging | **off** | ✅ |
 | Automatically delete head branches | on (protected branches are never deleted) | ✅ |
-| Always suggest updating pull request branches | on | – |
+| Always suggest updating pull request branches | on | ✅ |
 | Discussions | on after the move to an organisation | – |
 
 ```sh
@@ -34,7 +34,7 @@ One ruleset, target branches `main` and `develop`:
 | Block force pushes | on |
 | Require a pull request before merging | on, **0 required approvals**, dismiss stale reviews off, require conversation resolution on |
 | Allowed merge methods | merge commit only |
-| Require status checks to pass | on, branches must be up to date: `Install (frozen lockfile)`, `Pinning check`, `Commit messages`, `Lint`, `Test`, `Build`, `Diagrams up to date` (later also `Storybook build`, `Visual and accessibility tests`) |
+| Require status checks to pass | on, branches must be up to date: `Install (frozen lockfile)`, `Pinning check`, `Commit messages`, `Lint`, `Test`, `Build`, `Diagrams up to date` (later also `Storybook build`, `Visual and accessibility tests`); each check must come from GitHub Actions (`integration_id` 15368) |
 | Require linear history | **off** (merge commits are required by Git Flow) |
 | Require signed commits | off |
 | Bypass list | none |

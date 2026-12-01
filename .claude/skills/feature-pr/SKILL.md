@@ -17,6 +17,6 @@ Rules: CLAUDE.md rules 1, 3, 7, 9, 10 and the Definition of Done.
    - summary (why, what), linked issues;
    - the checklist with honest ticks; reviewer and conformance results;
    - "Breaking?" with migration notes if yes.
-6. **Approval.** Show the owner (in German) the title, the body, the commit list and the diff statistics. Wait for his OK for the push and for creating the PR.
+6. **Approval.** Show the owner (in German) the title, the body, the commit list and the diff statistics. Wait for their OK for the push and for creating the PR.
 7. **Push and open:** `git push -u origin <branch>`, then `gh pr create --base develop --head <branch> --title "…" --body-file <file>`.
 8. **Merge** only after green CI and the owner's OK: `gh pr merge <n> --merge` (merge commit; never `--squash` or `--rebase`).
