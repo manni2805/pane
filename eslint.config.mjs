@@ -25,11 +25,12 @@ export default tseslint.config(
     ],
     processor: angular.processInlineTemplates,
     rules: {
-      // Element components are kebab-case (pn-icon); attribute components on native elements
-      // follow the Angular style guide in camelCase (button[pnButton]) and are not checked here.
+      // Component selectors are kebab-case with the pn prefix (pn-icon). The attribute component
+      // button[pnButton] keeps the camelCase selector of the specification through an inline,
+      // justified eslint-disable; every other component stays checked.
       '@angular-eslint/component-selector': [
         'error',
-        { type: 'element', prefix: 'pn', style: 'kebab-case' },
+        { type: ['element', 'attribute'], prefix: 'pn', style: 'kebab-case' },
       ],
       '@angular-eslint/directive-selector': [
         'error',
