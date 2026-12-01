@@ -68,6 +68,24 @@ Further commands (tokens, Storybook, visual tests, diagrams) are documented here
 
 Never skip the hooks (`--no-verify`); fix the finding instead.
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on pull requests into `develop` and `main`, on pushes to `develop` and `main` and on demand:
+
+| Job | What it checks |
+|---|---|
+| Install (frozen lockfile) | `pnpm install --frozen-lockfile` with Node from `.nvmrc` and pnpm from `packageManager` |
+| Pinning check | `node tools/check-pinning.mjs` |
+| Commit messages | commitlint over the commits of the pull request |
+| Lint | `pnpm lint` |
+| Test | `pnpm test` |
+| Build | `pnpm build` |
+
+- The workflow token is read-only (`permissions: contents: read`).
+- The shared setup steps live in `.github/actions/setup`.
+- Actions are pinned by commit SHA with the release in a comment. To update one, wait for the Dependabot PR – or, if needed by hand, look up the commit of the release tag and update SHA and comment together.
+- Dependabot (`.github/dependabot.yml`) opens weekly PRs for npm packages and actions into `develop`, after a cooldown of 7 days.
+
 ## Scripts must be cross-platform
 
 Development happens on Windows and CI runs on Linux. Scripts in `package.json` call Node scripts in `tools/` – no bash-only syntax (`rm -rf`, `&&` chains with POSIX tools, `$VAR`).
