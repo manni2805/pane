@@ -77,6 +77,7 @@ Building blocks: **Tokens → Styles → Components**, with **i18n** and **Icons
 - Format `type(scope): subject`; `scope` is the component or area (e.g. `button`, `tokens`, `ci`, `docs`).
 - Every commit has a **body** explaining why and what.
 - Breaking changes: `!` after the type/scope and a `BREAKING CHANGE:` footer.
+- Commits written by Claude end with the trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` (after any `BREAKING CHANGE:` footer). The author stays the owner's noreply address (rule 8). Commits made before 2026-12-01 partly lack the trailer; history is not rewritten for it.
 - Enforced by commitlint (body required) in the `commit-msg` hook and in CI.
 - On Windows PowerShell 5.1, pass messages with `git commit -F <file>` (write the message to a file in the scratchpad); inline multi-line messages get split into separate arguments.
 
