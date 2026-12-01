@@ -18,5 +18,6 @@ The package version is independent of the version of the Pane specification it i
 - ESLint (angular-eslint, typescript-eslint) and Prettier.
 - Pinning check `pnpm check:pinning` for dependencies, Node and pnpm versions, GitHub Actions, container images and tool checksums.
 - Git hooks with lefthook: commitlint (body required) and Prettier/ESLint on staged files.
+- GitHub Actions CI (install, pinning, commit messages, lint, test, build) and Dependabot for npm and actions.
 
 [Unreleased]: https://github.com/manni2805/pane/commits/develop
