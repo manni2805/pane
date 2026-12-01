@@ -61,6 +61,10 @@
             "integration_id": 15368
           },
           {
+            "context": "Tokens up to date",
+            "integration_id": 15368
+          },
+          {
             "context": "Diagrams up to date",
             "integration_id": 15368
           }
