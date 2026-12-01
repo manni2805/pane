@@ -1,2 +1,9 @@
-// Public API of the `@manni2805/pane` package.
+// Public API of the `@manni2805/pane` package. Everything an app may use is exported here;
+// the remaining components follow docs/reference/angular-components.md.
 export * from './lib/version';
+export * from './icons/pane-icons';
+export * from './lib/i18n/pn-i18n';
+export * from './lib/icon/icon.component';
+export * from './lib/spinner/spinner.component';
+export * from './lib/button/button.component';
+export * from './lib/segmented/segmented.component';
