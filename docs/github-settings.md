@@ -34,7 +34,7 @@ One ruleset, target branches `main` and `develop`:
 | Block force pushes | on |
 | Require a pull request before merging | on, **0 required approvals**, dismiss stale reviews off, require conversation resolution on |
 | Allowed merge methods | merge commit only |
-| Require status checks to pass | on, branches must be up to date: `Install (frozen lockfile)`, `Pinning check`, `Commit messages`, `Lint`, `Test`, `Build`, `Tokens up to date`, `Diagrams up to date` (later also `Storybook build`, `Visual and accessibility tests`); each check must come from GitHub Actions (`integration_id` 15368) |
+| Require status checks to pass | on, branches must be up to date: `Install (frozen lockfile)`, `Pinning check`, `Commit messages`, `Lint`, `Test`, `Build`, `Tokens up to date`, `Diagrams up to date`, `Storybook build`, `Visual and accessibility tests`; each check must come from GitHub Actions (`integration_id` 15368) |
 | Require linear history | **off** (merge commits are required by Git Flow) |
 | Require signed commits | off |
 | Bypass list | none |
