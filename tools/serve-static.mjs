@@ -18,9 +18,19 @@ const TYPES = {
   '.map': 'application/json; charset=utf-8',
 };
 
-/** Maps a request URL to a file inside `root`, or returns null if it leaves `root`. */
+/** Returns the decoded path of a request URL, or null if it is not valid percent-encoding. */
+function decodePath(url) {
+  try {
+    return decodeURIComponent(new URL(url, 'http://localhost').pathname);
+  } catch {
+    return null;
+  }
+}
+
+/** Maps a request URL to a file inside `root`, or returns null if it leaves `root` or is malformed. */
 export function resolveFile(root, url) {
-  const pathname = decodeURIComponent(new URL(url, 'http://localhost').pathname);
+  const pathname = decodePath(url);
+  if (pathname === null) return null;
   const file = path.resolve(
     root,
     `.${pathname.endsWith('/') ? `${pathname}index.html` : pathname}`,
@@ -31,6 +41,10 @@ export function resolveFile(root, url) {
 
 export function serve(root, port) {
   const server = createServer((req, res) => {
+    if (decodePath(req.url ?? '/') === null) {
+      res.writeHead(400).end('Bad request');
+      return;
+    }
     const file = resolveFile(root, req.url ?? '/');
     let size = -1;
     try {

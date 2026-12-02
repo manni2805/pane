@@ -22,6 +22,34 @@ export function checkImageVersion(image, version) {
   }
 }
 
+/**
+ * Arguments for `docker run`. The host's node_modules cannot be used in the Linux container (pnpm
+ * links them with Windows junctions and native binaries), so the container installs the locked
+ * dependencies into a volume of its own, without install scripts (no Git hooks), and then runs the
+ * suite. The pnpm store is a volume too, so later runs install from cache.
+ */
+export function dockerArgs({ root, image, pnpm, update }) {
+  const test = `node node_modules/@playwright/test/cli.js test${update ? ' --update-snapshots=all' : ''}`;
+  const install = `npx --yes pnpm@${pnpm} install --frozen-lockfile --ignore-scripts --config.engine-strict=false`;
+  return [
+    'run',
+    '--rm',
+    '--ipc=host',
+    '-v',
+    `${root}:/work`,
+    '-v',
+    'pane-visual-node-modules:/work/node_modules',
+    '-v',
+    'pane-visual-pnpm-store:/root/.local/share/pnpm/store',
+    '-w',
+    '/work',
+    image,
+    'sh',
+    '-c',
+    `${install} && ${test}`,
+  ];
+}
+
 function main() {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const image = readPlaywrightImage(
@@ -30,13 +58,12 @@ function main() {
   const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
   checkImageVersion(image, pkg.devDependencies['@playwright/test']);
 
-  const args = ['node_modules/@playwright/test/cli.js', 'test'];
-  if (process.argv.includes('--update')) args.push('--update-snapshots=all');
-  const result = spawnSync(
-    'docker',
-    ['run', '--rm', '--ipc=host', '-v', `${root}:/work`, '-w', '/work', image, 'node', ...args],
-    { stdio: 'inherit' },
-  );
+  const pnpm = /^pnpm@(\d+\.\d+\.\d+)$/.exec(pkg.packageManager)?.[1];
+  if (!pnpm) throw new Error(`packageManager "${pkg.packageManager}" is not an exact pnpm version`);
+  const update = process.argv.includes('--update');
+  const result = spawnSync('docker', dockerArgs({ root, image, pnpm, update }), {
+    stdio: 'inherit',
+  });
   if (result.error) {
     console.error(`Could not start Docker: ${result.error.message}`);
     process.exit(1);

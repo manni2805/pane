@@ -95,7 +95,8 @@ const preview: Preview = {
         },
       },
     },
-    // axe runs in every story; a violation fails the story in the test run (accessibility policy).
+    // The a11y panel runs axe in every story while developing. CI fails on violations through
+    // e2e/storybook.spec.ts (accessibility policy); 'error' marks them as failures in the panel.
     a11y: { test: 'error' },
   },
 };
