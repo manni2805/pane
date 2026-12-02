@@ -27,6 +27,8 @@ The package version is independent of the version of the Pane specification it i
 - Icon and brand SVG files in `assets/`; component docs, brand book, Angular component list, Storybook plan and the specification changelog in `docs/`; token, icon and brand asset reference pages.
 - Token generator: `pnpm tokens:build` generates `tokens.css` from `tokens.json`; a golden test and the CI job "Tokens up to date" (`pnpm tokens:check`) keep both in sync.
 - Contrast test for the colour tokens: the pairs required by the brand book (`styles/tokens.contrast.json`) are checked in light and dark against WCAG 2.2.
+- Storybook 10.6 as the living reference: toolbar for theme, accent, chart colours, density, language and reduced motion, viewports 320–1440 px, a11y addon, foundation stories for colours, typography, scales and icons.
+- Visual and accessibility tests: Playwright checks every story with axe in light and dark and compares screenshots (light/dark, `de`/`en`, 390/1440 px, all accents) in the pinned Playwright container – locally with `pnpm test:visual`, in CI as "Visual and accessibility tests".
 
 ### Fixed
 
