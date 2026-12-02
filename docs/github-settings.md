@@ -4,7 +4,7 @@ Settings of the repository `manni2805/pane` that the rules in `CLAUDE.md` rely o
 
 Every `gh` command below changes settings and is only run after the owner's approval.
 
-> **Prerequisite:** rulesets (branch protection) and private vulnerability reporting are only available for **public repositories** or with **GitHub Pro / an organisation plan**. While the repository is private on a free plan, GitHub answers with HTTP 403 (rulesets) or 404 (vulnerability reporting). Until then the rules are kept by process: the permission rules in `.claude/settings.json`, the approval rule and CI on every pull request.
+> **Prerequisite:** rulesets (branch protection) and private vulnerability reporting are only available for **public repositories** or with **GitHub Pro / an organisation plan**; on a private repository of a free plan GitHub answers with HTTP 403 (rulesets) or 404 (vulnerability reporting). The repository is public since 2026-12-01 and every setting below is applied.
 
 ## General
 
@@ -26,7 +26,7 @@ gh repo edit manni2805/pane --default-branch develop \
 
 ## Rulesets for `main` and `develop`
 
-One ruleset, target branches `main` and `develop`:
+One ruleset, target branches `main` and `develop` (✅ active since 2026-12-01):
 
 | Rule | Value |
 |---|---|
@@ -49,31 +49,40 @@ The ruleset is kept in [`github-ruleset.json`](github-ruleset.json) so that it c
 
 ## Security
 
-| Setting | Value |
-|---|---|
-| Private vulnerability reporting | on (needs a public repository) – referenced by `SECURITY.md` |
-| Dependabot alerts | on |
-| Dependabot security updates | on |
-| Dependency graph | on |
-| Secret scanning and push protection | on (public repositories or GitHub Advanced Security) |
-| Actions: workflow permissions | read repository contents only; do not allow Actions to create or approve pull requests |
-| Actions: allowed actions | all actions pinned by SHA (enforced by `pnpm check:pinning`) |
+| Setting | Value | Status (2026-12-01) |
+|---|---|---|
+| Private vulnerability reporting | on (needs a public repository) – referenced by `SECURITY.md` | ✅ |
+| Dependabot alerts | on | ✅ |
+| Dependabot security updates | on | ✅ |
+| Dependency graph | on | ✅ (always on for public repositories) |
+| Secret scanning and push protection | on (public repositories or GitHub Advanced Security) | ✅ |
+| Actions: workflow permissions | read repository contents only; do not allow Actions to create or approve pull requests | ✅ |
+| Actions: allowed actions | all actions pinned by SHA (enforced by `pnpm check:pinning`) | ✅ |
 
 ```sh
 gh api --method PUT repos/manni2805/pane/vulnerability-alerts
 gh api --method PUT repos/manni2805/pane/automated-security-fixes
 gh api --method PUT repos/manni2805/pane/private-vulnerability-reporting
+gh api --method PATCH repos/manni2805/pane \n  -f "security_and_analysis[secret_scanning][status]=enabled" \n  -f "security_and_analysis[secret_scanning_push_protection][status]=enabled"
 gh api --method PUT repos/manni2805/pane/actions/permissions/workflow \
   -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false
 ```
 
 ## Labels
 
-Used by Dependabot and the issue forms: `dependencies`, `bug`, `enhancement`, `component`.
+Used by Dependabot and the issue forms: `dependencies`, `bug`, `enhancement`, `component` (✅ all present).
 
 ```sh
 gh label create dependencies --color 0366d6 --description "Dependency updates"
 gh label create component --color 0b6b70 --description "Component requests"
+```
+
+## Topics
+
+✅ `angular`, `design-system`, `design-tokens`, `component-library`, `ui-components`, `accessibility`.
+
+```sh
+gh repo edit manni2805/pane \n  --add-topic angular,design-system,design-tokens,component-library,ui-components,accessibility
 ```
 
 ## After moving to an organisation
