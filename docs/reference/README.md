@@ -16,6 +16,8 @@ Look-up material for Pane. Storybook shows every component live with all variant
 
 The component pages, `angular-components.md`, `storybook-plan.md` and `spec-changelog.md` are taken unchanged from the Pane specification 3.17.1 (checked byte-for-byte against the reference artifact). The only edit: one link in `AppearanceSettings.md` points to `PaletteSwitch.md` instead of the artifact's folder layout.
 
+`styles/tokens.json` differs from the specification in three `usage` texts, which were German and are translated (`title-3`, `radius-sm`, `layer-dialog`); the tokens and values are unchanged.
+
 ## Known gaps of the specification
 
 - `angular-components.md` lists 62 components, the specification has 61 pages: `MultiSelect`, `AvatarGroup` and `Toaster` have no page of their own (they are described with `Select`, `Avatar` and `Toast`); `AppearanceSettings` and `PaletteSwitch` have pages but no types in `index.d.ts`.
