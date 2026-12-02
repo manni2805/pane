@@ -62,7 +62,7 @@ export const Overview: Story = {
       <div class="ov-row">
         <span class="ov-label t-caption">ink · accent (active) · filled</span>
         <pn-icon name="heart" />
-        <span class="ov-accent"><pn-icon name="heart" /></span>
+        <pn-icon class="ov-accent" name="heart" />
         <pn-icon name="more" />
       </div>
       <div class="ov-row">
