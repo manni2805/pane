@@ -34,7 +34,7 @@ The package version is independent of the version of the Pane specification it i
 ### Changed
 
 - `PnIcon`: `name` is typed `IconName | (string & {})`, so editors suggest the built-in names while app icons from `PN_ICONS` still work.
-- `PnIcon`: an unknown `name` warns once per name in development mode instead of drawing an empty icon silently.
+- `PnIcon`: an unknown `name` now warns once per name in development mode; it still draws nothing.
 
 ### Fixed
 

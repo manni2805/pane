@@ -114,14 +114,29 @@ describe('PnIcon', () => {
     expect(path().getAttribute('d')).toBe(PN_ICON_PATHS.search);
   });
 
-  it('warns once in development about an unknown name and draws nothing', () => {
+  // The component remembers reported names for the whole page, so every test uses names of its own.
+  it('draws nothing for an unknown name and warns about it in development', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-    const { path, update, fixture } = render();
-    update((h) => h.name.set('does-not-exist'));
-    fixture.detectChanges();
+    const { path, update } = render();
+    update((h) => h.name.set('unknown-a'));
     expect(path().getAttribute('d')).toBe('');
     expect(warn).toHaveBeenCalledTimes(1);
-    expect(String(warn.mock.calls[0]?.[0])).toContain('does-not-exist');
+    expect(String(warn.mock.calls[0]?.[0])).toContain('unknown-a');
+  });
+
+  it('warns only once per unknown name, also for several icons and after switching back', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const first = render();
+    first.update((h) => h.name.set('unknown-b'));
+    const second = TestBed.createComponent(Host);
+    second.componentInstance.name.set('unknown-b');
+    second.detectChanges();
+    first.update((h) => h.name.set('search'));
+    first.update((h) => h.name.set('unknown-b'));
+    expect(warn).toHaveBeenCalledTimes(1);
+    first.update((h) => h.name.set('unknown-c'));
+    expect(warn).toHaveBeenCalledTimes(2);
+    expect(String(warn.mock.calls[1]?.[0])).toContain('unknown-c');
   });
 
   it('does not warn about known names', () => {
