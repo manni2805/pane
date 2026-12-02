@@ -30,6 +30,15 @@ class FormHost {
   readonly control = new FormControl<string>('quarter', { nonNullable: true });
 }
 
+@Component({
+  imports: [PnSegmented, ReactiveFormsModule],
+  template: `<pn-segmented [options]="options" [formControl]="control" label="Period" />`,
+})
+class NullableHost {
+  readonly options = OPTIONS;
+  readonly control = new FormControl<string | null>('year');
+}
+
 function setup<T>(type: new () => T) {
   const fixture = TestBed.createComponent(type);
   fixture.autoDetectChanges();
@@ -46,6 +55,15 @@ function setup<T>(type: new () => T) {
 
 describe('PnSegmented', () => {
   afterEach(() => (document.body.innerHTML = ''));
+
+  it('puts each label into pn-seg-label, which cuts long labels with …', () => {
+    const { items } = setup(ModelHost);
+    expect(items().map((b) => b.querySelector('.pn-seg-label')?.textContent?.trim())).toEqual([
+      'Month',
+      'Quarter',
+      'Year',
+    ]);
+  });
 
   describe('markup and ARIA', () => {
     it('is a labelled radio group with the pn-seg classes of components.css', () => {
@@ -153,9 +171,9 @@ describe('PnSegmented', () => {
       const { items, key, host, fixture } = setup(ModelHost);
       host.value.set(undefined);
       await fixture.whenStable();
-      await key(items()[0]!, 'ArrowRight');
-      expect(host.value()).toBe('quarter');
-      expect(document.activeElement).toBe(items()[1]);
+      await key(items()[1]!, 'ArrowRight');
+      expect(host.value()).toBe('year');
+      expect(document.activeElement).toBe(items()[2]);
     });
 
     it('leaves other keys alone (Tab moves out of the group)', async () => {
@@ -212,6 +230,25 @@ describe('PnSegmented', () => {
         new FocusEvent('focusout', { bubbles: true, relatedTarget: items()[1] ?? null }),
       );
       expect(host.control.touched).toBe(false);
+    });
+
+    it('does not mark the form dirty when the selected option is clicked again', async () => {
+      const { items, host, fixture } = setup(FormHost);
+      items()[1]?.click();
+      await fixture.whenStable();
+      expect(host.control.dirty).toBe(false);
+    });
+
+    it('selects nothing after a reset to null and keeps the first option reachable', async () => {
+      const { items, host, fixture } = setup(NullableHost);
+      host.control.reset();
+      await fixture.whenStable();
+      expect(items().map((b) => b.getAttribute('aria-checked'))).toEqual([
+        'false',
+        'false',
+        'false',
+      ]);
+      expect(items().map((b) => b.tabIndex)).toEqual([0, -1, -1]);
     });
 
     it('disables every option when the control is disabled', async () => {

@@ -35,6 +35,8 @@ The package version is independent of the version of the Pane specification it i
 
 - `PnSegmented`: while nothing is selected, the first option is in the tab order; before, no option could be reached with Tab.
 - `PnSegmented`: the form control becomes touched when focus leaves the group, not when an option is selected.
+- `PnSegmented`: selecting the option that is already selected no longer marks the form dirty; `null` from a form reset selects nothing.
+- `PnSegmented`: labels are wrapped in `pn-seg-label`, so `components.css` cuts long labels with “…”.
 - `tokens.json`: the `usage` texts of `title-3`, `radius-sm` and `layer-dialog` are translated from German to English.
 
 [Unreleased]: https://github.com/manni2805/pane/commits/develop

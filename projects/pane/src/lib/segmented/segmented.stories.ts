@@ -1,4 +1,3 @@
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { PnSegmented, type PnSegmentedOption } from './segmented.component';
 
@@ -15,7 +14,7 @@ const meta: Meta<PnSegmented> = {
     docs: {
       description: {
         component:
-          'Switch between 2–5 equal views of the same data: `<pn-segmented [options]="o" [(value)]="v" label="…" />` or with a form control. Behaves like a radio group: arrow keys change the selection, Tab moves out. Selected: `accent-tint` with `ink`, semibold. Not for navigation – use the TabBar.',
+          'Switch between 2–5 equal views of the same data: `<pn-segmented [options]="o" [(value)]="v" label="…" />` or with a form control. Behaves like a radio group: arrow keys change the selection, Tab moves out. Selected: `ink`, semibold; the `accent-tint` glass thumb is the second stage and not implemented yet. Not for navigation – use the TabBar.',
       },
     },
   },
@@ -30,10 +29,12 @@ export const Playground: Story = {
   args: { options: PERIOD, value: 'month', label: 'Period' },
 };
 
-/** Two, three and five options, nothing selected yet, and disabled through the form control. */
+/**
+ * Two, three and five options and nothing selected yet. A disabled example is missing on purpose:
+ * components.css has no disabled style for the Segmented yet, so it would look enabled.
+ */
 export const Overview: Story = {
   render: () => ({
-    moduleMetadata: { imports: [ReactiveFormsModule] },
     props: {
       two: [
         { value: 'list', label: 'List' },
@@ -47,7 +48,6 @@ export const Overview: Story = {
         { value: '1y', label: '1Y' },
         { value: 'all', label: 'All' },
       ],
-      disabled: new FormControl({ value: 'quarter', disabled: true }),
     },
     styles: [
       `.ov { display: grid; gap: var(--space-5); max-width: 420px; color: var(--ink); }
@@ -70,10 +70,6 @@ export const Overview: Story = {
       <div class="ov-item">
         <span class="ov-label t-caption">nothing selected yet</span>
         <pn-segmented [options]="period" label="Period without selection" />
-      </div>
-      <div class="ov-item">
-        <span class="ov-label t-caption">disabled (form control)</span>
-        <pn-segmented [options]="period" [formControl]="disabled" label="Disabled period" />
       </div>
     </div>`,
   }),

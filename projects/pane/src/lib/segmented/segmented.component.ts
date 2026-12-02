@@ -50,7 +50,7 @@ export interface PnSegmentedOption {
       (click)="pick(o.value)"
       (keydown)="key($event)"
     >
-      {{ o.label }}
+      <span class="pn-seg-label">{{ o.label }}</span>
     </button>
   }`,
 })
@@ -70,6 +70,7 @@ export class PnSegmented implements ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   protected pick(v: string): void {
+    if (v === this.value()) return; // like a native radio: selecting the selected option changes nothing
     this.value.set(v);
     this.onChange(v);
   }
@@ -94,8 +95,9 @@ export class PnSegmented implements ControlValueAccessor {
     this.pick(next.value);
     (items[os.indexOf(next)] as HTMLElement | undefined)?.focus();
   }
-  writeValue(v: string): void {
-    this.value.set(v);
+  /** `null` (e.g. after `reset()` of a nullable control) selects nothing. */
+  writeValue(v: string | null): void {
+    this.value.set(v ?? undefined);
   }
   registerOnChange(fn: (v: string) => void): void {
     this.onChange = fn;
