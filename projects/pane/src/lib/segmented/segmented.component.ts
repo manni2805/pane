@@ -1,8 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   ViewEncapsulation,
+  computed,
   forwardRef,
+  inject,
   input,
   model,
   signal,
@@ -17,6 +20,8 @@ export interface PnSegmentedOption {
 /**
  * Pane `Segmented` with two-way binding: `<pn-segmented [options]="o" [(value)]="type" label="Type" />`
  * and as a form field (`formControlName`). Keyboard like a radio group: arrows change, Tab moves out.
+ * Exactly one option is in the tab order: the selected one, or the first one while nothing is selected.
+ * The form control becomes touched when focus leaves the group.
  * Markup as `Segmented` in components/bundle.js (pn-seg, pn-seg-item, aria-checked). The sliding glass thumb
  * (pn-slide, pn-seg-thumb, dragging with a finger) comes in a second stage; until then aria-checked marks the selection.
  */
@@ -28,14 +33,19 @@ export interface PnSegmentedOption {
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PnSegmented), multi: true },
   ],
-  host: { class: 'pn-seg', role: 'radiogroup', '[attr.aria-label]': 'label() || null' },
+  host: {
+    class: 'pn-seg',
+    role: 'radiogroup',
+    '[attr.aria-label]': 'label() || null',
+    '(focusout)': 'blurred($event)',
+  },
   template: ` @for (o of options(); track o.value) {
     <button
       type="button"
       role="radio"
       class="pn-seg-item"
       [attr.aria-checked]="o.value === value()"
-      [attr.tabindex]="o.value === value() ? 0 : -1"
+      [attr.tabindex]="o.value === focusable() ? 0 : -1"
       [disabled]="isDisabled()"
       (click)="pick(o.value)"
       (keydown)="key($event)"
@@ -49,13 +59,22 @@ export class PnSegmented implements ControlValueAccessor {
   readonly label = input<string>();
   readonly value = model<string>();
   protected readonly isDisabled = signal(false);
+  /** The option in the tab order: the selected one, otherwise the first. */
+  protected readonly focusable = computed(() => {
+    const os = this.options();
+    const v = this.value();
+    return os.some((o) => o.value === v) ? v : os[0]?.value;
+  });
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private onChange: (v: string) => void = () => {};
   private onTouched: () => void = () => {};
 
   protected pick(v: string): void {
     this.value.set(v);
     this.onChange(v);
-    this.onTouched();
+  }
+  protected blurred(e: FocusEvent): void {
+    if (!this.host.nativeElement.contains(e.relatedTarget as Node | null)) this.onTouched();
   }
   protected key(e: KeyboardEvent): void {
     const dir =
@@ -67,17 +86,13 @@ export class PnSegmented implements ControlValueAccessor {
     if (!dir) return;
     e.preventDefault();
     const os = this.options();
-    const i = Math.max(
-      0,
-      os.findIndex((o) => o.value === this.value()),
-    );
+    // Move from the focused option, which is also right while nothing is selected.
+    const items = Array.from(this.host.nativeElement.querySelectorAll('.pn-seg-item'));
+    const i = Math.max(0, items.indexOf(e.currentTarget as Element));
     const next = os[(i + dir + os.length) % os.length];
     if (!next) return;
     this.pick(next.value);
-    (
-      (e.currentTarget as HTMLElement).parentElement?.children[os.indexOf(next)] as
-        HTMLElement | undefined
-    )?.focus();
+    (items[os.indexOf(next)] as HTMLElement | undefined)?.focus();
   }
   writeValue(v: string): void {
     this.value.set(v);
