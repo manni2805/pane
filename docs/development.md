@@ -44,8 +44,10 @@ Use any Node version manager that reads `.nvmrc`, then install pnpm with npm as 
 | `pnpm tokens:check` | fail if the committed `tokens.css` differs from the generated one |
 | `pnpm docs:diagrams` | render every `docs/diagrams/**/*.d2` to SVG with D2 and TALA |
 | `pnpm docs:diagrams:check` | re-render into a temporary folder and fail if a committed SVG differs |
-
-Further commands (Storybook, visual tests) are documented here as they are added.
+| `pnpm storybook` | Storybook dev server on port 6006 |
+| `pnpm build-storybook` | static Storybook in `storybook-static/` |
+| `pnpm test:visual` | axe and screenshot tests against `storybook-static/` in the pinned Playwright container (Docker) |
+| `pnpm test:visual:update` | the same, writing new reference screenshots |
 
 ## Workspace layout
 
@@ -86,6 +88,8 @@ Never skip the hooks (`--no-verify`); fix the finding instead.
 | Lint | `pnpm lint` |
 | Test | `pnpm test` |
 | Build | `pnpm build` |
+| Storybook build | `pnpm build-storybook`; the static Storybook is kept as artifact `storybook-static` for 7 days |
+| Visual and accessibility tests | Playwright in the pinned Playwright container against that artifact: axe and screenshots of every story; on failure the report and the actual screenshots are kept as artifact `visual-report` |
 
 - The workflow token is read-only (`permissions: contents: read`).
 - The shared setup steps live in `.github/actions/setup`.
@@ -98,6 +102,16 @@ Never skip the hooks (`--no-verify`); fix the finding instead.
 - `tools/tokens/generate.mjs` writes the same layout as the specification: font faces, theme-independent tokens in `:root`, one block per theme (light is also the default) and the `.t-*` type classes scaled by `--pn-text-scale`. The header names `PANE_SPEC_VERSION`.
 - A golden test asserts that the generator reproduces the committed `tokens.css` byte for byte; CI runs `pnpm tokens:check`.
 - `projects/pane/styles/tokens.contrast.json` lists the contrast pairs of the brand book (text 4.5:1, borders, focus and data colours 3:1, `on-accent` and `accent-tint` per accent). `tools/tokens/contrast.spec.mjs` checks them in light and dark with the WCAG 2.2 formula. A new colour token that carries text or a boundary gets a pair there.
+
+## Storybook and visual tests
+
+- Storybook lives in `projects/pane/.storybook/` and is started through the Angular targets `storybook` and `build-storybook` in `angular.json` (`@storybook/angular`, webpack, zoneless, telemetry off – [ADR-0011](adr/0011-storybook-and-playwright-visual-tests.md)). It loads `tokens.css` and `components.css` unchanged.
+- Stories sit next to the code (`src/lib/<component>/*.stories.ts`); the foundations (colours, typography, scales, icons) are in `src/foundations/`. Story files are not part of the library build.
+- The toolbar sets attributes on `<html>`: theme (`data-theme`; System follows the OS), accent (`data-accent`), chart colours (`data-palette`), density (`data-density`), language (`lang`, which `PnI18n` follows) and reduced motion (`data-reduce-motion`). Viewports: 320, 390, 900 and 1440 px.
+- The a11y addon runs axe in every story (`a11y.test: 'error'`).
+- `e2e/storybook.spec.ts` checks every story of `storybook-static/index.json`: axe (WCAG 2.2 AA) in light and dark, and screenshots in light/dark × `de`/`en` × 390/1440 px with the petrol accent plus the blue, violet and berry accents in light/`de`/390 px. The reference images are in `e2e/__screenshots__/`; the threshold is 0.1 % of the pixels. Tag a story with `skip-visual` to leave it out.
+- Screenshots are only taken in the pinned image `mcr.microsoft.com/playwright` (Linux, same fonts as CI). Run `pnpm build-storybook`, then `pnpm test:visual` with Docker running. Without Docker, push the branch and take the actual screenshots from the `visual-report` artifact of the failing CI run.
+- A changed reference image is a visible change: say in the pull request why it changed.
 
 ## Diagrams
 

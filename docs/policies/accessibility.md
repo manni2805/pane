@@ -12,7 +12,7 @@ Documented exception: the soft chart palette (`data-palette="soft"`) is below 3:
 |---|---|---|
 | Contrast of the token pairs in `projects/pane/styles/tokens.contrast.json` (text 4.5:1; borders, focus and data colours 3:1; light and dark, all four accents) | every change to `tokens.json` | unit test in CI (`tools/tokens/contrast.spec.mjs`) |
 | Keyboard, focus and ARIA behaviour | written before each component | Vitest unit tests |
-| Automated rules (axe) on every story | every pull request | Playwright + axe-core in CI; violations fail the build |
+| Automated rules (axe, WCAG 2.2 AA) on every story, light and dark | every pull request | `e2e/storybook.spec.ts` (Playwright + axe-core) in CI; violations fail the build. The Storybook a11y addon shows the same rules while developing |
 | Visual states (focus ring, disabled, error) | every pull request with UI changes | Storybook and screenshot tests |
 | Manual check: keyboard only, screen reader (VoiceOver iOS/macOS, TalkBack or NVDA), 200 % zoom, reduced motion | new components and before each major release | checklist in the pull request |
 
