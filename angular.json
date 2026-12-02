@@ -82,6 +82,28 @@
           "options": {
             "tsConfig": "projects/pane/tsconfig.spec.json"
           }
+        },
+        "storybook": {
+          "builder": "@storybook/angular:start-storybook",
+          "options": {
+            "configDir": "projects/pane/.storybook",
+            "tsConfig": "projects/pane/.storybook/tsconfig.json",
+            "compodoc": false,
+            "experimentalZoneless": true,
+            "styles": ["projects/pane/styles/tokens.css", "projects/pane/styles/components.css"],
+            "port": 6006
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular:build-storybook",
+          "options": {
+            "configDir": "projects/pane/.storybook",
+            "tsConfig": "projects/pane/.storybook/tsconfig.json",
+            "compodoc": false,
+            "experimentalZoneless": true,
+            "styles": ["projects/pane/styles/tokens.css", "projects/pane/styles/components.css"],
+            "outputDir": "storybook-static"
+          }
         }
       }
     }
