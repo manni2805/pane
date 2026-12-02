@@ -6,6 +6,7 @@ import {
   computed,
   input,
 } from '@angular/core';
+import type { IconName } from '../../icons/pane-icons';
 import { PnIcon } from '../icon/icon.component';
 import { PnSpinner } from '../spinner/spinner.component';
 
@@ -43,7 +44,8 @@ export class PnButton {
   readonly block = input(false, { transform: booleanAttribute });
   readonly loading = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
-  readonly icon = input<string>();
+  /** A built-in `IconName` or an app icon from `PN_ICONS` (as `PnIcon.name`). */
+  readonly icon = input<IconName | (string & {})>();
   readonly type = input<'button' | 'submit' | 'reset'>('button');
 
   protected readonly classes = computed(() => {
