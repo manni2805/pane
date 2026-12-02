@@ -20,7 +20,8 @@ type Story = StoryObj<PnSpinner>;
 /** Interactive: every input. Not part of the screenshot suite – Overview shows the states. */
 export const Playground: Story = {
   tags: ['skip-visual'],
-  args: { size: 24, label: '' },
+  // No `label` arg: an empty string would replace the built-in name “Lädt” / “Loading”.
+  args: { size: 24 },
   argTypes: { size: { control: { type: 'number', min: 12, max: 64, step: 4 } } },
 };
 

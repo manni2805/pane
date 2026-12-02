@@ -24,7 +24,14 @@ function render(lang: 'de' | 'en' = 'en') {
   return { fixture, host, update };
 }
 
+@Component({ imports: [PnSpinner], template: '<pn-spinner />' })
+// eslint-disable-next-line @typescript-eslint/no-extraneous-class -- a host component without inputs
+class BareHost {}
+
 describe('PnSpinner', () => {
+  // PnI18n.setLang() writes <html lang>; leave the document as it was for the next spec.
+  afterEach(() => (document.documentElement.lang = ''));
+
   it('renders the pn-spinner class that components.css styles and animates', () => {
     const { host } = render();
     expect(host().classList).toContain('pn-spinner');
@@ -41,19 +48,35 @@ describe('PnSpinner', () => {
     expect(host().querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
   });
 
-  it('is 24 px by default and takes a size, also as attribute string', () => {
+  it('is 24 px by default', () => {
+    const fixture = TestBed.createComponent(BareHost);
+    fixture.detectChanges();
+    const spinner = fixture.nativeElement.querySelector('pn-spinner') as HTMLElement;
+    expect(spinner.style.width).toBe('24px');
+    expect(spinner.style.height).toBe('24px');
+  });
+
+  it('takes a size, also as attribute string', () => {
     const { host, update } = render();
-    expect(host().style.width).toBe('24px');
-    expect(host().style.height).toBe('24px');
     update((h) => h.size.set('40'));
     expect(host().style.width).toBe('40px');
     expect(host().style.height).toBe('40px');
   });
 
-  it('is named “Loading” in English and “Lädt” in German by default', () => {
+  it('is named “Loading” in English by default', () => {
     expect(render('en').host().getAttribute('aria-label')).toBe('Loading');
-    TestBed.resetTestingModule();
+  });
+
+  it('is named “Lädt” in German by default', () => {
     expect(render('de').host().getAttribute('aria-label')).toBe('Lädt');
+  });
+
+  it('takes the language from <html lang> when the app has not switched it', () => {
+    document.documentElement.lang = 'de-AT';
+    const fixture = TestBed.createComponent(BareHost);
+    fixture.detectChanges();
+    const spinner = fixture.nativeElement.querySelector('pn-spinner') as HTMLElement;
+    expect(spinner.getAttribute('aria-label')).toBe('Lädt');
   });
 
   it('follows a language switch at runtime', () => {
