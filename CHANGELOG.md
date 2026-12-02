@@ -34,9 +34,11 @@ The package version is independent of the version of the Pane specification it i
 ### Changed
 
 - `PnButton`: `icon` is typed `IconName | (string & {})` like `PnIcon.name`.
+- `PnButton`: while loading, the spinner is hidden from assistive technology, so the label stays the name of the button; `aria-busy` tells the state.
 
 ### Fixed
 
+- `PnButton`: while loading, a custom `pnIcon` svg is replaced by the spinner like the built-in icon; before, both were shown.
 - `tokens.json`: the `usage` texts of `title-3`, `radius-sm` and `layer-dialog` are translated from German to English.
 
 [Unreleased]: https://github.com/manni2805/pane/commits/develop

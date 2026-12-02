@@ -35,7 +35,11 @@ export const Playground: Story = {
       options: ['filled', 'glass', 'tinted', 'plain', 'destructive'],
     },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
-    icon: { control: 'select', options: [undefined, ...Object.keys(PN_ICON_PATHS)] },
+    icon: {
+      control: 'select',
+      options: ['none', ...Object.keys(PN_ICON_PATHS)],
+      mapping: { none: undefined },
+    },
   },
   render: (args) => ({
     props: args,
@@ -49,7 +53,7 @@ const styles = [
    .ov-label { width: 100%; color: var(--ink-muted); }`,
 ];
 
-/** The five variants, each with and without an icon. */
+/** The five variants, then the secondary ones with an icon. One filled button, as on a real screen. */
 export const Variants: Story = {
   render: () => ({
     styles,
@@ -64,7 +68,6 @@ export const Variants: Story = {
       </div>
       <div class="ov-row">
         <span class="ov-label t-caption">with icon</span>
-        <button pnButton icon="plus">Add</button>
         <button pnButton variant="tinted" icon="heart">Save for later</button>
         <button pnButton variant="glass" icon="arrow-right">Continue</button>
         <button pnButton variant="plain" icon="close">Cancel</button>
@@ -74,24 +77,24 @@ export const Variants: Story = {
   }),
 };
 
-/** Sizes, a section action (tinted sm), loading, disabled and the final action at the bottom (lg block). */
+/** Sizes, a section action (tinted sm), loading, disabled and the final actions at the bottom (lg block) – the one filled button. */
 export const SizesAndStates: Story = {
   render: () => ({
     styles,
     template: `<div class="ov">
       <div class="ov-row">
         <span class="ov-label t-caption">sm · md · lg</span>
-        <button pnButton size="sm">Save</button>
-        <button pnButton>Save</button>
-        <button pnButton size="lg">Save</button>
+        <button pnButton variant="tinted" size="sm">Save</button>
+        <button pnButton variant="tinted">Save</button>
+        <button pnButton variant="tinted" size="lg">Save</button>
       </div>
       <div class="ov-row">
         <span class="ov-label t-caption">section action · loading · disabled</span>
         <button pnButton variant="tinted" size="sm" icon="plus">Add savings rate</button>
-        <button pnButton loading>Save</button>
         <button pnButton variant="tinted" loading>Save</button>
-        <button pnButton disabled>Save</button>
+        <button pnButton variant="plain" loading>Save</button>
         <button pnButton variant="tinted" disabled>Save</button>
+        <button pnButton variant="plain" disabled>Cancel</button>
       </div>
       <div class="ov-row">
         <span class="ov-label t-caption">lg block – final actions at the bottom</span>

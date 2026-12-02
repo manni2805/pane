@@ -42,10 +42,16 @@ class Host {
       <svg pnIcon class="custom" viewBox="0 0 24 24"><path d="M1 1h2" /></svg>
       Custom
     </button>
+    <button pnButton type="reset">Reset</button>
+    <button pnButton [loading]="loading()">
+      <svg pnIcon class="custom-loading" viewBox="0 0 24 24"><path d="M1 1h2" /></svg>
+      Upload
+    </button>
   </form>`,
 })
 class StaticHost {
   submits = 0;
+  readonly loading = signal(false);
 }
 
 function render() {
@@ -63,7 +69,8 @@ const classes = (el: Element) => Array.from(el.classList).sort();
 
 describe('PnButton', () => {
   // PnI18n.setLang() writes <html lang>; leave the document as it was for the next spec.
-  afterEach(() => (document.documentElement.lang = ''));
+  const initialLang = document.documentElement.lang;
+  afterEach(() => (document.documentElement.lang = initialLang));
 
   describe('variants and classes of components.css', () => {
     it('is a filled, medium pn-btn by default and keeps the classes of the app', () => {
@@ -134,6 +141,11 @@ describe('PnButton', () => {
       const custom = button.querySelector('svg.custom');
       expect(custom).not.toBeNull();
       expect(button.querySelector('.pn-btn-label')?.contains(custom)).toBe(false);
+      expect(
+        (custom as Element).compareDocumentPosition(
+          button.querySelector('.pn-btn-label') as Element,
+        ) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
     });
   });
 
@@ -146,6 +158,15 @@ describe('PnButton', () => {
       cancel.click();
       expect(fixture.componentInstance.submits).toBe(0);
       expect(send.getAttribute('type')).toBe('submit');
+      send.click();
+      expect(fixture.componentInstance.submits).toBe(1);
+    });
+
+    it('keeps type="reset"', () => {
+      const fixture = TestBed.createComponent(StaticHost);
+      fixture.detectChanges();
+      const reset = fixture.nativeElement.querySelectorAll('button')[4] as HTMLButtonElement;
+      expect(reset.getAttribute('type')).toBe('reset');
     });
   });
 
@@ -199,14 +220,27 @@ describe('PnButton', () => {
       expect(button().disabled).toBe(false);
     });
 
-    it('names the spinner in the language of the app (de/en)', () => {
+    it('shows the spinner instead of a custom pnIcon svg while loading', () => {
+      const fixture = TestBed.createComponent(StaticHost);
+      fixture.detectChanges();
+      const button = fixture.nativeElement.querySelectorAll('button')[5] as HTMLButtonElement;
+      expect(button.querySelector('svg.custom-loading')).not.toBeNull();
+      fixture.componentInstance.loading.set(true);
+      fixture.detectChanges();
+      expect(button.querySelector('pn-spinner')).not.toBeNull();
+      expect(button.querySelector('svg.custom-loading')).toBeNull();
+      fixture.componentInstance.loading.set(false);
+      fixture.detectChanges();
+      expect(button.querySelector('svg.custom-loading')).not.toBeNull();
+    });
+
+    it('keeps its label as accessible name while loading: the spinner is hidden, aria-busy tells the state', () => {
       TestBed.inject(PnI18n).setLang('de');
       const { button, update } = render();
       update((h) => h.loading.set(true));
-      expect(button().querySelector('pn-spinner')?.getAttribute('aria-label')).toBe('Lädt');
-      TestBed.inject(PnI18n).setLang('en');
-      update(() => undefined);
-      expect(button().querySelector('pn-spinner')?.getAttribute('aria-label')).toBe('Loading');
+      const spinner = button().querySelector('pn-spinner') as HTMLElement;
+      expect(spinner.getAttribute('aria-hidden')).toBe('true');
+      expect(button().getAttribute('aria-busy')).toBe('true');
     });
   });
 });

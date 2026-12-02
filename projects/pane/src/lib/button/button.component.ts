@@ -14,7 +14,9 @@ import { PnSpinner } from '../spinner/spinner.component';
  * Pane `Button` as an attribute component on the native `<button>`:
  * `<button pnButton variant="filled" size="lg" block>{{ t('common.save') }}</button>`.
  * Markup and classes as `Button` in components/bundle.js (pn-btn, pn-btn-<variant>, pn-glass for glass/destructive,
- * pn-btn-sm/-lg, pn-btn-block). `loading` disables the button and shows the spinner instead of the icon.
+ * pn-btn-sm/-lg, pn-btn-block). `loading` disables the button and shows the spinner instead of the icon
+ * (also instead of a custom `pnIcon` svg). Disabling moves focus away from the button in some browsers;
+ * keep the focus where the user expects it when a long action finishes.
  * The button is `type="button"` unless the template sets `type="submit"`.
  */
 @Component({
@@ -30,12 +32,16 @@ import { PnSpinner } from '../spinner/spinner.component';
     '[disabled]': 'disabled() || loading()',
     '[attr.aria-busy]': 'loading() || null',
   },
+  // The spinner is hidden from assistive technology: the label stays the name of the button, and
+  // aria-busy plus disabled tell the state (a status role has no effect inside a button).
   template: ` @if (loading()) {
-      <pn-spinner [size]="20" />
-    } @else if (icon()) {
-      <pn-icon [name]="icon()!" [size]="20" />
+      <pn-spinner [size]="20" aria-hidden="true" />
+    } @else {
+      @if (icon()) {
+        <pn-icon [name]="icon()!" [size]="20" />
+      }
+      <ng-content select="[pnIcon]" />
     }
-    <ng-content select="[pnIcon]" />
     <span class="pn-btn-label"><ng-content /></span>`,
 })
 export class PnButton {
