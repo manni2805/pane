@@ -23,7 +23,7 @@ export function isExactVersion(spec) {
   return SEMVER.test(alias ? alias[1] : spec);
 }
 
-/** Findings for ranges in the dependency sections and pnpm overrides of a package.json. */
+/** Findings for ranges in the dependency sections of a package.json, and for overrides pnpm ignores there. */
 export function checkDependencies(pkg, file, { allowPeerRanges = false } = {}) {
   const findings = [];
   const report = (where, name, spec) =>
@@ -35,8 +35,8 @@ export function checkDependencies(pkg, file, { allowPeerRanges = false } = {}) {
       if (!isExactVersion(spec)) report(section, name, spec);
     }
   }
-  for (const [name, spec] of Object.entries(pkg.pnpm?.overrides ?? {})) {
-    if (!isExactVersion(spec)) report('pnpm.overrides', name, spec);
+  if (pkg.pnpm?.overrides) {
+    findings.push(`${file}: pnpm.overrides is ignored by pnpm – move it to pnpm-workspace.yaml`);
   }
   return findings;
 }
@@ -66,6 +66,31 @@ export function checkEngines(pkg, nvmrc) {
 }
 
 const unquote = (value) => value.trim().replace(/^["']|["']$/g, '');
+
+/** Findings for ranges under `overrides:` in pnpm-workspace.yaml (block style, one override per line). */
+export function checkWorkspaceOverrides(text, file) {
+  const findings = [];
+  let inside = false;
+  text.split(/\r?\n/).forEach((raw, index) => {
+    const line = raw.replace(/(^|\s)#.*$/, '').trimEnd(); // YAML: a comment needs a space before the #
+    if (line === '') return;
+    if (/^\S/.test(line)) {
+      const start = /^(["']?)overrides\1\s*:\s*(.*)$/.exec(line);
+      inside = start !== null;
+      if (start?.[2])
+        findings.push(`${file}:${index + 1}: write overrides as a block, one per line`);
+      return;
+    }
+    if (!inside) return;
+    const match = /^\s+("[^"]*"|'[^']*'|[^:]+):\s*(.*)$/.exec(line);
+    const name = match ? unquote(match[1]) : line.trim();
+    const spec = match ? unquote(match[2]) : '';
+    if (!isExactVersion(spec)) {
+      findings.push(`${file}:${index + 1}: overrides.${name} is "${spec}" – use an exact version`);
+    }
+  });
+  return findings;
+}
 
 /** Every `uses:` in a workflow must reference a commit SHA plus a `# vX.Y.Z` comment, or a digest. */
 export function checkWorkflow(text, file) {
@@ -149,6 +174,10 @@ export function checkRepository(root) {
   findings.push(
     ...checkEngines(rootPkg, existsSync(path.join(root, '.nvmrc')) ? read('.nvmrc') : ''),
   );
+
+  if (existsSync(path.join(root, 'pnpm-workspace.yaml'))) {
+    findings.push(...checkWorkspaceOverrides(read('pnpm-workspace.yaml'), 'pnpm-workspace.yaml'));
+  }
 
   // Published libraries declare peer ranges for their consumers; everything else is exact.
   const projectsDir = path.join(root, 'projects');

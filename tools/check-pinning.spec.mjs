@@ -10,6 +10,7 @@ import {
   checkRepository,
   checkToolLock,
   checkWorkflow,
+  checkWorkspaceOverrides,
   isExactVersion,
 } from './check-pinning.mjs';
 
@@ -43,6 +44,14 @@ describe('checkRepository', () => {
     );
     expect(checkRepository(root)).toEqual([
       '.github/actions/setup/action.yml:3: action "actions/setup-node@v7" is not pinned to a commit SHA',
+    ]);
+  });
+
+  it('checks the overrides in pnpm-workspace.yaml', () => {
+    pinnedRepo();
+    write('pnpm-workspace.yaml', 'overrides:\n  a: ^1.0.0\n');
+    expect(checkRepository(root)).toEqual([
+      'pnpm-workspace.yaml:2: overrides.a is "^1.0.0" – use an exact version',
     ]);
   });
 
@@ -103,14 +112,63 @@ describe('checkDependencies', () => {
     ]);
   });
 
-  it('checks pnpm overrides as well', () => {
-    expect(checkDependencies({ pnpm: { overrides: { x: '^1.0.0' } } }, 'package.json')).toEqual([
-      'package.json: pnpm.overrides.x is "^1.0.0" – use an exact version',
+  it('rejects pnpm.overrides, which pnpm 12 ignores in package.json', () => {
+    expect(checkDependencies({ pnpm: { overrides: { x: '1.0.0' } } }, 'package.json')).toEqual([
+      'package.json: pnpm.overrides is ignored by pnpm – move it to pnpm-workspace.yaml',
     ]);
   });
 
   it('returns no findings for a fully pinned package', () => {
     expect(checkDependencies({ devDependencies: { a: '1.0.0' } }, 'package.json')).toEqual([]);
+  });
+});
+
+describe('checkWorkspaceOverrides', () => {
+  const file = 'pnpm-workspace.yaml';
+
+  it('accepts exact versions, also for scoped, quoted and nested selectors', () => {
+    const text = [
+      'overrides:',
+      '  # why',
+      "  '@scope/a>b': 1.2.3 # fixed",
+      "  c@1.0.0: '1.0.1'",
+      '',
+      'saveExact: true',
+    ].join('\n');
+    expect(checkWorkspaceOverrides(text, file)).toEqual([]);
+  });
+
+  it('reports ranges with their line', () => {
+    const text = "packages:\n  - '.'\noverrides:\n  'a>b': ^1.0.0\n  c: '>=2'\n";
+    expect(checkWorkspaceOverrides(text, file)).toEqual([
+      'pnpm-workspace.yaml:4: overrides.a>b is "^1.0.0" – use an exact version',
+      'pnpm-workspace.yaml:5: overrides.c is ">=2" – use an exact version',
+    ]);
+  });
+
+  it.each(['overrides: # why', '"overrides":', "'overrides':", 'overrides :'])(
+    'finds the block after %s',
+    (key) => {
+      expect(checkWorkspaceOverrides(`${key}\n  a: ^1.0.0\n`, file)).toEqual([
+        'pnpm-workspace.yaml:2: overrides.a is "^1.0.0" – use an exact version',
+      ]);
+    },
+  );
+
+  it('treats # as a comment only after a space', () => {
+    expect(checkWorkspaceOverrides('overrides:\n  a: 1.0.0#x\n', file)).toEqual([
+      'pnpm-workspace.yaml:2: overrides.a is "1.0.0#x" – use an exact version',
+    ]);
+  });
+
+  it('reports an inline map, which it cannot check', () => {
+    expect(checkWorkspaceOverrides('overrides: { a: ^1.0.0 }\n', file)).toEqual([
+      'pnpm-workspace.yaml:1: write overrides as a block, one per line',
+    ]);
+  });
+
+  it('ignores other settings', () => {
+    expect(checkWorkspaceOverrides('allowBuilds:\n  esbuild: false\n', file)).toEqual([]);
   });
 });
 
