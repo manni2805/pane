@@ -1,6 +1,6 @@
 # Tokens
 
-All design tokens of Pane 3.17.2. The source is [`projects/pane/styles/tokens.json`](../../projects/pane/styles/tokens.json); the CSS variables in `tokens.css` are generated from it with `pnpm tokens:build` (`--<name>`). Use the variables, never the raw values. The contrast pairs the brand book requires are listed in [`tokens.contrast.json`](../../projects/pane/styles/tokens.contrast.json) and checked by a unit test.
+All design tokens of Pane 3.17.4. The source is [`projects/pane/styles/tokens.json`](../../projects/pane/styles/tokens.json); the CSS variables in `tokens.css` are generated from it with `pnpm tokens:build` (`--<name>`). Use the variables, never the raw values. The contrast pairs the brand book requires are listed in [`tokens.contrast.json`](../../projects/pane/styles/tokens.contrast.json) and checked by a unit test.
 
 ## Colour
 
