@@ -47,7 +47,7 @@ export class PnIconButton {
   /** @deprecated since specification 2.2.0: every icon button has one size; `sm` renders like the default. */
   readonly size = input<'sm' | 'md'>('md');
   readonly badge = input<number | string>();
-  /** Counter for screen readers instead of “3 new”. */
+  /** Counter for screen readers instead of “3 new”. Keep the visible number in it (WCAG 2.5.3). */
   readonly badgeLabel = input<string>();
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly type = input<'button' | 'submit' | 'reset'>('button');
@@ -56,7 +56,7 @@ export class PnIconButton {
   protected readonly count = computed(() => countText(this.badge()));
   protected readonly name = computed(() =>
     this.count()
-      ? `${this.label()}, ${this.badgeLabel() || this.i18n.texts().newCount(this.badge() ?? '')}`
+      ? `${this.label()}, ${this.badgeLabel() || this.i18n.texts().newCount(this.count() ?? '')}`
       : this.label(),
   );
   protected readonly classes = computed(() => {

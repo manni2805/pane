@@ -85,9 +85,9 @@ describe('PnIconButton', () => {
     update((h) => h.badge.set(12));
     expect(button.querySelector('.pn-count')?.textContent).toBe('9+');
     expect(button.querySelector('.pn-count')?.getAttribute('aria-hidden')).toBe('true');
-    expect(button.getAttribute('aria-label')).toBe('Notifications, 12 new');
+    expect(button.getAttribute('aria-label')).toBe('Notifications, 9+ new');
     update(() => TestBed.inject(PnI18n).setLang('de'));
-    expect(button.getAttribute('aria-label')).toBe('Notifications, 12 neu');
+    expect(button.getAttribute('aria-label')).toBe('Notifications, 9+ neu');
     update((h) => h.badgeLabel.set('12 unread'));
     expect(button.getAttribute('aria-label')).toBe('Notifications, 12 unread');
     update((h) => h.badge.set(0));
