@@ -224,6 +224,14 @@ describe('PnStepper', () => {
       expect(host.control.dirty).toBe(true);
     });
 
+    it('is not dirty after a press at the edge that arrives before the key is disabled', () => {
+      const { keys, host } = setup(FormHost);
+      host.control.setValue(1);
+      keys().minus.click();
+      expect(host.control.value).toBe(1);
+      expect(host.control.dirty).toBe(false);
+    });
+
     it('is touched when focus leaves the stepper, not when it moves between the keys', () => {
       const { keys, host } = setup(FormHost);
       keys().minus.focus();
