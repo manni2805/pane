@@ -56,7 +56,10 @@ const minor = (host: HTMLElement) => host.querySelector('.pn-amt-minor')?.textCo
 
 describe('PnAmount', () => {
   // PnI18n.setLang() writes <html lang>; leave the document as it was for the next spec.
-  afterEach(() => (document.documentElement.lang = ''));
+  afterEach(() => {
+    document.documentElement.lang = '';
+    vi.unstubAllGlobals();
+  });
 
   it.each([
     ['en', '€12,200.67', '.67'],
@@ -136,6 +139,14 @@ describe('PnAmount', () => {
     fixture.componentInstance.shown.set(true);
     fixture.detectChanges();
     expect(host.textContent).toBe('€9.99');
+  });
+
+  it('reads its content on the server, where no render hooks run', () => {
+    vi.stubGlobal('ngServerMode', true);
+    TestBed.inject(PnI18n).setLang('en');
+    const fixture = TestBed.createComponent(ContentHost);
+    fixture.detectChanges();
+    expect(minor(amount(fixture.nativeElement))).toBe('.67');
   });
 
   it('follows content that an OnPush component passes through', async () => {

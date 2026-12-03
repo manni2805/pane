@@ -52,6 +52,13 @@ class RichHost {}
 // eslint-disable-next-line @typescript-eslint/no-extraneous-class -- a host component without inputs
 class ScopedHost {}
 
+@Component({
+  imports: [PnStat],
+  template: '<pn-stat label="Balance"><span pnHint>in November</span></pn-stat>',
+})
+// eslint-disable-next-line @typescript-eslint/no-extraneous-class -- a host component without inputs
+class HintHost {}
+
 @Directive({ selector: '[pnTestHint]', host: { '(click)': 'clicked = true' } })
 class TestHint {
   clicked = false;
@@ -85,7 +92,10 @@ const text = (root: Element, selector: string) => root.querySelector(selector)?.
 
 describe('PnStat', () => {
   const initialLang = document.documentElement.lang;
-  afterEach(() => (document.documentElement.lang = initialLang));
+  afterEach(() => {
+    document.documentElement.lang = initialLang;
+    vi.unstubAllGlobals();
+  });
 
   it('is a card with the label before the value and no footer', () => {
     const { host } = render();
@@ -165,6 +175,24 @@ describe('PnStat', () => {
     expect(host.querySelector('pn-badge')).toBeNull();
     update((h) => h.hint.set(undefined));
     expect(host.querySelector('.pn-stat-foot')).toBeNull();
+  });
+
+  it('shows a hint that comes only as a slot', () => {
+    const fixture = TestBed.createComponent(HintHost);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(text(el, '.pn-stat-foot > .pn-stat-hint')).toBe('in November');
+    expect(el.querySelector('pn-badge')).toBeNull();
+  });
+
+  it('reads its slots on the server, where no render hooks run', () => {
+    vi.stubGlobal('ngServerMode', true);
+    const fixture = TestBed.createComponent(SlotHost);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(text(el, '.pn-stat-value > button.own')).toBe('€1.50');
+    expect(text(el, '.pn-stat-foot > pn-badge')).toBe('12% less');
+    expect(text(el, '.pn-stat-foot > .pn-stat-hint')).toBe('than October');
   });
 
   it('takes every part as a slot and keeps elements of the app', () => {
