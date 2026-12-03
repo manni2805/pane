@@ -23,6 +23,7 @@ export abstract class PnFieldControl implements ControlValueAccessor {
   /** Id of the native control; generated when not set. */
   readonly id = input<string>();
   readonly name = input<string>();
+  readonly autocomplete = input<string>();
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly required = input(false, { transform: booleanAttribute });
   /** Accessible name for the rare field without a visible label. */
@@ -59,7 +60,6 @@ export abstract class PnTextControl extends PnFieldControl {
   readonly value = model('');
   readonly placeholder = input<string>();
   readonly readonly = input(false, { transform: booleanAttribute });
-  readonly autocomplete = input<string>();
   readonly enterkeyhint = input<string>();
   readonly minlength = input<number | string>();
   readonly maxlength = input<number | string>();

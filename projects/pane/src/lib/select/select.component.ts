@@ -36,6 +36,7 @@ export interface PnSelectOption {
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PnSelect), multi: true }],
   // The reference wraps the field in a <div>; the host takes its place. [hidden] keeps working.
   styles: 'pn-select:where(:not([hidden])) { display: block; }',
+  // `selected` on the placeholder makes it the option a native form reset returns to; the value wins otherwise.
   // The chevron lies beside the <select> and must not catch the pointer. components.css says so for a direct
   // svg child; here pn-icon sits in between.
   template: `@if (label()) {
@@ -51,6 +52,7 @@ export interface PnSelectOption {
         #control
         [attr.id]="controlId()"
         [attr.name]="name() ?? null"
+        [attr.autocomplete]="autocomplete() ?? null"
         [class.pn-placeholder]="index() < 0 || !value()"
         [required]="required()"
         [disabled]="isDisabled()"
@@ -61,7 +63,7 @@ export interface PnSelectOption {
         (blur)="onTouched()"
       >
         @if (placeholder()) {
-          <option value="" disabled hidden>{{ placeholder() }}</option>
+          <option value="" disabled hidden selected>{{ placeholder() }}</option>
         }
         @for (o of options(); track o.value) {
           <option [value]="o.value" [disabled]="!!o.disabled">{{ o.label }}</option>

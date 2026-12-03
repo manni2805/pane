@@ -15,6 +15,7 @@ const COUNTRIES: PnSelectOption[] = [
   template: `<pn-select
     id="country"
     name="country"
+    autocomplete="country"
     label="Country"
     [options]="options()"
     [placeholder]="placeholder()"
@@ -69,6 +70,7 @@ describe('PnSelect', () => {
       const { el, select } = await setup(Host);
       expect(el.querySelector('label')?.control).toBe(select);
       expect([select.id, select.name, select.required]).toEqual(['country', 'country', true]);
+      expect(select.getAttribute('autocomplete')).toBe('country');
       const box = select.parentElement!;
       expect(Array.from(box.classList)).toEqual(['pn-field', 'pn-field-select']);
       const paths = Array.from(box.querySelectorAll('path')).map((p) => p.getAttribute('d'));
@@ -119,6 +121,27 @@ describe('PnSelect', () => {
       expect(select.options[0]?.hidden).toBe(true);
       expect(select.value).toBe('');
       expect(select.classList).toContain('pn-placeholder');
+    });
+
+    it('returns to the placeholder, not to the first option, when the surrounding form is reset', async () => {
+      const { fixture, el, select, shown, host } = await setup(Host);
+      const form = document.createElement('form');
+      document.body.appendChild(form).appendChild(el);
+      form.reset();
+      await fixture.whenStable();
+      expect(select.form).toBe(form);
+      expect(host.value()).toBeUndefined();
+      expect(shown()).toBe('Choose country');
+    });
+
+    it('keeps the choice when a placeholder is added later', async () => {
+      const { fixture, shown, host } = await setup(Host);
+      host.placeholder.set(undefined);
+      host.value.set('de');
+      await fixture.whenStable();
+      host.placeholder.set('Choose country');
+      await fixture.whenStable();
+      expect(shown()).toBe('Germany');
     });
 
     it('writes the choice back and drops the placeholder colour', async () => {
