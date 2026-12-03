@@ -23,7 +23,8 @@ Chosen option: "Exact versions plus a minimum release age", because a lockfile a
 - Tools: `packageManager` pins pnpm, `.nvmrc` and `engines.node` pin Node; CI reads `.nvmrc`.
 - GitHub Actions by commit SHA with the version as a comment; container images by digest; D2 by version and checksum (ADR-0007).
 - Install scripts of dependencies are disabled unless allowed in `allowBuilds`.
-- `tools/check-pinning.mjs` (`pnpm check:pinning`) fails in CI on any range.
+- Security fixes of transitive dependencies: `overrides` in `pnpm-workspace.yaml`, exact and as narrow as possible. pnpm 12 no longer reads `pnpm.overrides` in `package.json`.
+- `tools/check-pinning.mjs` (`pnpm check:pinning`) fails in CI on any range, also in these overrides.
 - Exception: `peerDependencies` of the published library keep ranges (`>=22.0.0 <23.0.0`), because consuming apps need them to resolve Angular.
 
 Finding during setup: pnpm saves a range when one is typed on the command line (`pnpm add x@^1`), even with `saveExact`. Dependencies are therefore added without a range; the pinning check catches mistakes.

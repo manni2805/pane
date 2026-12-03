@@ -63,6 +63,7 @@ Use any Node version manager that reads `.nvmrc`, then install pnpm with npm as 
 - Add dependencies **without** a range on the command line: `pnpm add -D <name>`. pnpm then saves the exact version (`saveExact`). With `pnpm add -D <name>@^1` it would keep the range.
 - `minimumReleaseAge` in `pnpm-workspace.yaml` makes pnpm ignore versions younger than 7 days.
 - Install scripts of dependencies are disabled (`allowBuilds`); allow one only with a reason.
+- Force a fixed version of a transitive dependency with `overrides` in `pnpm-workspace.yaml`: exact version, limited to the affected parent or version, with the advisory as a comment. pnpm 12 ignores `pnpm.overrides` in `package.json`; the pinning check reports it.
 - Run `pnpm check:pinning` before committing dependency changes.
 
 ## Git hooks

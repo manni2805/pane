@@ -7,6 +7,7 @@ description: Verify that every dependency, tool, action and image is pinned to a
 
 1. Run `pnpm check:pinning`. It fails on:
    - ranges (`^`, `~`, `>`, `<`, `*`, `x`, `latest`, tags, `||`, URLs without a commit) in any `package.json`;
+   - a range under `overrides` in `pnpm-workspace.yaml`, or `pnpm.overrides` in `package.json` (pnpm 12 ignores it);
    - a `packageManager` value that is not `pnpm@<exact>`;
    - `engines.node` that is not exact or differs from `.nvmrc`;
    - a GitHub Action `uses:` without a 40-character commit SHA and a `# vX.Y.Z` comment;
