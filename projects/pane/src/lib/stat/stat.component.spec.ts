@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, Directive, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PN_ICON_PATHS } from '../../icons/pane-icons';
 import { PnI18n } from '../i18n/pn-i18n';
@@ -51,6 +51,22 @@ class RichHost {}
 })
 // eslint-disable-next-line @typescript-eslint/no-extraneous-class -- a host component without inputs
 class ScopedHost {}
+
+@Directive({ selector: '[pnTestHint]', host: { '(click)': 'clicked = true' } })
+class TestHint {
+  clicked = false;
+}
+
+@Component({
+  imports: [PnStat, TestHint],
+  template: `<pn-stat label="Directive"><span pnValue pnTestHint>€1.50</span></pn-stat>
+    <pn-stat label="Button"><button pnValue (click)="clicks = clicks + 1">€2.50</button></pn-stat>
+    <pn-stat label="Emphasis"><em pnValue>€3.50</em></pn-stat>`,
+})
+class ElementHost {
+  readonly hint = viewChild.required(TestHint);
+  clicks = 0;
+}
 
 function render(lang: 'de' | 'en' = 'en', change?: (h: Host) => void) {
   TestBed.inject(PnI18n).setLang(lang);
@@ -117,6 +133,17 @@ describe('PnStat', () => {
     expect(value?.querySelector('pn-amount')).toBeNull();
     expect(value?.querySelector('b')?.textContent).toBe('4.2');
     expect(value?.textContent?.trim()).toBe('4.2 km');
+  });
+
+  it('keeps an element with a directive or with a meaning of its own', () => {
+    const fixture = TestBed.createComponent(ElementHost);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    el.querySelector<HTMLElement>('.pn-stat-value > span')?.click();
+    expect(fixture.componentInstance.hint().clicked).toBe(true);
+    el.querySelector<HTMLElement>('.pn-stat-value > button')?.click();
+    expect(fixture.componentInstance.clicks).toBe(1);
+    expect(text(el, '.pn-stat-value > em')).toBe('€3.50');
   });
 
   it('shows the change as a badge whose tone says whether it is good', () => {

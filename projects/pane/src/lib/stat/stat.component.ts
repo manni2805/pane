@@ -24,8 +24,9 @@ export type PnStatDeltaTone = 'neutral' | 'success' | 'warning' | 'danger';
  * </pn-stat>
  * ```
  *
- * The value is fully formatted. A plain string is set in `Amount`; a value with nested markup, a component
- * or attributes of its own (class, data-…) stays as it is – put a `<pn-amount>` into it if needed.
+ * The value is fully formatted. A plain string in an `<ng-container>`, `<span>` or `<div>` is set in `Amount`;
+ * any other element, nested markup or further attributes (class, directive …) stay as they are – put a
+ * `<pn-amount>` into it if needed. A listener alone cannot be detected: use a `<button>` for an action.
  * `deltaTone` says whether the change is good, not whether it goes up.
  */
 @Component({

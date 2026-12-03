@@ -14,23 +14,24 @@ export interface PnProjected {
   /** Whether there is any projected element or text. */
   readonly present: Signal<boolean>;
   /**
-   * Whether the content is a plain string: text, or plain elements around text. A component, nested
-   * markup or an attribute besides the slot name means that the app wants its own element.
+   * Whether the content is a plain string: text, or a bare `<span>` or `<div>` around text. Any other
+   * element, nested markup or an attribute besides `pnValue` (a directive, a class …) means that the app
+   * wants its own element.
    */
   readonly plain: Signal<boolean>;
   /** Reads the nodes again; call it in `ngAfterContentChecked`. */
   read(): void;
 }
 
-/** The slot name (`pnValue`) and the attributes of Angular's emulated style encapsulation. */
-const OWN_ATTRIBUTE = /^(pn[a-z]+|_ng(content|host)-.*)$/;
+/** The slot name `pnValue` and the attributes of Angular's emulated style encapsulation. */
+const OWN_ATTRIBUTE = /^(pnvalue|_ng(content|host)-.*)$/;
 
 function isPlain(node: Node): boolean {
   if (node.nodeType !== 1 /* element */) return true;
   const element = node as Element;
   return (
     element.childElementCount === 0 &&
-    !element.localName.includes('-') &&
+    (element.localName === 'span' || element.localName === 'div') &&
     Array.from(element.attributes).every((attribute) => OWN_ATTRIBUTE.test(attribute.name))
   );
 }
