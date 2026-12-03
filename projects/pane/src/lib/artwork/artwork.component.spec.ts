@@ -82,28 +82,48 @@ describe('PnArtwork', () => {
 
   it('hangs each shape on its corner with the numbers of the specification', () => {
     const { el, update } = render();
-    update((h) => h.variant.set('orbit'));
-    const boxes = Array.from(el.querySelectorAll('svg svg'));
-    expect(boxes.map((b) => b.getAttribute('preserveAspectRatio'))).toEqual([
-      'xMinYMax meet',
-      'xMaxYMin meet',
-      'xMaxYMax meet',
-    ]);
-    expect(boxes[0]?.getAttribute('viewBox')).toBe('0 0 100 100');
-    const numbers = (node: Element | null | undefined, names: string[]) =>
-      names.map((n) => node?.getAttribute(n));
-    expect(numbers(boxes[0]?.querySelector('circle'), ['cx', 'cy', 'r'])).toEqual([
-      '46.7',
-      '60',
-      '36.7',
-    ]);
-    expect(numbers(boxes[1]?.querySelector('rect'), ['x', 'y', 'width', 'height', 'rx'])).toEqual([
-      '42',
-      '18.7',
-      '50',
-      '18.7',
-      '9.3',
-    ]);
+    const expected: Record<ArtworkVariant, string[]> = {
+      dune: [
+        'xMinYMax -10 66.7 73.3 50 7.3',
+        'xMaxYMin 75 20 11.7',
+        'xMaxYMax 46.7 73.3 66.7 46.7 7.3',
+      ],
+      shore: [
+        'xMinYMin -6.7 -23.3 80 43.3 7.3',
+        'xMidYMax -1000 73.3 2100 40 0',
+        'xMinYMax 26.7 73.3 8',
+      ],
+      nook: [
+        'xMaxYMin 53.3 -13.3 56.7 50 7.3',
+        'xMinYMax 10.7 73.3 50 36.7 7.3',
+        'xMaxYMax 50 75.3 30 14.7 7.3',
+      ],
+      stack: [
+        'xMidYMid 6.7 18.7 50 50 7.3',
+        'xMidYMid 40 41.3 50 50 7.3',
+        'xMaxYMin 72.7 23.3 9.3',
+      ],
+      orbit: ['xMinYMax 46.7 60 36.7', 'xMaxYMin 42 18.7 50 18.7 9.3', 'xMaxYMax 72 72.7 11.3'],
+      arch: [
+        'xMidYMax M23.3 110V50a26.7 26.7 0 0 1 53.4 0V110Z',
+        'xMidYMax -1000 83.3 2100 30 0',
+        'xMinYMin 23.3 29.3 10',
+      ],
+    };
+    const names = ['x', 'y', 'width', 'height', 'rx', 'cx', 'cy', 'r', 'd'];
+    for (const variant of Object.keys(expected) as ArtworkVariant[]) {
+      update((h) => h.variant.set(variant));
+      const boxes = Array.from(el.querySelectorAll('svg svg'));
+      expect(boxes.map((b) => b.getAttribute('viewBox'))).toEqual(Array(3).fill('0 0 100 100'));
+      expect(
+        boxes.map((b) =>
+          [
+            b.getAttribute('preserveAspectRatio')?.replace(' meet', ''),
+            ...names.map((n) => b.firstElementChild?.getAttribute(n)).filter((v) => v != null),
+          ].join(' '),
+        ),
+      ).toEqual(expected[variant]);
+    }
   });
 
   it('gives the same seed the same picture, and 12 pictures in all', () => {
