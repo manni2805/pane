@@ -182,6 +182,25 @@ describe('PnBanner', () => {
       expect(onClick).toHaveBeenCalledTimes(1);
     });
 
+    it('calls both actions as methods of their object, so that they may use this', () => {
+      const { query, update } = render();
+      const called: string[] = [];
+      const entry = (label: string) => ({
+        label,
+        onClick(this: PnBannerAction) {
+          called.push(this.label);
+        },
+      });
+      update((h) => {
+        h.action.set(entry('Pay') as PnBannerAction);
+        h.secondaryAction.set(entry('Later') as PnBannerAction);
+      });
+      query('.full .pn-banner-action').click();
+      query('.full .pn-banner-action-secondary').click();
+      vi.advanceTimersByTime(360);
+      expect(called).toEqual(['Pay', 'Later']);
+    });
+
     it.each(['attribute', 'media query'])('closes at once with reduced motion (%s)', (source) => {
       if (source === 'attribute') document.documentElement.setAttribute('data-reduce-motion', '');
       else vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce') }));

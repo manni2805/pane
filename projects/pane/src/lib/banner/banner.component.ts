@@ -77,7 +77,7 @@ const RETURN_MS = 120;
             <button
               type="button"
               class="pn-banner-action pn-banner-action-secondary"
-              (click)="leave(second.onClick)"
+              (click)="postpone(second)"
             >
               {{ second.label }}
             </button>
@@ -128,6 +128,11 @@ export class PnBanner implements OnInit {
 
   ngOnInit(): void {
     this.closable.set(this.closing.observed);
+  }
+
+  protected postpone(action: PnBannerAction): void {
+    // Not passed on as a bare function: the action may use `this`, as the main action does.
+    this.leave(() => action.onClick());
   }
 
   protected leave(then: () => void): void {
