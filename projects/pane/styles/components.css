@@ -91,6 +91,7 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
   transition: transform var(--pn-dur-spring) var(--pn-spring), box-shadow .3s var(--pn-ease), filter .3s var(--pn-ease), background-color var(--pn-dur-press), opacity var(--pn-dur-press);
 }
 .pn-icbtn:active { transform: scale(1.09) translateY(-1px); transition-duration: .14s, .14s, .14s, var(--pn-dur-press), var(--pn-dur-press); transition-timing-function: var(--pn-ease); }
+.pn-icbtn[disabled] { opacity: var(--opacity-disabled); pointer-events: none; } /* 3.17.3: like every disabled control */
 .pn-icbtn-sm { width: var(--size-control-sm); height: var(--size-control-sm); }
 .pn-icbtn-sm svg { width: 16px; height: 16px; }
 .pn-icbtn-accent { background: var(--accent); color: var(--on-accent); border: 0; box-shadow: var(--shadow-float); }

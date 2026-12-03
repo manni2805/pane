@@ -8,6 +8,15 @@ Pane has a version number following the pattern major.minor.patch. In code it is
 
 Every app notes which version it is on and upgrades deliberately. Every change to the system gets an entry here, newest first.
 
+## 3.17.3 – 3 December 2026
+
+Fix: two gaps of the `IconButton`, found while porting it to Angular.
+
+**Fixed**
+- `components.css`: `.pn-icbtn[disabled]` fades to `opacity-disabled` and takes the pointer off, as the brand book requires for every disabled control.
+- `IconButton`: the default counter text for screen readers names the visible number (“9+ new” instead of “12 new”), so that the visible label is part of the name (WCAG 2.5.3).
+- `Pane.version` is `3.17.3`.
+
 ## 3.17.2 – 3 December 2026
 
 Fix: the disabled `Segmented` looked enabled. The brand book requires 40 % opacity for every disabled control; `components.css` had no rule for the Segmented (reported in the Angular library, manni2805/pane#11).

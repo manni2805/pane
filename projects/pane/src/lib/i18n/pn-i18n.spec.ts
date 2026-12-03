@@ -8,7 +8,12 @@ describe('built-in texts', () => {
   it('has no empty text and the same keys in both languages', () => {
     expect(Object.keys(PN_TEXTS_DE).sort()).toEqual(Object.keys(PN_TEXTS_EN).sort());
     for (const texts of [PN_TEXTS_DE, PN_TEXTS_EN]) {
-      for (const [key, value] of Object.entries(texts)) expect(value, key).not.toHaveLength(0);
+      for (const [key, value] of Object.entries(texts)) {
+        const text =
+          typeof value === 'function' ? (value as (...a: number[]) => string)(2, 3) : value;
+        expect(text, key).not.toHaveLength(0);
+        expect(String(text), key).not.toContain('undefined');
+      }
     }
   });
 

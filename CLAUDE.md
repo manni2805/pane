@@ -6,7 +6,7 @@ This file is read by Claude Code at the start of every session. It is binding. T
 
 - **Pane** is the shared design system of a collection of self-hostable, open-source everyday apps. The first consumer is **FinTrack**.
 - This repository is the **Angular library** `@manni2805/pane`: tokens, global styles, icons, i18n (`de` / `en`) and standalone components with the `pn` prefix.
-- The **specification** is Pane 3.17.2: `docs/explanation/brand-book.md`, `docs/reference/components/*.md` (61 pages), `docs/reference/angular-components.md`, `docs/reference/storybook-plan.md`. The docs are the source of truth; code follows them.
+- The **specification** is Pane 3.17.3: `docs/explanation/brand-book.md`, `docs/reference/components/*.md` (61 pages), `docs/reference/angular-components.md`, `docs/reference/storybook-plan.md`. The docs are the source of truth; code follows them.
 - The package version (starting at `0.1.0`) is independent of the specification version (see `docs/adr/`).
 - License: Apache-2.0. Exception: the Geist fonts (OFL-1.1, `LICENSES/`). Bank logos never go into this repository.
 
