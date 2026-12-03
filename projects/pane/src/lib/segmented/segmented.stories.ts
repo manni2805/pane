@@ -15,7 +15,7 @@ const meta: Meta<PnSegmented> = {
     docs: {
       description: {
         component:
-          'Switch between 2–5 equal views of the same data: `<pn-segmented [options]="o" [(value)]="v" label="…" />` or with a form control. Behaves like a radio group: arrow keys change the selection, Tab moves out. Selected: `ink`, semibold; the `accent-tint` glass thumb is the second stage and not implemented yet. Not for navigation – use the TabBar.',
+          'Switch between 2–5 equal views of the same data: `<pn-segmented [options]="o" [(value)]="v" label="…" />` or with a form control. Behaves like a radio group: arrow keys change the selection, Tab moves out. Selected: `ink`, semibold, on an `accent-tint` thumb that glides with a spring; press and slide along the group to select on release. Not for navigation – use the TabBar.',
       },
     },
   },

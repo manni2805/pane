@@ -33,6 +33,7 @@ The package version is independent of the version of the Pane specification it i
 - `PnSpinner`: unit tests for the status role, size, built-in name in `de`/`en` (also after a language switch) and a label of its own; stories under Components › Spinner.
 - `PnButton`: unit tests for the five variants and their `pn-` classes, sizes, `block`, icon and custom icon slot, `type`, disabled and loading; stories under Components › Button.
 - `PnSegmented`: unit tests for the radio group markup and ARIA, roving tab order, `model()`, arrow keys and the `ControlValueAccessor`; stories under Components › Segmented.
+- `PnSegmented`: the `accent-tint` thumb glides to the selected option; pressing and sliding along the group selects on release; Home and End select the first and last option.
 
 ### Changed
 
