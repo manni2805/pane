@@ -422,6 +422,17 @@ describe('PnMultiSelect', () => {
       expect(panel()?.classList).not.toContain('pn-multi-up');
       expect(listHeight(panel())).toBe('120px'); // 500 − 300 − 16 − 80 = 104, never below 120
     });
+
+    it('does not open upwards beyond the top of a surrounding sheet', async () => {
+      layout({ top: 260, bottom: 460, left: 20 });
+      const { root, trigger, panel, click } = setup(Host);
+      const sheet = document.createElement('div');
+      sheet.className = 'pn-sheet';
+      document.body.appendChild(sheet).appendChild(root.parentElement!);
+      await click(trigger);
+      expect(panel()?.classList).toContain('pn-multi-up');
+      expect(listHeight(panel())).toBe('120px'); // 260 − 100 − 16 − 80 = 64, never below 120
+    });
   });
 
   describe('forms', () => {
@@ -448,11 +459,15 @@ describe('PnMultiSelect', () => {
 
     it('shows the value the control was set back to', async () => {
       const { trigger, boxes, click, text, host } = setup(FormHost);
+      const changes: (string[] | null)[] = [];
       host.control.valueChanges.subscribe((v) => {
+        changes.push(v);
         if ((v?.length ?? 0) > 1) host.control.setValue(['cash']);
       });
       await click(trigger);
       await click(boxes()[0]!);
+      // The choice and the answer of the app, nothing more from setting the checkbox back.
+      expect(changes).toEqual([['cash', 'giro'], ['cash']]);
       expect(host.control.value).toEqual(['cash']);
       expect(checked(boxes())).toEqual([false, true, false, false]);
       expect(text()).toBe('Cash');
