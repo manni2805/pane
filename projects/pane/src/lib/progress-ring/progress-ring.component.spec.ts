@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { PnIcon } from '../icon/icon.component';
 import { PnProgressRing } from './progress-ring.component';
 
 @Component({
@@ -33,6 +34,15 @@ class Host {
 })
 // eslint-disable-next-line @typescript-eslint/no-extraneous-class -- a host component without inputs
 class BareHost {}
+
+@Component({
+  imports: [PnProgressRing, PnIcon],
+  template: `<pn-progress-ring label="Step goal" [value]="1"
+    ><pn-icon name="check"
+  /></pn-progress-ring>`,
+})
+// eslint-disable-next-line @typescript-eslint/no-extraneous-class -- a host component without inputs
+class IconHost {}
 
 describe('PnProgressRing', () => {
   let frames: Map<number, FrameRequestCallback>;
@@ -214,6 +224,13 @@ describe('PnProgressRing', () => {
     const ring = (fixture.nativeElement as HTMLElement).querySelector('pn-progress-ring');
     expect(ring?.querySelector('.pn-ring-label')?.textContent).toBe('7/10');
     expect(ring?.getAttribute('aria-valuenow')).toBe('7');
+  });
+
+  it('shows an icon without any text in the centre', () => {
+    const fixture = TestBed.createComponent(IconHost);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.pn-ring-label > pn-icon > svg')).not.toBeNull();
   });
 
   it('draws a half ring from the left over the top to the right', () => {
