@@ -168,7 +168,14 @@ describe('PnTabBar', () => {
       });
     }
     const pointer = (target: HTMLElement, type: string, clientX: number) =>
-      target.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, clientX }));
+      target.dispatchEvent(
+        new PointerEvent(type, {
+          bubbles: true,
+          pointerId: 1,
+          buttons: type === 'pointerup' ? 0 : 1,
+          clientX,
+        }),
+      );
 
     it('sits behind the tabs, hidden from assistive technology, and follows the value', async () => {
       const { bar, tabs, update } = setup();
