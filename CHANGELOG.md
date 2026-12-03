@@ -14,7 +14,7 @@ The package version is independent of the version of the Pane specification it i
 - Claude Code setup: `CLAUDE.md` working agreement, permission rules and format hook, project skills, read-only PR reviewer agent.
 - Contributing guide and development documentation.
 - Angular 22 workspace with the library `@manni2805/pane` (prefix `pn`), strict TypeScript and template checks, Vitest unit tests.
-- `PANE_SPEC_VERSION`: the version of the Pane specification the package implements (3.17.1).
+- `PANE_SPEC_VERSION`: the version of the Pane specification the package implements (3.17.2).
 - ESLint (angular-eslint, typescript-eslint) and Prettier.
 - Pinning check `pnpm check:pinning` for dependencies, Node and pnpm versions, GitHub Actions, container images and tool checksums.
 - Git hooks with lefthook: commitlint (body required) and Prettier/ESLint on staged files.
@@ -31,13 +31,17 @@ The package version is independent of the version of the Pane specification it i
 - Visual and accessibility tests: Playwright checks every story with axe in light and dark and compares screenshots (light/dark, `de`/`en`, 390/1440 px, all accents) in the pinned Playwright container – locally with `pnpm test:visual`, in CI as "Visual and accessibility tests".
 - `PnSegmented`: unit tests for the radio group markup and ARIA, roving tab order, `model()`, arrow keys and the `ControlValueAccessor`; stories under Components › Segmented.
 
+### Changed
+
+- Pane specification 3.17.2: `components.css` and `Segmented.md` describe the disabled Segmented (`PANE_SPEC_VERSION` is `3.17.2`).
+
 ### Fixed
 
 - `PnSegmented`: while nothing is selected, the first option is in the tab order; before, no option could be reached with Tab.
 - `PnSegmented`: the form control becomes touched when focus leaves the group, not when an option is selected.
 - `PnSegmented`: selecting the option that is already selected no longer marks the form dirty; `null` from a form reset selects nothing.
 - `PnSegmented`: labels are wrapped in `pn-seg-label`, so `components.css` cuts long labels with “…”.
-- `PnSegmented`: a disabled form control fades the whole group (`pn-seg-disabled`, 40 % opacity) and sets `aria-disabled`; before, it looked enabled. The rule is new in `components.css`; the specification moves to 3.17.2 (`PANE_SPEC_VERSION`).
+- `PnSegmented`: a disabled form control fades the whole group (`pn-seg-disabled`, 40 % opacity) and sets `aria-disabled`; before, it looked enabled. The rule is new in `components.css`.
 - `tokens.json`: the `usage` texts of `title-3`, `radius-sm` and `layer-dialog` are translated from German to English.
 
 [Unreleased]: https://github.com/manni2805/pane/commits/develop
