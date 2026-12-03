@@ -171,6 +171,14 @@ describe('PnPaletteSwitch', () => {
       });
       expect([on(), attribute(), localStorage.getItem(KEY)]).toEqual(['false', null, null]);
     });
+
+    it('treats an unknown value of the app as standard', async () => {
+      const { on } = await setup(Host, (h) => {
+        h.storageKey.set(KEY);
+        h.value.set('neon' as PnPalette);
+      });
+      expect([on(), attribute(), localStorage.getItem(KEY)]).toEqual(['false', null, null]);
+    });
   });
 
   describe('storage', () => {
@@ -204,6 +212,15 @@ describe('PnPaletteSwitch', () => {
       expect([on(), attribute()]).toEqual(['true', 'soft']);
       expect(Storage.prototype.getItem).toHaveBeenCalled();
       expect(Storage.prototype.setItem).toHaveBeenCalled();
+    });
+
+    it('still switches when the browser refuses the storage itself', async () => {
+      vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+        throw new DOMException('denied', 'SecurityError');
+      });
+      const { on, click } = await setup(Host, (h) => h.storageKey.set(KEY));
+      await click();
+      expect([on(), attribute()]).toEqual(['true', 'soft']);
     });
 
     it('is left alone on the server', async () => {
