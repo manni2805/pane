@@ -42,6 +42,7 @@ let groups = 0;
     '[attr.aria-disabled]': 'isDisabled() || null',
     '(focusout)': 'blurred($event)',
   },
+  // The `checked` attribute follows the value, because a reset button makes the browser go back to it.
   template: `<ng-template #star let-fill>
       <span class="pn-star">
         <svg
@@ -82,6 +83,7 @@ let groups = 0;
             [attr.name]="groupName()"
             [value]="n"
             [attr.aria-label]="i18n.texts().stars(n)"
+            [attr.checked]="n === current() ? '' : null"
             [checked]="n === current()"
             [disabled]="isDisabled()"
             (change)="pick(n)"

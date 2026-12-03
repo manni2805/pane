@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { PN_ICON_PATHS } from '../../icons/pane-icons';
 import { PnI18n } from '../i18n/pn-i18n';
 import { PnRating } from './rating.component';
@@ -46,6 +46,17 @@ class OutputHost {
 })
 class FormHost {
   readonly control = new FormControl<number | null>(2);
+}
+
+@Component({
+  imports: [PnRating, ReactiveFormsModule],
+  template: `<form [formGroup]="form">
+    <pn-rating formControlName="field" />
+    <button type="reset">Reset</button>
+  </form>`,
+})
+class ResetHost {
+  readonly form = new FormGroup({ field: new FormControl(2, { nonNullable: true }) });
 }
 
 function setup<T>(type: new () => T) {
@@ -254,6 +265,28 @@ describe('PnRating', () => {
       await fixture.whenStable();
       expect(radios().map((r) => r.disabled)).toEqual(Array(5).fill(false));
       expect(rating.hasAttribute('aria-disabled')).toBe(false);
+    });
+
+    it('keeps the initial value when a reset button resets an unchanged form', async () => {
+      const { radios, host, fixture } = setup(ResetHost);
+      (fixture.nativeElement as HTMLElement)
+        .querySelector<HTMLElement>('button[type=reset]')
+        ?.click();
+      await fixture.whenStable();
+      expect(host.form.value.field).toBe(2);
+      expect(radios().map((r) => r.checked)).toEqual([false, true, false, false, false]);
+    });
+
+    it('goes back to the initial value when a reset button resets a changed form', async () => {
+      const { radios, host, fixture } = setup(ResetHost);
+      radios()[4]?.click();
+      await fixture.whenStable();
+      (fixture.nativeElement as HTMLElement)
+        .querySelector<HTMLElement>('button[type=reset]')
+        ?.click();
+      await fixture.whenStable();
+      expect(host.form.value.field).toBe(2);
+      expect(radios().map((r) => r.checked)).toEqual([false, true, false, false, false]);
     });
   });
 });
