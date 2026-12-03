@@ -213,6 +213,18 @@ describe('PnAppearanceSettings', () => {
       expect((await press('Tab')).defaultPrevented).toBe(false);
       expect(chosen()).toEqual(['Teal']);
     });
+
+    it('leaves the shortcuts of the browser alone, e.g. Alt and an arrow to go back', async () => {
+      const { dots, chosen, update, host } = await setup(Host);
+      dots()[0]!.focus();
+      for (const modifier of ['altKey', 'ctrlKey', 'metaKey']) {
+        const init = { key: 'ArrowLeft', bubbles: true, cancelable: true, [modifier]: true };
+        const event = new KeyboardEvent('keydown', init);
+        await update(() => dots()[0]!.dispatchEvent(event));
+        expect([modifier, event.defaultPrevented, chosen()]).toEqual([modifier, false, ['Teal']]);
+      }
+      expect(host.changes).toEqual([]);
+    });
   });
 
   describe('a selection of the accents', () => {

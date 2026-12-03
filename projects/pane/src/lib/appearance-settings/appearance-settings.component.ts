@@ -155,7 +155,7 @@ export class PnAppearanceSettings {
       End: accents.length - 1,
     };
     const to = target[e.key];
-    if (to === undefined) return;
+    if (to === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     const next = (to + accents.length) % accents.length;
     this.accent.set(accents[next]);
