@@ -34,8 +34,8 @@ import { glassClass, type PnMaterial } from '../util/glass';
       <pn-icon [name]="icon()!" [size]="20" />
     }
     <ng-content select="[pnIcon]" />
-    @if (count()) {
-      <span class="pn-count" aria-hidden="true">{{ count() }}</span>
+    @for (c of counts(); track c) {
+      <span class="pn-count" aria-hidden="true">{{ c }}</span>
     }`,
 })
 export class PnIconButton {
@@ -54,6 +54,8 @@ export class PnIconButton {
 
   private readonly i18n = inject(PnI18n);
   protected readonly count = computed(() => countText(this.badge()));
+  /** One entry or none: tracking by the text re-creates the span, so its animation replays per number. */
+  protected readonly counts = computed(() => [this.count()].filter((c) => c !== null));
   protected readonly name = computed(() =>
     this.count()
       ? `${this.label()}, ${this.badgeLabel() || this.i18n.texts().newCount(this.count() ?? '')}`
