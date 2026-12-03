@@ -45,6 +45,7 @@ The package version is independent of the version of the Pane specification it i
 - `PnSwitch`, `PnCheckbox`, `PnRadioGroup`, `PnChip`, `PnStepper`, `PnSlider`, `PnRating`: choice controls with `model()` and `ControlValueAccessor`.
 - `PnFieldGroup`, `PnTextField`, `PnTextArea`, `PnSelect`, `PnDateField`, `PnSearchField`: text and picker fields with label, hint and error, `model()` and `ControlValueAccessor`.
 - `PnSheet`, `PnDialog`, `PnToast` services with their components, `PnMenu`, `PnToaster` and `PnTooltip`: overlays with focus trap, Escape, scroll lock and return of the focus.
+- `PnSparkline`, `PnBarChart`, `PnLineChart`, `PnShareBar`: charts with keyboard readout, a table for screen readers and number formats of the language.
 
 ### Changed
 

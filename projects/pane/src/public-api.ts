@@ -47,5 +47,10 @@ export * from './lib/toast/toast.component';
 export * from './lib/toast/toast.service';
 export * from './lib/toaster/toaster.component';
 export * from './lib/tooltip/tooltip.component';
+export * from './lib/sparkline/sparkline.component';
+export * from './lib/bar-chart/bar-chart.component';
+export * from './lib/line-chart/line-chart.component';
+export * from './lib/share-bar/share-bar.component';
+export type { ChartFormat, ChartSurface } from './lib/chart/chart-format';
 // Internal host directive of PnSegmented; exported only so that tools can resolve it. Not part of the API.
 export { PnSlidePick as ɵPnSlidePick } from './lib/slide/slide-pick.directive';
