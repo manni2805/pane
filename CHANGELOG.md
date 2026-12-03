@@ -14,7 +14,7 @@ The package version is independent of the version of the Pane specification it i
 - Claude Code setup: `CLAUDE.md` working agreement, permission rules and format hook, project skills, read-only PR reviewer agent.
 - Contributing guide and development documentation.
 - Angular 22 workspace with the library `@manni2805/pane` (prefix `pn`), strict TypeScript and template checks, Vitest unit tests.
-- `PANE_SPEC_VERSION`: the version of the Pane specification the package implements (3.17.2).
+- `PANE_SPEC_VERSION`: the version of the Pane specification the package implements (3.17.4).
 - ESLint (angular-eslint, typescript-eslint) and Prettier.
 - Pinning check `pnpm check:pinning` for dependencies, Node and pnpm versions, GitHub Actions, container images and tool checksums.
 - Git hooks with lefthook: commitlint (body required) and Prettier/ESLint on staged files.
@@ -35,6 +35,10 @@ The package version is independent of the version of the Pane specification it i
 - `PnSegmented`: unit tests for the radio group markup and ARIA, roving tab order, `model()`, arrow keys and the `ControlValueAccessor`; stories under Components › Segmented.
 - `PnSegmented`: the `accent-tint` thumb glides to the selected option; pressing and sliding along the group selects on release; Home and End select the first and last option.
 - `PnIconButton` (with counter) and `PnIconGroup`; `PnTexts` contains the built-in texts of all Pane components in German and English.
+- `PnBadge`: small status label with five tones; success, warning and danger bring their icon.
+- `PnAmount`: large money amount with quieter cents; the decimal separator follows the language or `decimal`.
+- `PnStat` and `PnStatGroup`: key-figure card with label, value, change and hint, and the row whose tiles grow with their value and wrap.
+- `PnProgressBar` and `PnProgressRing`: progress for a known share, indeterminate without `value`; the ring also as a half ring with content in the centre.
 
 ### Changed
 
@@ -42,7 +46,7 @@ The package version is independent of the version of the Pane specification it i
 - `PnIcon`: an unknown `name` now warns once per name in development mode; it still draws nothing.
 - `PnButton`: `icon` is typed `IconName | (string & {})` like `PnIcon.name`.
 - `PnButton`: while loading, the spinner is hidden from assistive technology, so the label stays the name of the button; `aria-busy` tells the state.
-- Pane specification 3.17.2: `components.css` and `Segmented.md` describe the disabled Segmented (`PANE_SPEC_VERSION` is `3.17.2`).
+- Pane specification 3.17.4 (`PANE_SPEC_VERSION`): `components.css` and the component pages describe the disabled Segmented (3.17.2) and the disabled IconButton (3.17.3); the muted cents of `Amount` keep 4.5:1 (3.17.4).
 
 ### Fixed
 
