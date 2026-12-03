@@ -31,9 +31,8 @@ interface Slide {
   host: {
     class: 'pn-slide',
     '(pointerdown)': 'down($event)',
-    '(pointermove)': 'move($event)',
     '(pointerup)': 'up($event)',
-    '(pointercancel)': 'end(false)',
+    '(pointercancel)': 'cancel($event)',
     '(lostpointercapture)': 'lost($event)',
   },
 })
@@ -54,6 +53,10 @@ export class PnSlidePick {
         e.preventDefault();
         e.stopPropagation();
       };
+      // A host listener would schedule change detection for every hover move.
+      const move = (e: PointerEvent) => this.move(e);
+      this.bar.addEventListener('pointermove', move);
+      destroyRef.onDestroy(() => this.bar.removeEventListener('pointermove', move));
       this.bar.addEventListener('click', swallow, true);
       destroyRef.onDestroy(() => this.bar.removeEventListener('click', swallow, true));
       if (typeof ResizeObserver === 'undefined') return;
@@ -77,6 +80,9 @@ export class PnSlidePick {
   }
 
   protected down(e: PointerEvent): void {
+    // While a finger slides, a second one is ignored; a press whose release was lost makes way.
+    if (this.slide && this.slide.id !== e.pointerId) return;
+    this.end(false);
     const items = this.items();
     if (!this.source || this.source.disabled?.() || items.length < 2 || e.button !== 0) return;
     const index = this.source.index();
@@ -93,9 +99,14 @@ export class PnSlidePick {
     if (items[index]?.contains(e.target as Node)) this.bar.classList.add('pn-slide-press');
   }
 
-  protected move(e: PointerEvent): void {
+  private move(e: PointerEvent): void {
     const slide = this.slide;
     if (!slide || e.pointerId !== slide.id) return;
+    // The release happened outside, or the control was disabled on the way.
+    if (e.buttons === 0 || this.source?.disabled?.()) {
+      this.end(false);
+      return;
+    }
     if (!slide.moving) {
       if (Math.abs(e.clientX - slide.startX) < 8) return;
       slide.moving = true;
@@ -129,12 +140,17 @@ export class PnSlidePick {
     if (this.slide?.id === e.pointerId) this.end(true);
   }
 
-  /** Touch: the button's implicit capture ends when the bar takes over; only the bar's own loss counts. */
-  protected lost(e: PointerEvent): void {
-    if (e.target === this.bar && this.slide?.moving) this.end(true);
+  protected cancel(e: PointerEvent): void {
+    if (this.slide?.id === e.pointerId) this.end(false);
   }
 
-  protected end(commit: boolean): void {
+  /** Touch: the button's implicit capture ends when the bar takes over; only the bar's own loss counts. */
+  protected lost(e: PointerEvent): void {
+    if (e.target === this.bar && this.slide?.moving && this.slide.id === e.pointerId)
+      this.end(true);
+  }
+
+  private end(commit: boolean): void {
     const slide = this.slide;
     this.slide = null;
     this.bar.classList.remove('pn-slide-press', 'pn-slide-drag');

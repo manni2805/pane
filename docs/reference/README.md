@@ -23,5 +23,4 @@ The component pages, `angular-components.md`, `storybook-plan.md` and `spec-chan
 ## Known gaps of the specification
 
 - `angular-components.md` lists 62 components, the specification has 61 pages: `MultiSelect`, `AvatarGroup` and `Toaster` have no page of their own (they are described with `Select`, `Avatar` and `Toast`); `AppearanceSettings` and `PaletteSwitch` have pages but no types in `index.d.ts`.
-- `Segmented`: the sliding glass thumb (`pn-seg-thumb`) is not ported yet; until then the selection is shown by `aria-checked` and bold text.
 - In the icon SVG files, `trending-up`, `banknote` and `grid` use `currentColor` instead of `ink` (see [icons](icons.md)).

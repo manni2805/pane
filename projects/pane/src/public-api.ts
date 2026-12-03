@@ -10,3 +10,5 @@ export * from './lib/segmented/segmented.component';
 export type { PnMaterial } from './lib/util/glass';
 export * from './lib/icon-button/icon-button.component';
 export * from './lib/icon-group/icon-group.component';
+// Internal host directive of PnSegmented; exported only so that tools can resolve it. Not part of the API.
+export { PnSlidePick as ɵPnSlidePick } from './lib/slide/slide-pick.directive';
