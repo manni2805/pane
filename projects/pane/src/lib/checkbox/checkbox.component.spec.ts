@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { PN_ICON_PATHS } from '../../icons/pane-icons';
 import { PnCheckbox } from './checkbox.component';
 
@@ -41,6 +41,17 @@ class BothHost {}
 })
 class FormHost {
   readonly control = new FormControl<boolean | null>(true);
+}
+
+@Component({
+  imports: [PnCheckbox, ReactiveFormsModule],
+  template: `<form [formGroup]="form">
+    <pn-checkbox formControlName="field">Receive newsletter</pn-checkbox>
+    <button type="reset">Reset</button>
+  </form>`,
+})
+class ResetHost {
+  readonly form = new FormGroup({ field: new FormControl(true, { nonNullable: true }) });
 }
 
 function setup<T>(type: new () => T) {
@@ -202,6 +213,28 @@ describe('PnCheckbox', () => {
       await fixture.whenStable();
       expect(box.disabled).toBe(false);
       expect(label.classList).not.toContain('pn-check-disabled');
+    });
+
+    it('keeps the initial value when a reset button resets an unchanged form', async () => {
+      const { box, host, fixture } = setup(ResetHost);
+      (fixture.nativeElement as HTMLElement)
+        .querySelector<HTMLElement>('button[type=reset]')
+        ?.click();
+      await fixture.whenStable();
+      expect(host.form.value.field).toBe(true);
+      expect(box.checked).toBe(true);
+    });
+
+    it('goes back to the initial value when a reset button resets a changed form', async () => {
+      const { box, host, fixture } = setup(ResetHost);
+      box.click();
+      await fixture.whenStable();
+      (fixture.nativeElement as HTMLElement)
+        .querySelector<HTMLElement>('button[type=reset]')
+        ?.click();
+      await fixture.whenStable();
+      expect(host.form.value.field).toBe(true);
+      expect(box.checked).toBe(true);
     });
   });
 });

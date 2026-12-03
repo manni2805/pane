@@ -32,6 +32,7 @@ import { PnIcon } from '../icon/icon.component';
   ],
   host: { style: 'display: contents' },
   // The fallback of <ng-content> exists only while nothing is projected; that is how the component knows.
+  // The `checked` attribute follows the value, because a reset button makes the browser go back to it.
   template: `<label class="pn-check" [class.pn-check-disabled]="isDisabled()">
     <input
       #box
@@ -40,6 +41,7 @@ import { PnIcon } from '../icon/icon.component';
       [attr.name]="name()"
       [attr.value]="value()"
       [attr.aria-label]="noText() ? label() || null : null"
+      [attr.checked]="checked() ? '' : null"
       [checked]="checked()"
       [indeterminate]="indeterminate()"
       [disabled]="isDisabled()"
