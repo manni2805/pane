@@ -53,6 +53,8 @@ The package version is independent of the version of the Pane specification it i
 - `pnpm storybook` starts again: the dev server needs a `browserTarget`.
 - Pinning check: it checks `overrides` in `pnpm-workspace.yaml` and reports `pnpm.overrides` in `package.json`, which pnpm 12 ignores.
 - `tokens.json`: the `usage` texts of `title-3`, `radius-sm` and `layer-dialog` are translated from German to English.
+- Visual and accessibility tests: the axe checks no longer fail now and then with "Axe is already running"; the a11y addon of Storybook does not run axe next to the suite.
+- Visual tests: screenshots are compared with a colour threshold of 0.05 and at most 100 differing pixels, so faint changes such as a disabled state no longer pass on wide pages.
 
 ### Security
 

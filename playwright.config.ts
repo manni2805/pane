@@ -14,7 +14,16 @@ export default defineConfig({
   retries: 0,
   reporter: process.env['CI'] ? [['list'], ['html', { open: 'never' }]] : 'list',
   expect: {
-    toHaveScreenshot: { maxDiffPixelRatio: 0.001, animations: 'disabled', caret: 'hide' },
+    toHaveScreenshot: {
+      // A run with zero tolerance passed in the pinned container, so the limits can be tight. The
+      // default colour threshold (0.2) hides low-contrast changes such as a disabled row (40 %
+      // opacity). The limit is absolute, because the 0.1 % of the Storybook plan is 1296 pixels
+      // on a 1440 × 900 page; 100 pixels stay below 0.1 % at every size the suite uses.
+      threshold: 0.05,
+      maxDiffPixels: 100,
+      animations: 'disabled',
+      caret: 'hide',
+    },
   },
   use: {
     ...devices['Desktop Chrome'],
