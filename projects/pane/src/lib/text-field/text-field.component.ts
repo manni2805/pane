@@ -1,0 +1,83 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+  forwardRef,
+  input,
+} from '@angular/core';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import type { IconName } from '../../icons/pane-icons';
+import { PnTextControl } from '../field/field-control';
+import { PnFieldHint } from '../field/field-hint.component';
+import { PnIcon } from '../icon/icon.component';
+
+/**
+ * Pane `TextField`: `<pn-text-field label="Name" hint="As on the card" [(value)]="name" />` or with a form
+ * control. Renders the native `<input>`; the attributes it needs (`type`, `placeholder`, `autocomplete`,
+ * `inputmode` …) are inputs with the native names. The value is always the text of the input.
+ * Markup and classes as `TextField` of the reference (pn-field-label, pn-field, pn-field-hint).
+ */
+@Component({
+  selector: 'pn-text-field',
+  standalone: true,
+  imports: [PnIcon, PnFieldHint],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PnTextField), multi: true },
+  ],
+  // The reference wraps the field in a <div>; the host takes its place. [hidden] keeps working.
+  styles: 'pn-text-field:where(:not([hidden])) { display: block; }',
+  template: `@if (label()) {
+      <label class="pn-field-label" [attr.for]="controlId()">{{ label() }}</label>
+    }
+    <div class="pn-field" [class.pn-field-error]="!!error()">
+      <ng-content select="[pnIcon]">
+        @if (icon()) {
+          <pn-icon [name]="icon()!" [size]="18" />
+        }
+      </ng-content>
+      <input
+        #control
+        [attr.id]="controlId()"
+        [attr.name]="name() ?? null"
+        [attr.type]="type() ?? null"
+        [attr.inputmode]="inputmode() ?? null"
+        [attr.placeholder]="placeholder() ?? null"
+        [attr.autocomplete]="autocomplete() ?? null"
+        [attr.enterkeyhint]="enterkeyhint() ?? null"
+        [attr.minlength]="minlength() ?? null"
+        [attr.maxlength]="maxlength() ?? null"
+        [readOnly]="readonly()"
+        [attr.pattern]="pattern() ?? null"
+        [attr.min]="min() ?? null"
+        [attr.max]="max() ?? null"
+        [attr.step]="step() ?? null"
+        [required]="required()"
+        [disabled]="isDisabled()"
+        [attr.aria-label]="ariaLabel() || null"
+        [attr.aria-invalid]="error() ? 'true' : null"
+        [attr.aria-describedby]="error() || hint() ? hintId() : null"
+        (input)="typed()"
+        (blur)="onTouched()"
+      />
+    </div>
+    @if (error() || hint()) {
+      <div pnFieldHint [id]="hintId()" [hint]="hint()" [error]="error()"></div>
+    }`,
+})
+export class PnTextField extends PnTextControl {
+  readonly label = input<string>();
+  readonly hint = input<string>();
+  /** Replaces the hint and marks the control as invalid; says what to do. */
+  readonly error = input<string>();
+  /** A built-in `IconName` or an app icon from `PN_ICONS`; a custom svg goes into the `pnIcon` slot. */
+  readonly icon = input<IconName | (string & {})>();
+  /** Native input type; for dates and search use `pn-date-field` and `pn-search-field`. */
+  readonly type = input<'text' | 'email' | 'password' | 'tel' | 'url' | 'number'>();
+  readonly inputmode = input<string>();
+  readonly pattern = input<string>();
+  readonly min = input<number | string>();
+  readonly max = input<number | string>();
+  readonly step = input<number | string>();
+}

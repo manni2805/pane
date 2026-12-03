@@ -91,6 +91,7 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
   transition: transform var(--pn-dur-spring) var(--pn-spring), box-shadow .3s var(--pn-ease), filter .3s var(--pn-ease), background-color var(--pn-dur-press), opacity var(--pn-dur-press);
 }
 .pn-icbtn:active { transform: scale(1.09) translateY(-1px); transition-duration: .14s, .14s, .14s, var(--pn-dur-press), var(--pn-dur-press); transition-timing-function: var(--pn-ease); }
+.pn-icbtn[disabled] { opacity: var(--opacity-disabled); pointer-events: none; } /* 3.17.3: like every disabled control */
 .pn-icbtn-sm { width: var(--size-control-sm); height: var(--size-control-sm); }
 .pn-icbtn-sm svg { width: 16px; height: 16px; }
 .pn-icbtn-accent { background: var(--accent); color: var(--on-accent); border: 0; box-shadow: var(--shadow-float); }
@@ -209,6 +210,8 @@ button.pn-row:active { background: var(--surface-2); }
 .pn-field textarea { display: block; flex: 1; min-width: 0; margin: 0; border: 0; background: transparent; font: inherit; font-size: calc(16px * var(--pn-text-scale)); line-height: calc(22px * var(--pn-text-scale)); color: var(--ink); padding: 0; resize: vertical; }
 .pn-field textarea::placeholder { color: var(--ink-subtle); }
 .pn-field-search { border-radius: var(--radius-pill); }
+.pn-field:has(input:disabled, textarea:disabled, select:disabled) { opacity: var(--opacity-disabled); } /* 3.17.4: like every disabled control */
+.pn-field select:disabled { opacity: 1; } /* the browser would fade it a second time */
 .pn-field-glass { background: var(--glass-thick); color: var(--ink-muted); -webkit-backdrop-filter: blur(var(--blur-thick)) saturate(var(--saturate-glass)); backdrop-filter: blur(var(--blur-thick)) saturate(var(--saturate-glass)); box-shadow: var(--shadow-glass); }
 .pn-field-glass input::placeholder { color: var(--ink-muted); }
 .pn-field-label { display: block; font-size: calc(13px * var(--pn-text-scale)); line-height: calc(18px * var(--pn-text-scale)); color: var(--ink-muted); margin: 0 0 var(--space-1) var(--space-1); }
@@ -226,7 +229,8 @@ button.pn-row:active { background: var(--surface-2); }
 @keyframes pn-chip-pop { 0% { scale: 1; } 35% { scale: 1.12 .94; } 70% { scale: .97 1.02; } 100% { scale: 1; } }
 .pn-chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pn-chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: transparent; }
-.pn-chip svg { width: 16px; height: 16px; }
+.pn-chip svg { width: 16px; height: 16px; flex: none; }
+.pn-chip[disabled] { opacity: var(--opacity-disabled); pointer-events: none; } /* 3.17.4: like every disabled control */
 .pn-badge { display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 0 var(--space-2); border-radius: var(--radius-xs); font-size: max(11px, calc(11px * var(--pn-text-scale))); line-height: calc(14px * var(--pn-text-scale)); font-weight: 500; letter-spacing: .1px; white-space: nowrap; background: var(--surface-2); color: var(--ink-muted); }
 .pn-badge svg { width: 12px; height: 12px; }
 .pn-badge-accent { background: var(--accent-soft); color: var(--accent); }
@@ -408,6 +412,7 @@ button.pn-row:active { background: var(--surface-2); }
 /* ---------- Rating ---------- */
 .pn-rating { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink); }
 .pn-rating-stars { display: inline-flex; gap: 2px; }
+.pn-rating[aria-disabled="true"] { opacity: var(--opacity-disabled); } /* 3.17.4 */
 .pn-star { position: relative; display: inline-flex; width: 20px; height: 20px; flex: none; }
 .pn-star svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .pn-star-empty { color: var(--outline); }
@@ -1182,10 +1187,10 @@ button.pn-row:active { background: var(--surface-2); }
 
 /* ---------- Amount (3.5.0, 3.5.1 large numbers only): quieter cents. Opacity on the inherited colour: grey on ink, a lighter green or red on +/− ---------- */
 .pn-amt { white-space: nowrap; }
-.pn-amt-minor { opacity: .6; }
-.pn-amt-lg .pn-amt-minor { font-size: .6em; font-weight: 600; letter-spacing: 0; opacity: .55; }
-[data-contrast="more"] .pn-amt-minor, [data-reduce-transparency] .pn-amt-minor { opacity: .75; }
-@media (prefers-contrast: more) { .pn-amt-minor { opacity: .75; } }
+.pn-amt-minor { color: color-mix(in srgb, currentColor 50%, var(--ink-muted)); } /* 3.17.4: a colour instead of opacity, so that the cents keep 4.5:1 */
+.pn-amt-lg .pn-amt-minor { font-size: .6em; font-weight: 600; letter-spacing: 0; }
+[data-contrast="more"] .pn-amt-minor, [data-reduce-transparency] .pn-amt-minor { color: color-mix(in srgb, currentColor 75%, var(--ink-muted)); }
+@media (prefers-contrast: more) { .pn-amt-minor { color: color-mix(in srgb, currentColor 75%, var(--ink-muted)); } }
 /* 3.12.3: a tab keeps room for its whole label (at most 84px, then ellipsis) – "Freistellung" in bold is no longer cut to "Freistellu…"; the rest of the bar is still shared equally */
 .pn-tab { min-width: fit-content; padding: 0 var(--space-2); } /* 3.12.4: side padding so the ends of a long label stay inside the rounded selection pill */
 .pn-tab-label { max-width: min(100%, 84px); }
