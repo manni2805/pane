@@ -85,13 +85,24 @@ describe('PnIconButton', () => {
     update((h) => h.badge.set(12));
     expect(button.querySelector('.pn-count')?.textContent).toBe('9+');
     expect(button.querySelector('.pn-count')?.getAttribute('aria-hidden')).toBe('true');
-    expect(button.getAttribute('aria-label')).toBe('Notifications, 12 new');
+    expect(button.getAttribute('aria-label')).toBe('Notifications, 9+ new');
     update(() => TestBed.inject(PnI18n).setLang('de'));
-    expect(button.getAttribute('aria-label')).toBe('Notifications, 12 neu');
-    update((h) => h.badgeLabel.set('12 unread'));
-    expect(button.getAttribute('aria-label')).toBe('Notifications, 12 unread');
+    expect(button.getAttribute('aria-label')).toBe('Notifications, 9+ neu');
+    update((h) => h.badgeLabel.set('9+ unread'));
+    expect(button.getAttribute('aria-label')).toBe('Notifications, 9+ unread');
     update((h) => h.badge.set(0));
     expect(button.getAttribute('aria-label')).toBe('Notifications');
+  });
+
+  it('re-creates the counter for every new number, so that its animation replays', () => {
+    const { button, update } = render();
+    update((h) => h.badge.set(3));
+    const first = button.querySelector('.pn-count');
+    update((h) => h.disabled.set(true));
+    expect(button.querySelector('.pn-count')).toBe(first);
+    update((h) => h.badge.set(4));
+    expect(button.querySelector('.pn-count')).not.toBe(first);
+    expect(button.querySelectorAll('.pn-count')).toHaveLength(1);
   });
 
   it('is type="button" unless the template says otherwise', () => {

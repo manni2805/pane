@@ -21,7 +21,7 @@ export interface PnSegmentedOption {
 
 /**
  * Pane `Segmented` with two-way binding: `<pn-segmented [options]="o" [(value)]="type" label="Type" />`
- * and as a form field (`formControlName`). Keyboard like a radio group: arrows change, Tab moves out.
+ * and as a form field (`formControlName`). Keyboard like a radio group: arrows, Home and End change, Tab moves out.
  * Exactly one option is in the tab order: the selected one, or the first one while nothing is selected.
  * The form control becomes touched when focus leaves the group. A disabled control dims the whole group
  * (pn-seg-disabled, 40 % opacity like every disabled control) and sets aria-disabled.
@@ -87,7 +87,13 @@ export class PnSegmented implements ControlValueAccessor {
       index: this.index,
       pick: (i) => {
         const option = this.options()[i];
-        if (option) this.pick(option.value);
+        if (!option) return;
+        this.pick(option.value);
+        // The focus stays on the pressed option; the arrow keys go on from the focus, so it moves along.
+        const host = this.host.nativeElement;
+        if (host.contains(host.ownerDocument.activeElement)) {
+          host.querySelectorAll<HTMLElement>('.pn-seg-item')[i]?.focus();
+        }
       },
       disabled: this.isDisabled,
     });
