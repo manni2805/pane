@@ -56,6 +56,7 @@ export type { PnChartFormat, PnChartSurface } from './lib/chart/chart-format';
 export * from './lib/nav-bar/nav-bar.component';
 export * from './lib/tab-bar/tab-bar.component';
 export * from './lib/sidebar/sidebar.component';
+export * from './lib/app-shell/app-shell.component';
 export * from './lib/split-view/split-view.component';
 export * from './lib/tabs/tabs.component';
 export * from './lib/breadcrumb/breadcrumb.component';
