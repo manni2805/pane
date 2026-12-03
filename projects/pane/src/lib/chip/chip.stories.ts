@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/angular';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { PnChip } from './chip.component';
 
 const meta: Meta<PnChip> = {
@@ -17,9 +18,14 @@ export default meta;
 
 type Story = StoryObj<PnChip>;
 
-/** Not selected and selected, with and without an icon, a custom svg, and a label cut with … in a narrow place. */
+/** Not selected and selected, with and without an icon, a custom svg, a label cut with … in a narrow place, and disabled. */
 export const Overview: Story = {
+  decorators: [moduleMetadata({ imports: [ReactiveFormsModule] })],
   render: () => ({
+    props: {
+      off: new FormControl({ value: false, disabled: true }),
+      on: new FormControl({ value: true, disabled: true }),
+    },
     styles: [
       `.ov { display: grid; gap: var(--space-5); color: var(--ink); }
        .ov-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
@@ -46,6 +52,11 @@ export const Overview: Story = {
       <div class="ov-row">
         <span class="ov-label t-caption">narrow</span>
         <div class="ov-narrow"><pn-chip>Recommended restaurants</pn-chip></div>
+      </div>
+      <div class="ov-row">
+        <span class="ov-label t-caption">disabled form control</span>
+        <pn-chip [formControl]="off">Closed</pn-chip>
+        <pn-chip [formControl]="on">Locked</pn-chip>
       </div>
     </div>`,
   }),

@@ -83,6 +83,19 @@ class ResizeObserverStub {
 }
 
 async function render(index = 0) {
+  // The tests run the animation frames themselves: on a busy machine a real one arrives late.
+  const frames = new Map<number, FrameRequestCallback>();
+  let lastFrame = 0;
+  vi.stubGlobal('requestAnimationFrame', (run: FrameRequestCallback) => {
+    frames.set(++lastFrame, run);
+    return lastFrame;
+  });
+  vi.stubGlobal('cancelAnimationFrame', (id: number) => frames.delete(id));
+  const nextFrame = () => {
+    const due = [...frames.values()];
+    frames.clear();
+    due.forEach((run) => run(performance.now()));
+  };
   TestBed.inject(PnI18n).setLang('en');
   const fixture = TestBed.createComponent(Host);
   document.body.appendChild(fixture.nativeElement as HTMLElement);
@@ -117,7 +130,8 @@ async function render(index = 0) {
   const scroll = async (left: number, rest = true) => {
     track.scrollLeft = left;
     track.dispatchEvent(new Event('scroll'));
-    await new Promise((done) => setTimeout(done, rest ? 180 : 40));
+    nextFrame();
+    if (rest) await new Promise((done) => setTimeout(done, 180));
     await fixture.whenStable();
   };
   /** Changes the slides and waits for the carousel to notice. */

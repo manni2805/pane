@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/angular';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { PnRating } from './rating.component';
 
 const meta: Meta<PnRating> = {
@@ -17,10 +18,11 @@ export default meta;
 
 type Story = StoryObj<PnRating>;
 
-/** Display with number and count, stars only, another maximum, no rating; input empty and with a pick. */
+/** Display with number and count, stars only, another maximum, no rating; input empty, with a pick and disabled. */
 export const Overview: Story = {
+  decorators: [moduleMetadata({ imports: [ReactiveFormsModule] })],
   render: () => ({
-    props: { none: undefined, picked: 4 },
+    props: { none: undefined, picked: 4, locked: new FormControl({ value: 3, disabled: true }) },
     styles: [
       `.ov { display: grid; gap: var(--space-5); justify-items: start; color: var(--ink); }
        .ov-item { display: grid; gap: var(--space-2); justify-items: start; }
@@ -41,6 +43,7 @@ export const Overview: Story = {
         <span class="ov-label t-caption">input</span>
         <pn-rating [(value)]="none" label="Your stay" />
         <pn-rating [(value)]="picked" label="Your room" />
+        <pn-rating [formControl]="locked" label="Closed rating" />
       </div>
     </div>`,
   }),
