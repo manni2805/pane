@@ -65,6 +65,8 @@ export class PnModal {
   }
 
   protected key(e: KeyboardEvent): void {
+    // Another overlay lies on top: the key goes on to the document, where that one takes it.
+    if (this.phase() !== undefined && stack.at(-1) !== this) return;
     // A control inside used the key itself, or it belongs to the input method.
     if (e.defaultPrevented || e.isComposing) return;
     if (e.key === 'Escape') {

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, PLATFORM_ID, signal } from '@angular/core';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { PnI18n } from '../i18n/pn-i18n';
 import { PnSheetComponent } from './sheet.component';
@@ -45,6 +45,20 @@ class SlotHost {
 class TwoSheets {
   readonly first = signal(false);
   readonly second = signal(false);
+}
+
+@Component({
+  imports: [PnSheetComponent],
+  template: `<button id="opener">Open</button>
+    @if (mounted()) {
+      <pn-sheet title="Below" open (closed)="closed.push('below')" />
+    }
+    <pn-sheet title="Top" [open]="top()" [autoFocus]="false" (closed)="closed.push('top')" />`,
+})
+class Stacked {
+  readonly mounted = signal(true);
+  readonly top = signal(false);
+  readonly closed: string[] = [];
 }
 
 const layer = () => document.querySelector<HTMLElement>('.pn-layer');
@@ -410,5 +424,48 @@ describe('PnSheetComponent', () => {
     leave(two);
     expect(document.body.style.overflow).toBe('');
     expect(document.activeElement).toBe(opener);
+  });
+
+  it('closes only the top sheet on Escape while the focus is still in the one below', () => {
+    fixture.destroy();
+    const stacked = TestBed.createComponent(Stacked);
+    enter(stacked);
+    stacked.componentInstance.top.set(true);
+    enter(stacked);
+    const below = document.activeElement!;
+    expect(below.closest('.pn-sheet')?.textContent).toContain('Below');
+    press(below, 'Escape');
+    expect(stacked.componentInstance.closed).toEqual(['top']);
+    press(below, 'Tab');
+    expect(document.activeElement?.closest('.pn-sheet')?.textContent).toContain('Top');
+  });
+
+  it('returns the focus also when the app removes the open sheet from its tree', () => {
+    fixture.destroy();
+    const stacked = TestBed.createComponent(Stacked);
+    stacked.componentInstance.mounted.set(false);
+    enter(stacked);
+    const opener = document.getElementById('opener')!;
+    opener.focus();
+    stacked.componentInstance.mounted.set(true);
+    enter(stacked);
+    expect(panel().contains(document.activeElement)).toBe(true);
+    stacked.componentInstance.mounted.set(false);
+    stacked.detectChanges();
+    expect(document.activeElement).toBe(opener);
+  });
+
+  it('renders nothing on the server, where there are no animation frames', () => {
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: 'server' }] });
+    vi.stubGlobal('requestAnimationFrame', undefined);
+    try {
+      const server = TestBed.createComponent(Stacked);
+      server.detectChanges();
+      expect(layer()).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
