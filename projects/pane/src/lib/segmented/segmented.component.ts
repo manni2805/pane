@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   ViewEncapsulation,
+  afterRenderEffect,
   computed,
   forwardRef,
   inject,
@@ -11,6 +12,7 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { PnSlidePick } from '../slide/slide-pick.directive';
 
 export interface PnSegmentedOption {
   value: string;
@@ -23,8 +25,8 @@ export interface PnSegmentedOption {
  * Exactly one option is in the tab order: the selected one, or the first one while nothing is selected.
  * The form control becomes touched when focus leaves the group. A disabled control dims the whole group
  * (pn-seg-disabled, 40 % opacity like every disabled control) and sets aria-disabled.
- * Markup as `Segmented` in components/bundle.js (pn-seg, pn-seg-item, aria-checked). The sliding glass thumb
- * (pn-slide, pn-seg-thumb, dragging with a finger) comes in a second stage; until then aria-checked marks the selection.
+ * Markup as `Segmented` in components/bundle.js (pn-seg, pn-seg-item, aria-checked). The `accent-tint` thumb glides to
+ * the selection; pressing and sliding along the group selects on release (PnSlidePick).
  */
 @Component({
   selector: 'pn-segmented',
@@ -34,6 +36,7 @@ export interface PnSegmentedOption {
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PnSegmented), multi: true },
   ],
+  hostDirectives: [PnSlidePick],
   host: {
     class: 'pn-seg',
     role: 'radiogroup',
@@ -42,20 +45,23 @@ export interface PnSegmentedOption {
     '[attr.aria-disabled]': 'isDisabled() || null',
     '(focusout)': 'blurred($event)',
   },
-  template: ` @for (o of options(); track o.value) {
-    <button
-      type="button"
-      role="radio"
-      class="pn-seg-item"
-      [attr.aria-checked]="o.value === value()"
-      [attr.tabindex]="o.value === focusable() ? 0 : -1"
-      [disabled]="isDisabled()"
-      (click)="pick(o.value)"
-      (keydown)="key($event)"
-    >
-      <span class="pn-seg-label">{{ o.label }}</span>
-    </button>
-  }`,
+  template: `<span class="pn-slide-thumb pn-seg-thumb" aria-hidden="true"></span>
+    @for (o of options(); track o.value; let i = $index) {
+      <button
+        type="button"
+        role="radio"
+        class="pn-seg-item"
+        data-pn-slide
+        [class.pn-slide-over]="slide.over() === i"
+        [attr.aria-checked]="o.value === value()"
+        [attr.tabindex]="o.value === focusable() ? 0 : -1"
+        [disabled]="isDisabled()"
+        (click)="pick(o.value)"
+        (keydown)="key($event)"
+      >
+        <span class="pn-seg-label">{{ o.label }}</span>
+      </button>
+    }`,
 })
 export class PnSegmented implements ControlValueAccessor {
   readonly options = input.required<PnSegmentedOption[]>();
@@ -69,8 +75,28 @@ export class PnSegmented implements ControlValueAccessor {
     return os.some((o) => o.value === v) ? v : os[0]?.value;
   });
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  protected readonly slide = inject(PnSlidePick);
+  private readonly index = computed(() =>
+    this.options().findIndex((o) => o.value === this.value()),
+  );
   private onChange: (v: string) => void = () => {};
   private onTouched: () => void = () => {};
+
+  constructor() {
+    this.slide.connect({
+      index: this.index,
+      pick: (i) => {
+        const option = this.options()[i];
+        if (option) this.pick(option.value);
+      },
+      disabled: this.isDisabled,
+    });
+    afterRenderEffect(() => {
+      this.options();
+      this.index();
+      this.slide.place();
+    });
+  }
 
   protected pick(v: string): void {
     if (v === this.value()) return; // like a native radio: selecting the selected option changes nothing
@@ -81,19 +107,22 @@ export class PnSegmented implements ControlValueAccessor {
     if (!this.host.nativeElement.contains(e.relatedTarget as Node | null)) this.onTouched();
   }
   protected key(e: KeyboardEvent): void {
-    const dir =
-      e.key === 'ArrowRight' || e.key === 'ArrowDown'
-        ? 1
-        : e.key === 'ArrowLeft' || e.key === 'ArrowUp'
-          ? -1
-          : 0;
-    if (!dir) return;
-    e.preventDefault();
     const os = this.options();
     // Move from the focused option, which is also right while nothing is selected.
     const items = Array.from(this.host.nativeElement.querySelectorAll('.pn-seg-item'));
     const i = Math.max(0, items.indexOf(e.currentTarget as Element));
-    const next = os[(i + dir + os.length) % os.length];
+    const target: Record<string, number> = {
+      ArrowRight: i + 1,
+      ArrowDown: i + 1,
+      ArrowLeft: i - 1,
+      ArrowUp: i - 1,
+      Home: 0,
+      End: os.length - 1,
+    };
+    const to = target[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const next = os[(to + os.length) % os.length];
     if (!next) return;
     this.pick(next.value);
     (items[os.indexOf(next)] as HTMLElement | undefined)?.focus();

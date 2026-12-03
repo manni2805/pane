@@ -275,4 +275,211 @@ describe('PnSegmented', () => {
       expect(group().hasAttribute('aria-disabled')).toBe(false);
     });
   });
+
+  describe('sliding thumb (pn-slide)', () => {
+    /** jsdom has no layout: three options of 100 px next to each other, 2 px inside the group. */
+    function layout(items: HTMLElement[], width = 100) {
+      items.forEach((item, i) => {
+        Object.defineProperty(item, 'offsetWidth', { configurable: true, value: width });
+        Object.defineProperty(item, 'offsetLeft', { configurable: true, value: 2 + i * width });
+      });
+    }
+    const pointer = (
+      target: HTMLElement,
+      type: string,
+      clientX: number,
+      init: PointerEventInit = {},
+    ) =>
+      target.dispatchEvent(
+        new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 1, clientX, ...init }),
+      );
+    const thumbOf = (group: HTMLElement) => group.querySelector('.pn-seg-thumb') as HTMLElement;
+
+    it('has a decorative thumb behind the options', () => {
+      const { group } = setup(ModelHost);
+      expect(group().classList).toContain('pn-slide');
+      expect(thumbOf(group()).classList).toContain('pn-slide-thumb');
+      expect(thumbOf(group()).getAttribute('aria-hidden')).toBe('true');
+      expect(group().firstElementChild).toBe(thumbOf(group()));
+    });
+
+    it('puts the thumb under the selected option and follows the value', async () => {
+      const { group, items, host, fixture } = setup(ModelHost);
+      layout(items());
+      host.value.set('year');
+      await fixture.whenStable();
+      expect(thumbOf(group()).style.transform).toBe('translateX(202px)');
+      expect(thumbOf(group()).style.width).toBe('100px');
+      expect(thumbOf(group()).style.opacity).toBe('1');
+    });
+
+    it('follows a value written by the form', async () => {
+      const { group, items, host, fixture } = setup(FormHost);
+      layout(items());
+      host.control.setValue('month');
+      await fixture.whenStable();
+      expect(thumbOf(group()).style.transform).toBe('translateX(2px)');
+    });
+
+    it('hides the thumb while nothing is selected', async () => {
+      const { group, items, host, fixture } = setup(ModelHost);
+      layout(items());
+      host.value.set('year');
+      await fixture.whenStable();
+      host.value.set(undefined);
+      await fixture.whenStable();
+      expect(thumbOf(group()).style.opacity).toBe('0');
+    });
+
+    it('measures again when the group is resized', async () => {
+      const callbacks: (() => void)[] = [];
+      const original = globalThis.ResizeObserver;
+      globalThis.ResizeObserver = class {
+        constructor(callback: () => void) {
+          callbacks.push(callback);
+        }
+        observe(): void {
+          /* the test calls the callback itself */
+        }
+        unobserve(): void {
+          /* not needed */
+        }
+        disconnect(): void {
+          /* not needed */
+        }
+      } as unknown as typeof ResizeObserver;
+      try {
+        const { group, items, host, fixture } = setup(ModelHost);
+        host.value.set('quarter');
+        await fixture.whenStable();
+        layout(items(), 60);
+        callbacks.forEach((callback) => callback());
+        expect(thumbOf(group()).style.transform).toBe('translateX(62px)');
+        expect(thumbOf(group()).style.width).toBe('60px');
+      } finally {
+        globalThis.ResizeObserver = original;
+      }
+    });
+
+    it('selects on release after sliding, not on the way', async () => {
+      const { group, items, host, fixture } = setup(ModelHost);
+      layout(items());
+      pointer(items()[0]!, 'pointerdown', 50);
+      pointer(group(), 'pointermove', 250);
+      await fixture.whenStable();
+      expect(group().classList).toContain('pn-slide-drag');
+      expect(group().classList).toContain('pn-slide-press');
+      expect(items()[2]?.classList).toContain('pn-slide-over');
+      expect(thumbOf(group()).style.transform).toBe('translateX(200px)');
+      expect(host.value()).toBe('month');
+      pointer(group(), 'pointerup', 250);
+      await fixture.whenStable();
+      expect(host.value()).toBe('year');
+      expect(group().classList).not.toContain('pn-slide-drag');
+      expect(group().classList).not.toContain('pn-slide-press');
+      expect(items()[2]?.classList).not.toContain('pn-slide-over');
+      expect(thumbOf(group()).style.transform).toBe('translateX(202px)');
+    });
+
+    it('can slide while nothing is selected yet', async () => {
+      const { group, items, host, fixture } = setup(ModelHost);
+      host.value.set(undefined);
+      await fixture.whenStable();
+      layout(items());
+      pointer(items()[0]!, 'pointerdown', 50);
+      pointer(group(), 'pointermove', 150);
+      expect(thumbOf(group()).style.opacity).toBe('1');
+      pointer(group(), 'pointerup', 150);
+      await fixture.whenStable();
+      expect(host.value()).toBe('quarter');
+    });
+
+    it('stays inside the group with a little rubber band', () => {
+      const { group, items } = setup(ModelHost);
+      layout(items());
+      pointer(items()[0]!, 'pointerdown', 50);
+      pointer(group(), 'pointermove', 900);
+      expect(thumbOf(group()).style.transform).toBe('translateX(208px)');
+      pointer(group(), 'pointermove', -900);
+      expect(thumbOf(group()).style.transform).toBe('translateX(-4px)');
+    });
+
+    it('ignores the click that follows a slide, the next tap counts again', async () => {
+      const { group, items, host, fixture } = setup(ModelHost);
+      layout(items());
+      pointer(items()[0]!, 'pointerdown', 50);
+      pointer(group(), 'pointermove', 250);
+      pointer(group(), 'pointerup', 250);
+      items()[0]?.click();
+      await fixture.whenStable();
+      expect(host.value()).toBe('year');
+      await new Promise((resolve) => setTimeout(resolve));
+      items()[0]?.click();
+      await fixture.whenStable();
+      expect(host.value()).toBe('month');
+    });
+
+    it('goes back to the selected option when the slide is cancelled', async () => {
+      const { group, items, host, fixture } = setup(ModelHost);
+      layout(items());
+      pointer(items()[0]!, 'pointerdown', 50);
+      pointer(group(), 'pointermove', 250);
+      pointer(group(), 'pointercancel', 250);
+      await fixture.whenStable();
+      expect(host.value()).toBe('month');
+      expect(thumbOf(group()).style.transform).toBe('translateX(2px)');
+    });
+
+    it('treats a movement below 8 px as a tap', () => {
+      const { group, items } = setup(ModelHost);
+      layout(items());
+      pointer(items()[0]!, 'pointerdown', 50);
+      pointer(group(), 'pointermove', 57);
+      expect(group().classList).not.toContain('pn-slide-drag');
+    });
+
+    it('lifts the thumb only when the selected option is pressed', () => {
+      const { group, items } = setup(ModelHost);
+      pointer(items()[1]!, 'pointerdown', 150);
+      expect(group().classList).not.toContain('pn-slide-press');
+      pointer(group(), 'pointerup', 150);
+      pointer(items()[0]!, 'pointerdown', 50);
+      expect(group().classList).toContain('pn-slide-press');
+    });
+
+    it('does not slide with another mouse button or while disabled', async () => {
+      const { group, items, host, fixture } = setup(FormHost);
+      layout(items());
+      pointer(items()[1]!, 'pointerdown', 150, { button: 2 });
+      pointer(group(), 'pointermove', 250);
+      expect(group().classList).not.toContain('pn-slide-drag');
+      host.control.disable();
+      await fixture.whenStable();
+      pointer(group(), 'pointerdown', 150);
+      pointer(group(), 'pointermove', 250);
+      pointer(group(), 'pointerup', 250);
+      expect(host.control.value).toBe('quarter');
+    });
+
+    it('marks the form control dirty after sliding', async () => {
+      const { group, items, host, fixture } = setup(FormHost);
+      layout(items());
+      pointer(items()[1]!, 'pointerdown', 150);
+      pointer(group(), 'pointermove', 50);
+      pointer(group(), 'pointerup', 50);
+      await fixture.whenStable();
+      expect(host.control.value).toBe('month');
+      expect(host.control.dirty).toBe(true);
+    });
+  });
+
+  it('selects the first and last option with Home and End', async () => {
+    const { items, key, host } = setup(ModelHost);
+    await key(items()[0]!, 'End');
+    expect(host.value()).toBe('year');
+    expect(document.activeElement).toBe(items()[2]);
+    await key(items()[2]!, 'Home');
+    expect(host.value()).toBe('month');
+    expect(document.activeElement).toBe(items()[0]);
+  });
 });
