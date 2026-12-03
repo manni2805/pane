@@ -50,7 +50,7 @@ function setup() {
     await fixture.whenStable();
     return event;
   };
-  return { all, root, tabs, panel, update, key, host: fixture.componentInstance };
+  return { fixture, all, root, tabs, panel, update, key, host: fixture.componentInstance };
 }
 
 const selected = (tabs: HTMLElement[]) => tabs.map((t) => t.getAttribute('aria-selected'));
@@ -225,13 +225,15 @@ describe('PnTabs', () => {
       expect(line?.style.width).toBe('76px');
     });
 
-    it('measures again when a tab changes its size (window, web font)', async () => {
+    it('measures again when a tab changes its size (window, web font), until it is destroyed', async () => {
       const callbacks: (() => void)[] = [];
+      const active = new Set<unknown>();
       const observed: Element[] = [];
       const original = globalThis.ResizeObserver;
       globalThis.ResizeObserver = class {
         constructor(callback: () => void) {
           callbacks.push(callback);
+          active.add(this);
         }
         observe(el: Element): void {
           observed.push(el);
@@ -240,16 +242,19 @@ describe('PnTabs', () => {
           /* not needed */
         }
         disconnect(): void {
-          /* not needed */
+          active.delete(this);
         }
       } as unknown as typeof ResizeObserver;
       try {
-        const { root, tabs, update } = setup();
+        const { fixture, root, tabs, update } = setup();
         await update((h) => h.value.set('bookings'));
         layout(tabs(), 60);
         callbacks.forEach((callback) => callback());
         expect(observed).toContain(tabs()[1]);
         expect(root.querySelector<HTMLElement>('.pn-tabs-ind')?.style.left).toBe('72px');
+        expect(active.size).toBeGreaterThan(0);
+        fixture.destroy();
+        expect(active.size).toBe(0);
       } finally {
         globalThis.ResizeObserver = original;
       }
