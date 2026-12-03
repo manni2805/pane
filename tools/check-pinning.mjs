@@ -71,17 +71,18 @@ const unquote = (value) => value.trim().replace(/^["']|["']$/g, '');
 export function checkWorkspaceOverrides(text, file) {
   const findings = [];
   let inside = false;
-  text.split(/\r?\n/).forEach((line, index) => {
-    if (/^\s*(#.*)?$/.test(line)) return;
+  text.split(/\r?\n/).forEach((raw, index) => {
+    const line = raw.replace(/(^|\s)#.*$/, '').trimEnd(); // YAML: a comment needs a space before the #
+    if (line === '') return;
     if (/^\S/.test(line)) {
-      const start = /^overrides:\s*([^#\s].*)?$/.exec(line);
+      const start = /^(["']?)overrides\1\s*:\s*(.*)$/.exec(line);
       inside = start !== null;
-      if (start?.[1])
+      if (start?.[2])
         findings.push(`${file}:${index + 1}: write overrides as a block, one per line`);
       return;
     }
     if (!inside) return;
-    const match = /^\s+("[^"]*"|'[^']*'|[^:]+):\s*("[^"]*"|'[^']*'|[^#]*?)\s*(?:#.*)?$/.exec(line);
+    const match = /^\s+("[^"]*"|'[^']*'|[^:]+):\s*(.*)$/.exec(line);
     const name = match ? unquote(match[1]) : line.trim();
     const spec = match ? unquote(match[2]) : '';
     if (!isExactVersion(spec)) {

@@ -146,6 +146,21 @@ describe('checkWorkspaceOverrides', () => {
     ]);
   });
 
+  it.each(['overrides: # why', '"overrides":', "'overrides':", 'overrides :'])(
+    'finds the block after %s',
+    (key) => {
+      expect(checkWorkspaceOverrides(`${key}\n  a: ^1.0.0\n`, file)).toEqual([
+        'pnpm-workspace.yaml:2: overrides.a is "^1.0.0" – use an exact version',
+      ]);
+    },
+  );
+
+  it('treats # as a comment only after a space', () => {
+    expect(checkWorkspaceOverrides('overrides:\n  a: 1.0.0#x\n', file)).toEqual([
+      'pnpm-workspace.yaml:2: overrides.a is "1.0.0#x" – use an exact version',
+    ]);
+  });
+
   it('reports an inline map, which it cannot check', () => {
     expect(checkWorkspaceOverrides('overrides: { a: ^1.0.0 }\n', file)).toEqual([
       'pnpm-workspace.yaml:1: write overrides as a block, one per line',
