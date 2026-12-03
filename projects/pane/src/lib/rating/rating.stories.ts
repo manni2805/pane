@@ -17,10 +17,10 @@ export default meta;
 
 type Story = StoryObj<PnRating>;
 
-/** Display with number and count, stars only, another maximum, no rating; input empty and with a pick. */
+/** Display with number and count, stars only, another maximum, no rating; input empty, with a pick and disabled. */
 export const Overview: Story = {
   render: () => ({
-    props: { none: undefined, picked: 4 },
+    props: { none: undefined, picked: 4, locked: 3 },
     styles: [
       `.ov { display: grid; gap: var(--space-5); justify-items: start; color: var(--ink); }
        .ov-item { display: grid; gap: var(--space-2); justify-items: start; }
@@ -41,6 +41,7 @@ export const Overview: Story = {
         <span class="ov-label t-caption">input</span>
         <pn-rating [(value)]="none" label="Your stay" />
         <pn-rating [(value)]="picked" label="Your room" />
+        <pn-rating [(value)]="locked" label="Closed rating" disabled />
       </div>
     </div>`,
   }),
