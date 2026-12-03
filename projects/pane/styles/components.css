@@ -227,7 +227,8 @@ button.pn-row:active { background: var(--surface-2); }
 @keyframes pn-chip-pop { 0% { scale: 1; } 35% { scale: 1.12 .94; } 70% { scale: .97 1.02; } 100% { scale: 1; } }
 .pn-chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pn-chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: transparent; }
-.pn-chip svg { width: 16px; height: 16px; }
+.pn-chip svg { width: 16px; height: 16px; flex: none; }
+.pn-chip[disabled] { opacity: var(--opacity-disabled); pointer-events: none; } /* 3.17.4: like every disabled control */
 .pn-badge { display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 0 var(--space-2); border-radius: var(--radius-xs); font-size: max(11px, calc(11px * var(--pn-text-scale))); line-height: calc(14px * var(--pn-text-scale)); font-weight: 500; letter-spacing: .1px; white-space: nowrap; background: var(--surface-2); color: var(--ink-muted); }
 .pn-badge svg { width: 12px; height: 12px; }
 .pn-badge-accent { background: var(--accent-soft); color: var(--accent); }
@@ -409,6 +410,7 @@ button.pn-row:active { background: var(--surface-2); }
 /* ---------- Rating ---------- */
 .pn-rating { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink); }
 .pn-rating-stars { display: inline-flex; gap: 2px; }
+.pn-rating[aria-disabled="true"] { opacity: var(--opacity-disabled); } /* 3.17.4 */
 .pn-star { position: relative; display: inline-flex; width: 20px; height: 20px; flex: none; }
 .pn-star svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .pn-star-empty { color: var(--outline); }

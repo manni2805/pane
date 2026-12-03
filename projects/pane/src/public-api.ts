@@ -25,5 +25,12 @@ export * from './lib/banner/banner.component';
 export * from './lib/skeleton/skeleton.component';
 export { PnAvatar } from './lib/avatar/avatar.component';
 export * from './lib/avatar-group/avatar-group.component';
+export * from './lib/switch/switch.component';
+export * from './lib/checkbox/checkbox.component';
+export * from './lib/radio-group/radio-group.component';
+export * from './lib/chip/chip.component';
+export * from './lib/stepper/stepper.component';
+export * from './lib/slider/slider.component';
+export * from './lib/rating/rating.component';
 // Internal host directive of PnSegmented; exported only so that tools can resolve it. Not part of the API.
 export { PnSlidePick as ɵPnSlidePick } from './lib/slide/slide-pick.directive';

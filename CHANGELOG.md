@@ -42,6 +42,7 @@ The package version is independent of the version of the Pane specification it i
 - `PnGlass`, `PnCard`, `PnList`, `PnListRow`: surfaces and grouped rows; a row with a click listener or `chevron` is a native button.
 - `PnEmptyState`, `PnBanner`, `PnSkeleton`: empty, notice and loading states.
 - `PnAvatar`, `PnAvatarGroup`: image or initials, and the overlapping group with “and n more”.
+- `PnSwitch`, `PnCheckbox`, `PnRadioGroup`, `PnChip`, `PnStepper`, `PnSlider`, `PnRating`: choice controls with `model()` and `ControlValueAccessor`.
 
 ### Changed
 
