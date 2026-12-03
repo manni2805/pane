@@ -88,14 +88,28 @@ describe('PnSwitch', () => {
     expect(host.on()).toBe(false);
   });
 
-  it('flips the knob after a click, not after a change from outside', async () => {
-    const { button, host, fixture } = setup(ModelHost);
-    host.on.set(true);
-    await fixture.whenStable();
-    await new Promise((done) => setTimeout(done, 50));
-    expect(button.classList).not.toContain('pn-switch-flip');
-    button.click();
-    await vi.waitFor(() => expect(button.classList).toContain('pn-switch-flip'));
+  it('flips the knob after a click, not after a change from outside', () => {
+    // Controlled time: the class is on for half a second only, which a busy machine can miss.
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame'],
+    });
+    try {
+      const { button, host, fixture } = setup(ModelHost);
+      const pass = (ms: number) => {
+        vi.advanceTimersByTime(ms);
+        fixture.detectChanges();
+      };
+      host.on.set(true);
+      pass(50);
+      expect(button.classList).not.toContain('pn-switch-flip');
+      button.click();
+      pass(20);
+      expect(button.classList).toContain('pn-switch-flip');
+      pass(520);
+      expect(button.classList).not.toContain('pn-switch-flip');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   describe('ControlValueAccessor', () => {
