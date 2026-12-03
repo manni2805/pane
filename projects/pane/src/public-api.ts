@@ -60,5 +60,13 @@ export * from './lib/tabs/tabs.component';
 export * from './lib/breadcrumb/breadcrumb.component';
 export * from './lib/pagination/pagination.component';
 export * from './lib/action-bar/action-bar.component';
+export * from './lib/accordion/accordion.component';
+export * from './lib/table/table.component';
+export * from './lib/calendar/calendar.component';
+export * from './lib/timeline/timeline.component';
+export * from './lib/page-dots/page-dots.component';
+export * from './lib/artwork/artwork.component';
+export * from './lib/media-tile/media-tile.component';
+export * from './lib/carousel/carousel.component';
 // Internal host directive of PnSegmented; exported only so that tools can resolve it. Not part of the API.
 export { PnSlidePick as ɵPnSlidePick } from './lib/slide/slide-pick.directive';
