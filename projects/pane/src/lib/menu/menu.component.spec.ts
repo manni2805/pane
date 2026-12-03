@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, PLATFORM_ID, signal } from '@angular/core';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { PN_ICON_PATHS } from '../../icons/pane-icons';
 import { PnMenu, PnMenuTrigger, type MenuItem, type PnMenuAnchor } from './menu.component';
@@ -46,6 +46,27 @@ class TriggerHost {
     { label: 'Edit', onSelect: () => this.selected.push('edit') },
     { label: 'Delete', onSelect: () => this.selected.push('delete') },
   ];
+}
+
+@Component({
+  imports: [PnMenu, PnMenuTrigger],
+  template: `@for (row of rows(); track row) {
+      <button [id]="row" [pnMenuTrigger]="menu">{{ row }}</button>
+    }
+    <pn-menu
+      #menu
+      label="Booking"
+      align="start"
+      [items]="items"
+      [open]="open()"
+      [anchor]="{ x: 50, y: 90 }"
+      (closed)="open.set(open() && false)"
+    />`,
+})
+class SharedHost {
+  readonly rows = signal(['row']);
+  readonly open = signal<boolean | undefined>(undefined);
+  readonly items: MenuItem[] = [{ label: 'Delete', onSelect: () => this.rows.set([]) }];
 }
 
 const menu = () => document.querySelector<HTMLElement>('.pn-menu')!;
@@ -319,6 +340,55 @@ describe('PnMenuTrigger', () => {
     leave(fixture);
     expect(layer()).toBeNull();
     expect(fixture.componentInstance.selected).toEqual([]);
+  });
+
+  it('does not appear in place when the entry removes the last trigger', () => {
+    fixture.destroy();
+    const shared = TestBed.createComponent(SharedHost);
+    shared.detectChanges();
+    el('row').click();
+    enter(shared);
+    entries()[0]!.click();
+    leave(shared);
+    expect(el('row')).toBeNull();
+    expect(menu()).toBeNull();
+  });
+
+  it('opens from its trigger also when the app uses `open` for a context menu', () => {
+    fixture.destroy();
+    const shared = TestBed.createComponent(SharedHost);
+    shared.componentInstance.open.set(false);
+    shared.detectChanges();
+    el('row').getBoundingClientRect = () => rect(120, 20, 44, 44);
+    el('row').click();
+    enter(shared);
+    expect(el('row').getAttribute('aria-expanded')).toBe('true');
+    const pos = () => document.querySelector<HTMLElement>('.pn-menu-pos')!;
+    expect([pos().style.left, pos().style.top]).toEqual(['120px', '20px']);
+    press('Escape');
+    leave(shared);
+    expect(layer()).toBeNull();
+    shared.componentInstance.open.set(true);
+    enter(shared);
+    expect([pos().style.left, pos().style.top]).toEqual(['50px', '90px']);
+    expect(el('row').getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('renders on the server, where there are no DOM classes', () => {
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: 'server' }] });
+    for (const name of ['requestAnimationFrame', 'Element', 'HTMLElement']) {
+      vi.stubGlobal(name, undefined);
+    }
+    try {
+      const server = TestBed.createComponent(SharedHost);
+      server.componentInstance.open.set(true);
+      server.detectChanges();
+      expect(menu()).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('leaves nothing behind when it is destroyed while open', () => {

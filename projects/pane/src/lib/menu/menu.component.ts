@@ -12,6 +12,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   output,
   signal,
   viewChild,
@@ -42,7 +43,8 @@ export type PnMenuAnchor = Element | ElementRef<Element> | { x: number; y: numbe
  * Pane `Menu` with two to seven actions for one element. The easiest way is the trigger directive:
  * `<button pnIconButton icon="more" label="More actions" [pnMenuTrigger]="menu"></button>
  * <pn-menu #menu label="Booking" [items]="items" />`. Or the app controls it with `open`, `anchor` and `closed`
- * (give such a trigger `aria-haspopup="menu"`). Without `open` and without a trigger it renders in place.
+ * (give such a trigger `aria-haspopup="menu"`). Both work together, e.g. one menu for the trigger and the right-click.
+ * Without `open` and without a trigger it renders in place; set `[open]="false"` when the triggers come later.
  */
 @Component({
   selector: 'pn-menu',
@@ -112,16 +114,19 @@ export class PnMenu {
   readonly triggers = signal<readonly HTMLElement[]>([]);
   /** @internal */
   readonly openTrigger = signal<HTMLElement | null>(null);
+  /** Stays true when the last trigger goes, or the menu would suddenly appear in place. */
+  private readonly hadTrigger = linkedSignal<boolean, boolean>({
+    source: () => this.triggers().length > 0,
+    computation: (has, previous) => has || !!previous?.value,
+  });
 
   protected readonly classes = `pn-menu ${glassClass('thick')} pn-float`;
-  protected readonly presented = computed(
-    () => this.open() !== undefined || this.triggers().length > 0,
-  );
-  private readonly shown = computed(() => this.open() ?? this.openTrigger() !== null);
-  protected readonly phase = presence(this.shown);
+  protected readonly presented = computed(() => this.open() !== undefined || this.hadTrigger());
+  protected readonly phase = presence(computed(() => !!this.open() || this.openTrigger() !== null));
+  private readonly shown = computed(() => this.phase() === 'pre' || this.phase() === 'in');
   protected readonly firstEnabled = computed(() => this.items().findIndex((i) => !i.disabled));
   private readonly place = computed<Element | { x: number; y: number } | undefined>(() => {
-    const anchor = this.anchor() ?? this.openTrigger() ?? undefined;
+    const anchor = this.openTrigger() ?? this.anchor();
     return anchor instanceof ElementRef ? anchor.nativeElement : anchor;
   });
   protected readonly anchorElement = computed(() => {
