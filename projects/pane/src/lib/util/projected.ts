@@ -13,8 +13,26 @@ export interface PnProjected {
   readonly text: Signal<string>;
   /** Whether there is any projected element or text. */
   readonly present: Signal<boolean>;
+  /**
+   * Whether the content is a plain string: text, or plain elements around text. A component, nested
+   * markup or an attribute besides the slot name means that the app wants its own element.
+   */
+  readonly plain: Signal<boolean>;
   /** Reads the nodes again; call it in `ngAfterContentChecked`. */
   read(): void;
+}
+
+/** The slot name (`pnValue`) and the attributes of Angular's emulated style encapsulation. */
+const OWN_ATTRIBUTE = /^(pn[a-z]+|_ng(content|host)-.*)$/;
+
+function isPlain(node: Node): boolean {
+  if (node.nodeType !== 1 /* element */) return true;
+  const element = node as Element;
+  return (
+    element.childElementCount === 0 &&
+    !element.localName.includes('-') &&
+    Array.from(element.attributes).every((attribute) => OWN_ATTRIBUTE.test(attribute.name))
+  );
 }
 
 /**
@@ -27,6 +45,7 @@ export interface PnProjected {
 export function projected(template: Signal<TemplateRef<unknown> | undefined>): PnProjected {
   const text = signal('');
   const present = signal(false);
+  const plain = signal(true);
   let view: EmbeddedViewRef<unknown> | undefined;
 
   const read = () => {
@@ -40,8 +59,14 @@ export function projected(template: Signal<TemplateRef<unknown> | undefined>): P
       .trim();
     text.set(content);
     present.set(content !== '' || nodes.some((node) => node.nodeType === 1 /* element */));
+    plain.set(nodes.every(isPlain));
   };
   afterEveryRender({ read });
   inject(DestroyRef).onDestroy(() => view?.destroy());
-  return { text: text.asReadonly(), present: present.asReadonly(), read };
+  return {
+    text: text.asReadonly(),
+    present: present.asReadonly(),
+    plain: plain.asReadonly(),
+    read,
+  };
 }
