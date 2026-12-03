@@ -181,6 +181,24 @@ describe('PnTabBar', () => {
       expect(thumb.style.opacity).toBe('1');
     });
 
+    it('magnifies the icon under the finger, but not with reduced motion', async () => {
+      const { bar, tabs, update } = setup();
+      layout(tabs());
+      // `.pn-slide-over > svg` in components.css misses the svg, because pn-icon is in between.
+      const scale = (i: number) =>
+        getComputedStyle(tabs()[i]!.querySelector('svg')!).getPropertyValue('scale');
+      pointer(tabs()[0]!, 'pointerdown', 50);
+      await update(() => pointer(bar, 'pointermove', 250));
+      expect(scale(2)).toBe('1.08');
+      expect(scale(0)).not.toBe('1.08');
+      document.body.setAttribute('data-reduce-motion', '');
+      const reduced = scale(2);
+      document.body.removeAttribute('data-reduce-motion');
+      expect(reduced).toBe('none');
+      await update(() => pointer(bar, 'pointerup', 250));
+      expect(scale(2)).not.toBe('1.08');
+    });
+
     it('highlights the tab under the finger and navigates only on release', async () => {
       const { bar, tabs, host, update } = setup();
       layout(tabs());
