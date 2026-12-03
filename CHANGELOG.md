@@ -29,6 +29,12 @@ The package version is independent of the version of the Pane specification it i
 - Contrast test for the colour tokens: the pairs required by the brand book (`styles/tokens.contrast.json`) are checked in light and dark against WCAG 2.2.
 - Storybook 10.6 as the living reference: toolbar for theme, accent, chart colours, density, language and reduced motion, viewports 320–1440 px, a11y addon, foundation stories for colours, typography, scales and icons.
 - Visual and accessibility tests: Playwright checks every story with axe in light and dark and compares screenshots (light/dark, `de`/`en`, 390/1440 px, all accents) in the pinned Playwright container – locally with `pnpm test:visual`, in CI as "Visual and accessibility tests".
+- `PnIcon`: unit tests for size, stroke, decorative and labelled use, filled icons and app icons from `PN_ICONS`; stories under Components › Icon.
+
+### Changed
+
+- `PnIcon`: `name` is typed `IconName | (string & {})`, so editors suggest the built-in names while app icons from `PN_ICONS` still work.
+- `PnIcon`: an unknown `name` now warns once per name in development mode; it still draws nothing.
 
 ### Fixed
 
