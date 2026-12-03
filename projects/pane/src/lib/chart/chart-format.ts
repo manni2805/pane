@@ -11,7 +11,8 @@ export function chartFormat(format: Signal<ChartFormat | undefined>): Signal<Cha
   const i18n = inject(PnI18n);
   return computed(() => {
     const given = format();
-    if (given) return given;
+    // only the value: as a callback of map() the format would also get the index
+    if (given) return (value) => given(value);
     const numbers = new Intl.NumberFormat(i18n.locale());
     return (value) => numbers.format(value);
   });

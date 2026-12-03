@@ -137,6 +137,76 @@ describe('PnBarChart', () => {
     });
   });
 
+  it('removes its document and window listeners on destroy', async () => {
+    const open = new Set<unknown>();
+    for (const target of [document, window]) {
+      const add = target.addEventListener.bind(target);
+      const remove = target.removeEventListener.bind(target);
+      vi.spyOn(target, 'addEventListener').mockImplementation((type: string, l: unknown) => {
+        if (type === 'pointerdown' || type === 'resize') open.add(l);
+        add(type, l as EventListener);
+      });
+      vi.spyOn(target, 'removeEventListener').mockImplementation((type: string, l: unknown) => {
+        open.delete(l);
+        remove(type, l as EventListener);
+      });
+    }
+    const { fixture, key } = await render();
+    await key('Home');
+    expect(open.size).toBe(2);
+    fixture.destroy();
+    expect(open.size).toBe(0);
+  });
+
+  it('observes its size where the browser can, and stops on destroy', async () => {
+    let resized = () => {};
+    const observe = vi.fn();
+    const disconnect = vi.fn();
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: () => void) {
+          resized = callback;
+        }
+        observe = observe;
+        disconnect = disconnect;
+      },
+    );
+    try {
+      const { fixture, root } = await render();
+      expect(observe).toHaveBeenCalledWith(root);
+      stubLayout(300);
+      resized();
+      await fixture.whenStable();
+      expect(root.querySelector('svg')?.getAttribute('width')).toBe('300');
+      fixture.destroy();
+      expect(disconnect).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('measures its labels again when the web font has arrived', async () => {
+    let digit = 5;
+    const context = { measureText: (t: string) => ({ width: t.length * digit }) };
+    vi.mocked(HTMLCanvasElement.prototype.getContext).mockReturnValue(context as never);
+    let loaded = () => {};
+    const ready = new Promise<void>((resolve) => (loaded = resolve));
+    Object.defineProperty(document, 'fonts', { value: { ready }, configurable: true });
+    try {
+      const { fixture, root } = await render();
+      const left = () => root.querySelector('.pn-chart-grid')?.getAttribute('x1');
+      expect(left()).toBe('18'); // two digits + 8
+      digit = 10;
+      loaded();
+      await ready;
+      await fixture.whenStable();
+      expect(left()).toBe('28');
+    } finally {
+      Reflect.deleteProperty(document, 'fonts');
+    }
+  });
+
   describe('columns', () => {
     it('draws one rounded column per category in data-1, 24 px wide, from zero', async () => {
       const { root } = await render();
@@ -452,6 +522,27 @@ describe('PnBarChart', () => {
       expect(texts('.pn-chart-tick').slice(0, 4)).toEqual(['€0', '€10', '€20', '€30']);
       expect(texts('.pn-chart-tip-value')).toEqual(['€10']);
       expect(texts('tbody td')).toEqual(['€10', '€20', '€30']);
+    });
+
+    it('passes only the value to the format, so its optional parameters keep their default', async () => {
+      const { host, fixture, texts } = await render((h) =>
+        h.format.set((v: number, digits = 2) => v.toFixed(digits)),
+      );
+      expect(texts('.pn-chart-tick').slice(0, 4)).toEqual(['0.00', '10.00', '20.00', '30.00']);
+      host.horizontal.set(true);
+      await fixture.whenStable();
+      expect(texts('.pn-barchart-value')).toEqual(['10.00', '20.00', '30.00']);
+    });
+
+    it('follows a language switch while the readout is open', async () => {
+      const { fixture, plot, key, live, texts } = await render((h) => h.series.set(STACK));
+      await key('End');
+      TestBed.inject(PnI18n).setLang('de');
+      await fixture.whenStable();
+      expect(plot.getAttribute('aria-label')).toBe('Einzelne Werte: Pfeiltasten links und rechts');
+      expect(live()).toBe('Mar: Rent 5, Food 1.000,5, Gesamt 1.005,5');
+      expect(texts('.pn-chart-tip-value')).toEqual(['5', '1.000,5', '1.005,5']);
+      expect(texts('tbody td').at(-1)).toBe('1.000,5');
     });
   });
 

@@ -271,6 +271,13 @@ describe('PnLineChart', () => {
     expect(texts('tbody td')).toEqual(['0k', '1.5k', '2k']);
   });
 
+  it('passes only the value to the format, so its optional parameters keep their default', async () => {
+    const { texts } = await render((h) =>
+      h.format.set((v: number, digits = 2) => v.toFixed(digits)),
+    );
+    expect(texts('.pn-chart-tick').slice(0, 3)).toEqual(['0.00', '50.00', '100.00']);
+  });
+
   it.each([
     ['en', 'No data'],
     ['de', 'Keine Daten'],
