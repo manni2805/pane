@@ -24,7 +24,7 @@ type Story = StoryObj<PnListRow>;
 export const Overview: Story = {
   render: () => ({
     styles: [
-      `.ov { display: grid; gap: var(--space-5); max-width: 420px; color: var(--ink); }
+      `.ov { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); max-width: 420px; color: var(--ink); }
        .ov-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
        .ov-label { width: 100%; color: var(--ink-muted); }`,
     ],
