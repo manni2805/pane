@@ -80,15 +80,29 @@ describe('PnChip', () => {
     expect(host.on()).toBe(false);
   });
 
-  it('pops once after a click, not after a change from outside', async () => {
-    const { button, host, fixture } = setup(ModelHost);
-    host.on.set(true);
-    await fixture.whenStable();
-    await new Promise((done) => setTimeout(done, 50));
-    expect(button.getAttribute('aria-pressed')).toBe('true');
-    expect(button.classList).not.toContain('pn-chip-pop');
-    button.click();
-    await vi.waitFor(() => expect(button.classList).toContain('pn-chip-pop'));
+  it('pops once after a click, not after a change from outside', () => {
+    // Controlled time: the class is on for half a second only, which a busy machine can miss.
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame'],
+    });
+    try {
+      const { button, host, fixture } = setup(ModelHost);
+      const pass = (ms: number) => {
+        vi.advanceTimersByTime(ms);
+        fixture.detectChanges();
+      };
+      host.on.set(true);
+      pass(50);
+      expect(button.getAttribute('aria-pressed')).toBe('true');
+      expect(button.classList).not.toContain('pn-chip-pop');
+      button.click();
+      pass(20);
+      expect(button.classList).toContain('pn-chip-pop');
+      pass(520);
+      expect(button.classList).not.toContain('pn-chip-pop');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   describe('ControlValueAccessor', () => {
