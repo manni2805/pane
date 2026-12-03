@@ -162,6 +162,8 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 }
 .pn-seg-label { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pn-seg-item[aria-checked="true"] { color: var(--ink); font-weight: 600; } /* 2.6.0: accent-tint thumb instead of inverted */
+.pn-seg-disabled { opacity: var(--opacity-disabled); } /* 3.17.2: the whole group fades, like every disabled control */
+.pn-seg-disabled .pn-seg-item { cursor: default; pointer-events: none; }
 
 /* ---------- List ---------- */
 .pn-list { margin: 0; }

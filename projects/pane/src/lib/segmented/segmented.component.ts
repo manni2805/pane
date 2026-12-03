@@ -21,7 +21,8 @@ export interface PnSegmentedOption {
  * Pane `Segmented` with two-way binding: `<pn-segmented [options]="o" [(value)]="type" label="Type" />`
  * and as a form field (`formControlName`). Keyboard like a radio group: arrows change, Tab moves out.
  * Exactly one option is in the tab order: the selected one, or the first one while nothing is selected.
- * The form control becomes touched when focus leaves the group.
+ * The form control becomes touched when focus leaves the group. A disabled control dims the whole group
+ * (pn-seg-disabled, 40 % opacity like every disabled control) and sets aria-disabled.
  * Markup as `Segmented` in components/bundle.js (pn-seg, pn-seg-item, aria-checked). The sliding glass thumb
  * (pn-slide, pn-seg-thumb, dragging with a finger) comes in a second stage; until then aria-checked marks the selection.
  */
@@ -37,6 +38,8 @@ export interface PnSegmentedOption {
     class: 'pn-seg',
     role: 'radiogroup',
     '[attr.aria-label]': 'label() || null',
+    '[class.pn-seg-disabled]': 'isDisabled()',
+    '[attr.aria-disabled]': 'isDisabled() || null',
     '(focusout)': 'blurred($event)',
   },
   template: ` @for (o of options(); track o.value) {

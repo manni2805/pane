@@ -260,5 +260,19 @@ describe('PnSegmented', () => {
       await fixture.whenStable();
       expect(items().every((b) => !b.disabled)).toBe(true);
     });
+
+    it('dims the whole group with pn-seg-disabled and tells assistive technology', async () => {
+      const { group, host, fixture } = setup(FormHost);
+      expect(group().classList).not.toContain('pn-seg-disabled');
+      expect(group().hasAttribute('aria-disabled')).toBe(false);
+      host.control.disable();
+      await fixture.whenStable();
+      expect(group().classList).toContain('pn-seg-disabled');
+      expect(group().getAttribute('aria-disabled')).toBe('true');
+      host.control.enable();
+      await fixture.whenStable();
+      expect(group().classList).not.toContain('pn-seg-disabled');
+      expect(group().hasAttribute('aria-disabled')).toBe(false);
+    });
   });
 });

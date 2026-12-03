@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/angular';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { PnSegmented, type PnSegmentedOption } from './segmented.component';
 
 const PERIOD: PnSegmentedOption[] = [
@@ -30,10 +31,11 @@ export const Playground: Story = {
 };
 
 /**
- * Two, three and five options and nothing selected yet. A disabled example is missing on purpose:
- * components.css has no disabled style for the Segmented yet, so it would look enabled.
+ * Two, three and five options, nothing selected yet, and a disabled form control: the whole group
+ * fades to 40 % (pn-seg-disabled, since specification 3.17.2).
  */
 export const Overview: Story = {
+  decorators: [moduleMetadata({ imports: [ReactiveFormsModule] })],
   render: () => ({
     props: {
       two: [
@@ -41,6 +43,7 @@ export const Overview: Story = {
         { value: 'chart', label: 'Chart' },
       ],
       period: PERIOD,
+      locked: new FormControl({ value: 'month', disabled: true }),
       five: [
         { value: '1w', label: '1W' },
         { value: '1m', label: '1M' },
@@ -70,6 +73,10 @@ export const Overview: Story = {
       <div class="ov-item">
         <span class="ov-label t-caption">nothing selected yet</span>
         <pn-segmented [options]="period" label="Period without selection" />
+      </div>
+      <div class="ov-item">
+        <span class="ov-label t-caption">disabled</span>
+        <pn-segmented [options]="period" [formControl]="locked" label="Period, locked" />
       </div>
     </div>`,
   }),

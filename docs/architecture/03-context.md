@@ -10,7 +10,7 @@ Source: [`docs/diagrams/context.d2`](../diagrams/context.d2)
 |---|---|
 | **Consuming apps** (FinTrack, further apps) | Import components, global styles, tokens, icons and `PnI18n`; set theme and language on `<html>` (the accent is chosen by the user); provide their own texts and app icons. |
 | **People using the apps** | Use Pane indirectly through the apps; rely on accessible, localised UI. |
-| **Pane specification 3.17.1** | Defines tokens, components, rules and texts; Pane implements it and reports deviations. |
+| **Pane specification 3.17.2** | Defines tokens, components, rules and texts; Pane implements it and reports deviations. |
 | **Contributors and Claude Code** | Develop Pane through pull requests under the rules in `CLAUDE.md`. |
 
 ## Technical context

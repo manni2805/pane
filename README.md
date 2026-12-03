@@ -4,7 +4,7 @@ Pane is the shared design system of a collection of self-hostable, open-source e
 
 This repository will contain Pane as an Angular library: design tokens, styles, icons, internationalisation (`de` / `en`) and accessible standalone components.
 
-> **Status:** early setup. The API is not stable yet (versions `0.x`). The package implements the Pane specification 3.17.1.
+> **Status:** early setup. The API is not stable yet (versions `0.x`). The package implements the Pane specification 3.17.2.
 
 ## License
 
