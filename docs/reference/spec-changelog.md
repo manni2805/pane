@@ -17,6 +17,7 @@ Fixes found while porting the remaining components to Angular.
 - `components.css`: a disabled `Chip` and a disabled `Rating` fade to `opacity-disabled`; the icon of a cut `Chip` no longer shrinks.
 - `components.css`: a disabled field (`TextField`, `TextArea`, `Select`, `DateField`, `SearchField`) fades to `opacity-disabled`.
 - `components.css`: a disabled entry of a presented `Menu` stays faded.
+- `Segmented` and `TabBar`: the lifted thumb stays under the finger. It is positioned with `translate` instead of `transform`, which the `scale` of the lift had stretched, so the thumb was drawn too far to the right.
 - `Pane.version` is `3.17.4`.
 
 ## 3.17.3 – 3 December 2026

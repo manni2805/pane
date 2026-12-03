@@ -167,7 +167,8 @@ export class PnSlidePick {
 
   private moveThumb(thumb: HTMLElement, left: number, width: number): void {
     thumb.style.width = `${width}px`;
-    thumb.style.transform = `translateX(${left}px)`;
+    // Not `transform`: the browser would scale it together with the lifted thumb (CSS property `scale`).
+    thumb.style.setProperty('translate', `${left}px`);
   }
 
   private items(): HTMLElement[] {

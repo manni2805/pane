@@ -184,7 +184,7 @@ describe('PnTabBar', () => {
       expect(thumb.className).toBe('pn-slide-thumb pn-tab-thumb');
       expect(thumb.getAttribute('aria-hidden')).toBe('true');
       await update((h) => h.value.set('me'));
-      expect(thumb.style.transform).toBe('translateX(204px)');
+      expect(thumb.style.getPropertyValue('translate')).toBe('204px');
       expect(thumb.style.opacity).toBe('1');
     });
 
