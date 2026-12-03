@@ -29,6 +29,8 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
   encapsulation: ViewEncapsulation.None,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PnSlider), multi: true }],
   host: { style: 'display: contents' },
+  // The `value` attribute follows the value: a reset button makes the browser go back to it, and server-rendered
+  // HTML shows the handle in the right place (the effect below runs only in the browser).
   template: `<input
     #range
     type="range"
@@ -36,6 +38,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
     [attr.min]="min()"
     [attr.max]="max()"
     [attr.step]="step()"
+    [attr.value]="current()"
     [attr.aria-label]="label()"
     [attr.aria-valuetext]="valueText() || null"
     [style.--pn-frac]="frac()"
@@ -58,7 +61,7 @@ export class PnSlider implements ControlValueAccessor {
   private readonly range = viewChild.required<ElementRef<HTMLInputElement>>('range');
   private readonly formDisabled = signal(false);
   protected readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
-  private readonly current = computed(() => this.value() ?? this.min());
+  protected readonly current = computed(() => this.value() ?? this.min());
   protected readonly frac = computed(() => {
     const [min, max] = [this.min(), this.max()];
     return max > min ? Math.min(1, Math.max(0, (this.current() - min) / (max - min))) : 0;

@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { PnSlider } from './slider.component';
 
 @Component({
@@ -34,6 +34,17 @@ class DefaultsHost {}
 })
 class FormHost {
   readonly control = new FormControl<number | null>(55);
+}
+
+@Component({
+  imports: [PnSlider, ReactiveFormsModule],
+  template: `<form [formGroup]="form">
+    <pn-slider label="Volume" formControlName="field" />
+    <button type="reset">Reset</button>
+  </form>`,
+})
+class ResetHost {
+  readonly form = new FormGroup({ field: new FormControl(70, { nonNullable: true }) });
 }
 
 async function setup<T>(type: new () => T) {
@@ -175,6 +186,28 @@ describe('PnSlider', () => {
       host.control.enable();
       await fixture.whenStable();
       expect(range.disabled).toBe(false);
+    });
+
+    it('keeps the initial value when a reset button resets an unchanged form', async () => {
+      const { range, host, fixture } = await setup(ResetHost);
+      (fixture.nativeElement as HTMLElement)
+        .querySelector<HTMLElement>('button[type=reset]')
+        ?.click();
+      await fixture.whenStable();
+      expect(host.form.value.field).toBe(70);
+      expect(range.value).toBe('70');
+    });
+
+    it('goes back to the initial value when a reset button resets a changed form', async () => {
+      const { range, drag, host, fixture } = await setup(ResetHost);
+      drag(20);
+      await fixture.whenStable();
+      (fixture.nativeElement as HTMLElement)
+        .querySelector<HTMLElement>('button[type=reset]')
+        ?.click();
+      await fixture.whenStable();
+      expect(host.form.value.field).toBe(70);
+      expect(range.value).toBe('70');
     });
   });
 });
