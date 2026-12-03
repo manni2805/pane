@@ -41,11 +41,31 @@ const combinations: Combination[] = [
 
 async function openStory(page: Page, id: string, c: Combination): Promise<void> {
   await page.setViewportSize({ width: c.width, height: 900 });
-  const globals = `theme:${c.theme};lang:${c.lang};accent:${c.accent}`;
+  // a11y.manual keeps the a11y addon from running axe in the preview next to AxeBuilder.
+  const globals = `theme:${c.theme};lang:${c.lang};accent:${c.accent};a11y.manual:!true`;
   await page.goto(`/iframe.html?id=${id}&viewMode=story&globals=${globals}`);
   await page.locator('#storybook-root > *').first().waitFor();
   await page.evaluate(() => document.fonts.ready);
 }
+
+// The a11y addon runs axe in the preview after every story render. It shares `window.axe` with
+// AxeBuilder, so an overlap fails with "Axe is already running" (openStory switches it off).
+test('the a11y addon does not run axe next to the suite', async ({ page }) => {
+  const story = stories[0];
+  if (!story) throw new Error('storybook-static/index.json contains no stories');
+  await openStory(page, story.id, { theme: 'light', lang: 'en', width: 1440, accent: 'petrol' });
+  const reports = await page.waitForFunction(() => {
+    const channel = (
+      window as unknown as {
+        __STORYBOOK_ADDONS_CHANNEL__?: {
+          last(event: string): [{ reporters: { type: string }[] }] | undefined;
+        };
+      }
+    ).__STORYBOOK_ADDONS_CHANNEL__;
+    return channel?.last('storyFinished')?.[0].reporters.map((report) => report.type);
+  });
+  expect(await reports.jsonValue()).not.toContain('a11y');
+});
 
 for (const story of stories) {
   test.describe(story.id, () => {

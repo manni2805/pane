@@ -33,5 +33,6 @@ The package version is independent of the version of the Pane specification it i
 ### Fixed
 
 - `tokens.json`: the `usage` texts of `title-3`, `radius-sm` and `layer-dialog` are translated from German to English.
+- Visual and accessibility tests: the axe checks no longer fail now and then with "Axe is already running"; the a11y addon of Storybook does not run axe next to the suite.
 
 [Unreleased]: https://github.com/manni2805/pane/commits/develop
