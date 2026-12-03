@@ -48,6 +48,9 @@ The package version is independent of the version of the Pane specification it i
 - `PnSparkline`, `PnBarChart`, `PnLineChart`, `PnShareBar`: charts with keyboard readout, a table for screen readers and number formats of the language.
 - `PnNavBar`, `PnTabBar`, `PnSidebar`, `PnSplitView`, `PnTabs`, `PnBreadcrumb`, `PnPagination`, `PnActionBar`: navigation for phones and desktop.
 - `PnAccordion`, `PnTable`, `PnCalendar`, `PnTimeline`, `PnPageDots`, `PnArtwork`, `PnMediaTile`, `PnCarousel`: data and media components.
+- `PnMultiSelect`: field for several values with a checkbox panel, Reset, `summary` and form control support.
+- `PnAppShell`: frame of an app that shows one navigation as a Sidebar from 840 px and as a TabBar below.
+- `PnAppearanceSettings` and `PnPaletteSwitch`: accent colour and softer chart colours as settings, optionally stored.
 
 ### Changed
 
@@ -68,6 +71,7 @@ The package version is independent of the version of the Pane specification it i
 - `pnpm storybook` starts again: the dev server needs a `browserTarget`.
 - Pinning check: it checks `overrides` in `pnpm-workspace.yaml` and reports `pnpm.overrides` in `package.json`, which pnpm 12 ignores.
 - `PnSegmented`: the lifted thumb stays under the finger while pressing and sliding; it was drawn too far to the right. It is also measured again when only the options change their size, for example when the web font arrives.
+- `PnSegmented`: arrow keys with Alt, Ctrl or Meta stay with the browser, for example Alt+Left to go back.
 - `tokens.json`: the `usage` texts of `title-3`, `radius-sm` and `layer-dialog` are translated from German to English.
 - Visual and accessibility tests: the axe checks no longer fail now and then with "Axe is already running"; the a11y addon of Storybook does not run axe next to the suite.
 - Visual tests: screenshots are compared with a colour threshold of 0.05 and at most 100 differing pixels, so faint changes such as a disabled state no longer pass on wide pages.

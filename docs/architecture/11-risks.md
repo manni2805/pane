@@ -8,5 +8,5 @@
 | Screenshot tests are sensitive to font rendering. | Flaky visual tests across platforms. | Baselines only from the pinned Linux Docker image, locally and in CI. |
 | Soft chart colours are below 3:1 by design. | Lower contrast for charts when apps opt in. | Never the default; warning note stays visible; excluded from the contrast test and documented. |
 | Single maintainer who cannot approve own PRs on GitHub. | No second human review. | Required CI checks, `pr-reviewer` agent before every PR, owner approval of every outward action. |
-| Known gaps from the specification: `AppearanceSettings` and `PaletteSwitch` without types; `MultiSelect`, `AvatarGroup`, `Toaster` without own docs. | Incomplete components. | Tracked as issues; documented in the component docs. |
+| Known gaps from the specification: `MultiSelect`, `AvatarGroup`, `Toaster` without own docs. | Incomplete components. | Tracked as issues; documented in the component docs. |
 | Package name under a personal scope. | Rename when moving to an organisation. | Not published before the move; rename handled as a breaking change with a migration guide. |

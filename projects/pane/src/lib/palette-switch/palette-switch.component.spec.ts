@@ -95,7 +95,7 @@ describe('PnPaletteSwitch', () => {
   it('follows the language of the page and takes its own title and header', async () => {
     const { el, button, update } = await setup(Host);
     await update(() => TestBed.inject(PnI18n).setLang('de'));
-    expect(button.getAttribute('aria-label')).toBe('Weichere Diagrammfarben');
+    expect(button.getAttribute('aria-label')).toBe('Weichere Diagramme');
     expect(el.querySelector('.pn-row-sub')?.textContent?.trim()).toBe('Schwächerer Kontrast');
     await update((h) => {
       h.title.set('Sanfte Farben');

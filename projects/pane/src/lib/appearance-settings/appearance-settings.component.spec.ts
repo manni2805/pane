@@ -138,7 +138,7 @@ describe('PnAppearanceSettings', () => {
     expect(names(dots())).toEqual(['Petrol', 'Blau', 'Violett', 'Beere']);
     expect(el.querySelector('.pn-row-title')?.textContent).toBe('Akzentfarbe');
     expect(el.querySelector('.pn-row-sub')?.textContent).toBe('Petrol');
-    expect(toggle.getAttribute('aria-label')).toBe('Weichere Diagrammfarben');
+    expect(toggle.getAttribute('aria-label')).toBe('Weichere Diagramme');
     await update((h) => {
       h.title.set('Farbe');
       h.header.set('Darstellung');

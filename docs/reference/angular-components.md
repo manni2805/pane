@@ -787,7 +787,10 @@ Selector: `pn-calendar` · not used in FinTrack. `CalendarProps` is a union of `
 
 ### Not in index.d.ts
 
-`AppearanceSettings` (accent and soft chart colours) and `PaletteSwitch` are used in FinTrack (S16) but have no types. Add types before porting.
+`AppearanceSettings` (accent and soft chart colours) and `PaletteSwitch` are used in FinTrack (S16) but have no types. The API of the port follows their component pages:
+
+- **`pn-appearance-settings`:** models `accent` (`PnAccent`) and `palette` (`PnPalette`); inputs `defaultAccent`, `defaultPalette`, `accentKey`, `paletteKey`, `accents`, `header`, `title`, `apply` (default `true`); slot `[pnHeader]`.
+- **`pn-palette-switch`:** model `value` (`PnPalette`); inputs `defaultValue`, `storageKey`, `header`, `title`, `apply` (default `true`); slot `[pnHeader]`.
 
 ## Helper types
 
@@ -812,3 +815,6 @@ Where the tables above and the port differ, this list is right. The generated ta
 - **Amount, Stat:** plain text in `pnValue` is set through `PnAmount`; elements with a meaning or a directive are projected unchanged.
 - **Select:** without a placeholder and without a matching value nothing is selected.
 - **Text fields:** native `focus` and `blur` do not bubble to the host; use `focusin` and `focusout`. In a grid use `minmax(0, 1fr)` tracks, or long options widen the column.
+- **AppearanceSettings, PaletteSwitch:** the defaults stay as inputs, because the start value comes from attribute, storage, default in this order. `header` has no default. Use a storage key together with a default other than petrol or standard, otherwise the choice is lost on the next start.
+- **MultiSelect:** the panel is a named group of checkboxes, not a listbox. `value` is always an array. Escape closes only the panel, not a surrounding Sheet or Dialog.
+- **AppShell:** `collapsed` has three states as in Sidebar. An entry with `href` is a button in the TabBar: it changes the value, the app navigates.

@@ -115,7 +115,7 @@ export const PN_TEXTS_DE: PnTexts = {
   accentBlue: 'Blau',
   accentViolet: 'Violett',
   accentBerry: 'Beere',
-  softerChartColours: 'Weichere Diagrammfarben',
+  softerChartColours: 'Weichere Diagramme',
   lowerContrast: 'Schwächerer Kontrast',
 };
 

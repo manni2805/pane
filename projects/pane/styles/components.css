@@ -1206,7 +1206,7 @@ button.pn-row:active { background: var(--surface-2); }
 .pn-field-multi > svg:last-child { pointer-events: none; transition: transform .2s; }
 .pn-multi-panel { position: absolute; z-index: 30; top: calc(100% + var(--space-2)); left: 0; min-width: 100%; width: max-content; max-width: min(320px, calc(100vw - 32px)); padding: var(--space-2) var(--space-4) var(--space-3); border-radius: var(--radius-lg, 20px); }
 .pn-multi-panel.pn-multi-end { left: auto; right: 0; }
-.pn-multi-list { display: flex; flex-direction: column; max-height: 260px; overflow-y: auto; margin: 0 0 var(--space-2); }
+.pn-multi-list { display: flex; flex-direction: column; max-height: 260px; overflow-y: auto; margin: 0 -4px var(--space-2); padding-inline: 4px; } /* 3.17.4: room for the focus ring, which the scroll area had cut off */
 .pn-multi-row { padding: var(--space-2) 0; }
 .pn-multi-actions { display: flex; gap: var(--space-3); }
 .pn-multi-panel.pn-multi-up { top: auto; bottom: calc(100% + var(--space-2)); }
