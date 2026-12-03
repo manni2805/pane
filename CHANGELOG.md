@@ -34,6 +34,7 @@ The package version is independent of the version of the Pane specification it i
 - `PnButton`: unit tests for the five variants and their `pn-` classes, sizes, `block`, icon and custom icon slot, `type`, disabled and loading; stories under Components › Button.
 - `PnSegmented`: unit tests for the radio group markup and ARIA, roving tab order, `model()`, arrow keys and the `ControlValueAccessor`; stories under Components › Segmented.
 - `PnSegmented`: the `accent-tint` thumb glides to the selected option; pressing and sliding along the group selects on release; Home and End select the first and last option.
+- `PnIconButton` (with counter) and `PnIconGroup`; `PnTexts` contains the built-in texts of all Pane components in German and English.
 
 ### Changed
 

@@ -7,3 +7,6 @@ export * from './lib/icon/icon.component';
 export * from './lib/spinner/spinner.component';
 export * from './lib/button/button.component';
 export * from './lib/segmented/segmented.component';
+export type { PnMaterial } from './lib/util/glass';
+export * from './lib/icon-button/icon-button.component';
+export * from './lib/icon-group/icon-group.component';
