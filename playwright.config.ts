@@ -15,13 +15,12 @@ export default defineConfig({
   reporter: process.env['CI'] ? [['list'], ['html', { open: 'never' }]] : 'list',
   expect: {
     toHaveScreenshot: {
-      // Renders of the pinned container are pixel-identical, so the limits can be tight. The
+      // A run with zero tolerance passed in the pinned container, so the limits can be tight. The
       // default colour threshold (0.2) hides low-contrast changes such as a disabled row (40 %
-      // opacity), and 0.1 % of a 1440 px page is 1296 pixels – enough for a small control to
-      // appear or vanish. Playwright applies the smaller of the two pixel limits.
+      // opacity). The limit is absolute, because the 0.1 % of the Storybook plan is 1296 pixels
+      // on a 1440 × 900 page; 100 pixels stay below 0.1 % at every size the suite uses.
       threshold: 0.05,
       maxDiffPixels: 100,
-      maxDiffPixelRatio: 0.001,
       animations: 'disabled',
       caret: 'hide',
     },

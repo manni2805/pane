@@ -54,17 +54,21 @@ test('the a11y addon does not run axe next to the suite', async ({ page }) => {
   const story = stories[0];
   if (!story) throw new Error('storybook-static/index.json contains no stories');
   await openStory(page, story.id, { theme: 'light', lang: 'en', width: 1440, accent: 'petrol' });
-  const reports = await page.waitForFunction(() => {
+  const finished = await page.waitForFunction(() => {
     const channel = (
       window as unknown as {
         __STORYBOOK_ADDONS_CHANNEL__?: {
-          last(event: string): [{ reporters: { type: string }[] }] | undefined;
+          last(event: string): [{ status: string; reporters: { type: string }[] }] | undefined;
         };
       }
     ).__STORYBOOK_ADDONS_CHANNEL__;
-    return channel?.last('storyFinished')?.[0].reporters.map((report) => report.type);
+    const event = channel?.last('storyFinished')?.[0];
+    return event && { status: event.status, reports: event.reporters.map((r) => r.type) };
   });
-  expect(await reports.jsonValue()).not.toContain('a11y');
+  // A story that failed to render has no reports either, so the status counts as well.
+  const result = await finished.jsonValue();
+  expect(result?.status).toBe('success');
+  expect(result?.reports).not.toContain('a11y');
 });
 
 for (const story of stories) {
