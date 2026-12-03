@@ -14,7 +14,17 @@ export default defineConfig({
   retries: 0,
   reporter: process.env['CI'] ? [['list'], ['html', { open: 'never' }]] : 'list',
   expect: {
-    toHaveScreenshot: { maxDiffPixelRatio: 0.001, animations: 'disabled', caret: 'hide' },
+    toHaveScreenshot: {
+      // Renders of the pinned container are pixel-identical, so the limits can be tight. The
+      // default colour threshold (0.2) hides low-contrast changes such as a disabled row (40 %
+      // opacity), and 0.1 % of a 1440 px page is 1296 pixels – enough for a small control to
+      // appear or vanish. Playwright applies the smaller of the two pixel limits.
+      threshold: 0.05,
+      maxDiffPixels: 100,
+      maxDiffPixelRatio: 0.001,
+      animations: 'disabled',
+      caret: 'hide',
+    },
   },
   use: {
     ...devices['Desktop Chrome'],
