@@ -36,6 +36,7 @@ export * from './lib/field-group/field-group.component';
 export * from './lib/text-field/text-field.component';
 export * from './lib/text-area/text-area.component';
 export * from './lib/select/select.component';
+export * from './lib/multi-select/multi-select.component';
 export * from './lib/date-field/date-field.component';
 export * from './lib/search-field/search-field.component';
 export * from './lib/sheet/sheet.component';
