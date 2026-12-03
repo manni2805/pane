@@ -17,7 +17,7 @@ export default meta;
 
 type Story = StoryObj<PnChip>;
 
-/** Not selected and selected, with and without an icon, a custom svg, and a label cut with … in a narrow place. */
+/** Not selected and selected, with and without an icon, a custom svg, a label cut with … in a narrow place, and disabled. */
 export const Overview: Story = {
   render: () => ({
     styles: [
@@ -46,6 +46,11 @@ export const Overview: Story = {
       <div class="ov-row">
         <span class="ov-label t-caption">narrow</span>
         <div class="ov-narrow"><pn-chip>Recommended restaurants</pn-chip></div>
+      </div>
+      <div class="ov-row">
+        <span class="ov-label t-caption">disabled</span>
+        <pn-chip disabled>Closed</pn-chip>
+        <pn-chip disabled [selected]="true">Locked</pn-chip>
       </div>
     </div>`,
   }),
