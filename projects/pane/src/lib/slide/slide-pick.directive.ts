@@ -43,6 +43,8 @@ export class PnSlidePick {
   private source: PnSlideSource | null = null;
   private slide: Slide | null = null;
   private swallowClick = false;
+  private observer: ResizeObserver | null = null;
+  private readonly observed = new Set<Element>();
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -61,7 +63,8 @@ export class PnSlidePick {
       destroyRef.onDestroy(() => this.bar.removeEventListener('click', swallow, true));
       if (typeof ResizeObserver === 'undefined') return;
       const observer = new ResizeObserver(() => this.place());
-      observer.observe(this.bar);
+      this.observer = observer;
+      this.observe();
       destroyRef.onDestroy(() => observer.disconnect());
     });
   }
@@ -72,11 +75,31 @@ export class PnSlidePick {
 
   /** Puts the thumb under the selected item, or hides it; does nothing while the finger leads. */
   place(): void {
+    this.observe();
     const thumb = this.thumb();
     if (!thumb || this.slide?.moving) return;
     const item = this.items()[this.source?.index() ?? -1];
     thumb.style.opacity = item ? '1' : '0';
     if (item) this.moveThumb(thumb, item.offsetLeft, item.offsetWidth);
+  }
+
+  /**
+   * Watches the bar and its items: when the web font arrives, the items change but the bar keeps its size.
+   * An element that is observed twice reports again, so every element is observed only once.
+   */
+  private observe(): void {
+    if (!this.observer) return;
+    const now = new Set<Element>([this.bar, ...this.items()]);
+    for (const element of this.observed) {
+      if (now.has(element)) continue;
+      this.observer.unobserve(element);
+      this.observed.delete(element);
+    }
+    for (const element of now) {
+      if (this.observed.has(element)) continue;
+      this.observed.add(element);
+      this.observer.observe(element);
+    }
   }
 
   protected down(e: PointerEvent): void {
