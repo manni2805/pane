@@ -38,6 +38,8 @@ import { PnIcon } from '../icon/icon.component';
     '[attr.aria-disabled]': 'isDisabled() || null',
     '(focusout)': 'blurred($event)',
   },
+  // `textContent` instead of an interpolation: a form reset replaces the text node of an <output>, and Angular would
+  // keep writing into the old one.
   template: `<button
       type="button"
       class="pn-stepper-btn"
@@ -47,7 +49,7 @@ import { PnIcon } from '../icon/icon.component';
     >
       <pn-icon name="minus" [size]="18" />
     </button>
-    <output class="pn-stepper-value" aria-live="polite">{{ text() }}</output>
+    <output class="pn-stepper-value" aria-live="polite" [textContent]="text()"></output>
     <button
       type="button"
       class="pn-stepper-btn"

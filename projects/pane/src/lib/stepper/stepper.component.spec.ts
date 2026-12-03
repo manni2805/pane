@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { PnI18n } from '../i18n/pn-i18n';
 import { PnStepper } from './stepper.component';
 
@@ -45,6 +45,17 @@ class DefaultsHost {}
 })
 class FormHost {
   readonly control = new FormControl<number | null>(3);
+}
+
+@Component({
+  imports: [PnStepper, ReactiveFormsModule],
+  template: `<form [formGroup]="form">
+    <pn-stepper label="Tickets" formControlName="field" />
+    <button type="reset">Reset</button>
+  </form>`,
+})
+class ResetHost {
+  readonly form = new FormGroup({ field: new FormControl(2, { nonNullable: true }) });
 }
 
 function setup<T>(type: new () => T) {
@@ -237,6 +248,22 @@ describe('PnStepper', () => {
       host.control.enable();
       await fixture.whenStable();
       expect([keys().minus.disabled, keys().plus.disabled]).toEqual([false, false]);
+    });
+
+    it('goes back to the initial value after a reset button and keeps counting', async () => {
+      const { keys, shown, host, fixture } = setup(ResetHost);
+      keys().plus.click();
+      await fixture.whenStable();
+      expect(shown()).toBe('3');
+      (fixture.nativeElement as HTMLElement)
+        .querySelector<HTMLElement>('button[type=reset]')
+        ?.click();
+      await fixture.whenStable();
+      expect(host.form.value.field).toBe(2);
+      expect(shown()).toBe('2');
+      keys().plus.click();
+      await fixture.whenStable();
+      expect(shown()).toBe('3');
     });
   });
 });
