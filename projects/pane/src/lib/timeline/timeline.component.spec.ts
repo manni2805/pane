@@ -2,7 +2,7 @@ import { Component, TemplateRef, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PN_ICON_PATHS } from '../../icons/pane-icons';
 import { PnI18n } from '../i18n/pn-i18n';
-import { PnTimeline, type TimelineItem } from './timeline.component';
+import { PnTimeline, type PnTimelineItem } from './timeline.component';
 
 @Component({
   imports: [PnTimeline],
@@ -11,7 +11,7 @@ import { PnTimeline, type TimelineItem } from './timeline.component';
 })
 class Host {
   readonly own = viewChild.required<TemplateRef<unknown>>('own');
-  readonly items = signal<TimelineItem[]>([
+  readonly items = signal<PnTimelineItem[]>([
     { title: 'Paid', time: '12 March, 14:05', text: 'By card.', state: 'done' },
     { title: 'On its way', state: 'current' },
     { title: 'Delivered' },

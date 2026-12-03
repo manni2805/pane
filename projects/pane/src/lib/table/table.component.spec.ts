@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { PN_ICON_PATHS } from '../../icons/pane-icons';
 import { PnI18n } from '../i18n/pn-i18n';
-import { PnTable, type TableColumn, type TableSort } from './table.component';
+import { PnTable, type PnTableColumn, type PnTableSort } from './table.component';
 
 interface Booking {
   id: string;
@@ -33,7 +33,7 @@ const ROWS: Booking[] = [
 })
 class Host {
   private readonly cell = viewChild.required<TemplateRef<{ $implicit: Booking }>>('cell');
-  readonly columns = computed<TableColumn<Booking>[]>(() => [
+  readonly columns = computed<PnTableColumn<Booking>[]>(() => [
     { key: 'name', label: 'Name', sortable: true, width: 180 },
     {
       key: 'amount',
@@ -47,7 +47,7 @@ class Host {
     { key: 'more', label: 'More', render: this.cell() },
   ]);
   readonly rows = signal(ROWS);
-  readonly sort = signal<TableSort | undefined>(undefined);
+  readonly sort = signal<PnTableSort | undefined>(undefined);
   readonly clicked: Booking[] = [];
 }
 
@@ -60,7 +60,7 @@ class Host {
     </pn-table>`,
 })
 class PlainHost {
-  readonly columns: TableColumn<Booking>[] = [
+  readonly columns: PnTableColumn<Booking>[] = [
     { key: 'name', label: 'Name' },
     { key: 'amount', label: 'Amount', align: 'end' },
   ];
@@ -68,7 +68,7 @@ class PlainHost {
   readonly rowKey = (row: Booking) => row.id;
 }
 
-/** `TableColumn` without a type argument, as the specification writes it, fits rows of any type. */
+/** `PnTableColumn` without a type argument, as the specification writes it, fits rows of any type. */
 @Component({
   imports: [PnTable],
   template: `@if (shown()) {
@@ -83,7 +83,7 @@ class PlainHost {
 })
 class UntypedHost {
   readonly shown = signal(true);
-  readonly columns: TableColumn[] = [
+  readonly columns: PnTableColumn[] = [
     { key: 'amount', label: 'Amount', render: (row) => row.amount * 2 },
   ];
   readonly rows = ROWS;

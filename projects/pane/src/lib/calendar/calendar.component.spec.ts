@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PnI18n } from '../i18n/pn-i18n';
-import { PnCalendar, type CalendarRange } from './calendar.component';
+import { PnCalendar, type PnCalendarRange } from './calendar.component';
 
 @Component({
   imports: [PnCalendar],
@@ -33,7 +33,7 @@ class DayHost {
   template: `<pn-calendar mode="range" [(value)]="value" (monthChange)="months.push($event)" />`,
 })
 class RangeHost {
-  readonly value = signal<CalendarRange | null>({ from: '2026-03-12', to: '2026-03-17' });
+  readonly value = signal<PnCalendarRange | null>({ from: '2026-03-12', to: '2026-03-17' });
   readonly months: (string | undefined)[] = [];
 }
 

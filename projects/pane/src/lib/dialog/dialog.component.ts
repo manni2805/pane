@@ -15,7 +15,7 @@ import { openAttribute } from '../overlay/open-attribute';
 import { presence } from '../overlay/presence';
 import { glassClass } from '../util/glass';
 
-export interface DialogAction {
+export interface PnDialogAction {
   label: string;
   onClick?: () => void;
   kind?: 'default' | 'primary' | 'destructive';
@@ -75,7 +75,7 @@ let nextId = 0;
 export class PnDialogComponent {
   /** The question, as plain text; rich content goes into the `pnTitle` slot. */
   readonly title = input<string>();
-  readonly actions = input.required<DialogAction[]>();
+  readonly actions = input.required<PnDialogAction[]>();
   readonly open = input<boolean | undefined, unknown>(undefined, { transform: openAttribute });
   /** Off for previews: the focus stays where it is. */
   readonly autoFocus = input(true, { transform: booleanAttribute });
@@ -86,7 +86,7 @@ export class PnDialogComponent {
   protected readonly presented = computed(() => this.open() !== undefined);
   protected readonly phase = presence(() => !!this.open());
 
-  protected actionClass({ kind = 'default' }: DialogAction): string {
+  protected actionClass({ kind = 'default' }: PnDialogAction): string {
     return kind === 'default' ? 'pn-dialog-action' : `pn-dialog-action pn-dialog-action-${kind}`;
   }
 }

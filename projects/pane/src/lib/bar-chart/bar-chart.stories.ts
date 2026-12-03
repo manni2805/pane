@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { PnBarChart, type BarChartSeries } from './bar-chart.component';
+import { PnBarChart, type PnBarChartSeries } from './bar-chart.component';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
-const ONE: BarChartSeries[] = [{ name: 'Spending', values: [1240, 980, 1410, 1100, 1650, 1320] }];
-const STACK: BarChartSeries[] = [
+const ONE: PnBarChartSeries[] = [{ name: 'Spending', values: [1240, 980, 1410, 1100, 1650, 1320] }];
+const STACK: PnBarChartSeries[] = [
   { name: 'Rent', values: [800, 800, 800, 850, 850, 850] },
   { name: 'Groceries', values: [310, 290, 350, 0, 380, 330] },
   { name: 'Transport', values: [130, 90, 160, 110, 220, 140] },

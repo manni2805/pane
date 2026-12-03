@@ -13,8 +13,8 @@ import {
 import { chartFit, chartFrame, chartThin, chartTicks, chartWhole } from '../chart/chart-axis';
 import { chartBox } from '../chart/chart-box';
 import {
-  type ChartFormat,
-  type ChartSurface,
+  type PnChartFormat,
+  type PnChartSurface,
   chartFormat,
   chartSeriesClass,
   chartSize,
@@ -30,7 +30,7 @@ import {
 import { ChartReadout, PnChartPlot } from '../chart/chart-readout';
 import { PnI18n } from '../i18n/pn-i18n';
 
-export interface LineChartSeries {
+export interface PnLineChartSeries {
   name: string;
   /** `null` for a missing value: the line is interrupted there. */
   values: readonly (number | null)[];
@@ -168,15 +168,15 @@ export class PnLineChart {
   /** Points in time, in order. */
   readonly categories = input.required<readonly string[]>();
   /** One to six series; from four lines on several small charts are easier to read. */
-  readonly series = input.required<readonly LineChartSeries[]>();
+  readonly series = input.required<readonly PnLineChartSeries[]>();
   readonly label = input.required<string>();
   /** Format of the values; by default a number in the language of the page. */
-  readonly format = input<ChartFormat>();
+  readonly format = input<PnChartFormat>();
   /** Height in pixels including the x-axis. */
   readonly height = input(220, { transform: chartSize(220) });
   /** Light area under a single series, only for quantities that start at zero. */
   readonly area = input(false, { transform: booleanAttribute });
-  readonly surface = input<ChartSurface>('surface');
+  readonly surface = input<PnChartSurface>('surface');
 
   protected readonly i18n = inject(PnI18n);
   private readonly tip = viewChild(PnChartTip, { read: ElementRef<HTMLElement> });

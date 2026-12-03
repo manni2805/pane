@@ -51,7 +51,7 @@ export * from './lib/sparkline/sparkline.component';
 export * from './lib/bar-chart/bar-chart.component';
 export * from './lib/line-chart/line-chart.component';
 export * from './lib/share-bar/share-bar.component';
-export type { ChartFormat, ChartSurface } from './lib/chart/chart-format';
+export type { PnChartFormat, PnChartSurface } from './lib/chart/chart-format';
 export * from './lib/nav-bar/nav-bar.component';
 export * from './lib/tab-bar/tab-bar.component';
 export * from './lib/sidebar/sidebar.component';

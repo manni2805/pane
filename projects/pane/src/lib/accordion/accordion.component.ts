@@ -11,7 +11,7 @@ import {
 import { PnIcon } from '../icon/icon.component';
 import { asTemplate } from '../util/template-ref';
 
-export interface AccordionItem {
+export interface PnAccordionItem {
   title: string | TemplateRef<unknown>;
   content: string | TemplateRef<unknown>;
 }
@@ -61,7 +61,7 @@ let instances = 0;
   }`,
 })
 export class PnAccordion {
-  readonly items = input.required<AccordionItem[]>();
+  readonly items = input.required<PnAccordionItem[]>();
   /** Several sections may be open at once. */
   readonly multiple = input(false, { transform: booleanAttribute });
   /** Indexes of the open sections. */

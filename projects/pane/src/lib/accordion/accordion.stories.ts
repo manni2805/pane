@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { PnAccordion, type AccordionItem } from './accordion.component';
+import { PnAccordion, type PnAccordionItem } from './accordion.component';
 
-const HELP: AccordionItem[] = [
+const HELP: PnAccordionItem[] = [
   {
     title: 'Can I change a booking later?',
     content: 'Yes. Open the booking and tap “Edit”. The change counts for all reports.',

@@ -7,7 +7,7 @@ import {
   input,
 } from '@angular/core';
 import { PnI18n } from '../i18n/pn-i18n';
-import { type ChartFormat, chartSeriesClass } from './chart-format';
+import { type PnChartFormat, chartSeriesClass } from './chart-format';
 
 /**
  * Internal: legend of a chart, always there from two series on; `lines` mirrors the mark of a LineChart.
@@ -119,7 +119,7 @@ export class PnChartTable {
   readonly categories = input.required<readonly string[]>();
   readonly series =
     input.required<readonly { name: string; values: readonly (number | null)[] }[]>();
-  readonly format = input.required<ChartFormat>();
+  readonly format = input.required<PnChartFormat>();
   private readonly i18n = inject(PnI18n);
 
   protected text(value: number | null | undefined): string {

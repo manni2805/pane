@@ -1,6 +1,6 @@
 import { Component, TemplateRef, computed, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { PnAccordion, type AccordionItem } from './accordion.component';
+import { PnAccordion, type PnAccordionItem } from './accordion.component';
 
 @Component({
   imports: [PnAccordion],
@@ -12,7 +12,7 @@ import { PnAccordion, type AccordionItem } from './accordion.component';
 class Host {
   private readonly title = viewChild.required<TemplateRef<unknown>>('title');
   private readonly content = viewChild.required<TemplateRef<unknown>>('content');
-  readonly items = computed<AccordionItem[]>(() => [
+  readonly items = computed<PnAccordionItem[]>(() => [
     { title: 'How do I cancel?', content: 'In the booking.' },
     { title: 'Is breakfast included?', content: 'Yes.' },
     { title: this.title(), content: this.content() },

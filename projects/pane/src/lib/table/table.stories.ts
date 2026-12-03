@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { PnTable, type TableColumn } from './table.component';
+import { PnTable, type PnTableColumn } from './table.component';
 
 interface Booking {
   id: number;
@@ -15,7 +15,7 @@ const ROWS: Booking[] = [
   { id: 3, date: '9 March', name: 'Train ticket', category: 'Travel', amount: '€39.00' },
 ];
 
-const COLUMNS: TableColumn<Booking>[] = [
+const COLUMNS: PnTableColumn<Booking>[] = [
   { key: 'date', label: 'Date', sortable: true, width: 120 },
   { key: 'name', label: 'Name', sortable: true },
   { key: 'category', label: 'Category' },

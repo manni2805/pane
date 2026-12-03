@@ -7,7 +7,7 @@ import {
   input,
 } from '@angular/core';
 
-export type ArtworkVariant = 'dune' | 'shore' | 'nook' | 'stack' | 'orbit' | 'arch';
+export type PnArtworkVariant = 'dune' | 'shore' | 'nook' | 'stack' | 'orbit' | 'arch';
 
 type Tone = 'a' | 'c' | 'd';
 
@@ -19,10 +19,10 @@ type Shape = { tone: Tone; at: string } & (
 );
 
 /** The order is part of the specification: a seed picks by position. */
-const ORDER: readonly ArtworkVariant[] = ['dune', 'shore', 'nook', 'stack', 'orbit', 'arch'];
+const ORDER: readonly PnArtworkVariant[] = ['dune', 'shore', 'nook', 'stack', 'orbit', 'arch'];
 
 // Every shape hangs on a corner or an edge, so it keeps its size and its place in every aspect ratio.
-const MOTIFS: Record<ArtworkVariant, readonly Shape[]> = {
+const MOTIFS: Record<PnArtworkVariant, readonly Shape[]> = {
   dune: [
     { tone: 'a', at: 'xMinYMax', rect: [-10, 66.7, 73.3, 50, 7.3] },
     { tone: 'c', at: 'xMaxYMin', circle: [75, 20, 11.7] },
@@ -109,7 +109,7 @@ function hash(text: string): number {
   </svg>`,
 })
 export class PnArtwork {
-  readonly variant = input<ArtworkVariant>();
+  readonly variant = input<PnArtworkVariant>();
   readonly seed = input<string | number>();
   /** Mirrors the picture. Without it a seed decides, unless `variant` is fixed. */
   readonly flip = input<boolean | undefined, unknown>(undefined, {

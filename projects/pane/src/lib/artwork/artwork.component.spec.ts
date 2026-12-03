@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { PnArtwork, type ArtworkVariant } from './artwork.component';
+import { PnArtwork, type PnArtworkVariant } from './artwork.component';
 
 @Component({
   imports: [PnArtwork],
@@ -15,7 +15,7 @@ import { PnArtwork, type ArtworkVariant } from './artwork.component';
   />`,
 })
 class Host {
-  readonly variant = signal<ArtworkVariant | undefined>(undefined);
+  readonly variant = signal<PnArtworkVariant | undefined>(undefined);
   readonly seed = signal<string | number | undefined>(undefined);
   readonly flip = signal<boolean | undefined>(undefined);
   readonly ratio = signal<string | undefined>(undefined);
@@ -61,7 +61,7 @@ describe('PnArtwork', () => {
 
   it('draws every motif with its own shapes as real SVG elements', () => {
     const { el, update, shapes, picture } = render();
-    const expected: Record<ArtworkVariant, string[]> = {
+    const expected: Record<PnArtworkVariant, string[]> = {
       dune: ['a:rect', 'c:circle', 'd:rect'],
       shore: ['d:rect', 'a:rect', 'c:circle'],
       nook: ['a:rect', 'd:rect', 'c:rect'],
@@ -70,7 +70,7 @@ describe('PnArtwork', () => {
       arch: ['a:path', 'd:rect', 'c:circle'],
     };
     const pictures = new Set<string | undefined>();
-    for (const variant of Object.keys(expected) as ArtworkVariant[]) {
+    for (const variant of Object.keys(expected) as PnArtworkVariant[]) {
       update((h) => h.variant.set(variant));
       expect(shapes()).toEqual(expected[variant]);
       for (const node of Array.from(el.querySelectorAll('svg, svg *')))
@@ -82,7 +82,7 @@ describe('PnArtwork', () => {
 
   it('hangs each shape on its corner with the numbers of the specification', () => {
     const { el, update } = render();
-    const expected: Record<ArtworkVariant, string[]> = {
+    const expected: Record<PnArtworkVariant, string[]> = {
       dune: [
         'xMinYMax -10 66.7 73.3 50 7.3',
         'xMaxYMin 75 20 11.7',
@@ -111,7 +111,7 @@ describe('PnArtwork', () => {
       ],
     };
     const names = ['x', 'y', 'width', 'height', 'rx', 'cx', 'cy', 'r', 'd'];
-    for (const variant of Object.keys(expected) as ArtworkVariant[]) {
+    for (const variant of Object.keys(expected) as PnArtworkVariant[]) {
       update((h) => h.variant.set(variant));
       const boxes = Array.from(el.querySelectorAll('svg svg'));
       expect(boxes.map((b) => b.getAttribute('viewBox'))).toEqual(Array(3).fill('0 0 100 100'));

@@ -18,9 +18,9 @@ import { PnI18n } from '../i18n/pn-i18n';
 import { PnIcon } from '../icon/icon.component';
 import { asTemplate } from '../util/template-ref';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- `any` as in the specification: a bare TableColumn fits every row
-export interface TableColumn<T = any> {
-  /** Field of the row, and the name of the column in `TableSort`. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- `any` as in the specification: a bare PnTableColumn fits every row
+export interface PnTableColumn<T = any> {
+  /** Field of the row, and the name of the column in `PnTableSort`. */
   key: string;
   label: string;
   /** `end` for numbers and amounts. */
@@ -32,7 +32,7 @@ export interface TableColumn<T = any> {
   render?: ((row: T) => string | number | null | undefined) | TemplateRef<{ $implicit: T }>;
 }
 
-export interface TableSort {
+export interface PnTableSort {
   key: string;
   dir: 'asc' | 'desc';
 }
@@ -126,14 +126,14 @@ export interface TableSort {
   </table>`,
 })
 export class PnTable<T = unknown> {
-  readonly columns = input.required<TableColumn<T>[]>();
+  readonly columns = input.required<PnTableColumn<T>[]>();
   readonly rows = input.required<T[]>();
   /** Field or function that identifies a row; by default its position. */
   readonly rowKey = input<string | ((row: T) => string | number)>();
-  readonly sort = input<TableSort>();
+  readonly sort = input<PnTableSort>();
   readonly label = input.required<string>();
   /** Column and direction the person asks for. */
-  readonly sortChange = output<TableSort>();
+  readonly sortChange = output<PnTableSort>();
   readonly rowClick = output<T>();
 
   protected readonly i18n = inject(PnI18n);

@@ -13,7 +13,7 @@ import { PnI18n } from '../i18n/pn-i18n';
 import { PnIcon } from '../icon/icon.component';
 import { asTemplate } from '../util/template-ref';
 
-export interface TimelineItem {
+export interface PnTimelineItem {
   title: string;
   time?: string;
   text?: string;
@@ -71,7 +71,7 @@ export interface TimelineItem {
   </ol>`,
 })
 export class PnTimeline {
-  readonly items = input.required<TimelineItem[]>();
+  readonly items = input.required<PnTimelineItem[]>();
   /** Name of the list for screen readers. */
   readonly label = input<string>();
 

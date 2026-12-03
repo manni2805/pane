@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { PnShareBar, type ShareBarPart } from './share-bar.component';
+import { PnShareBar, type PnShareBarPart } from './share-bar.component';
 
-const SPENDING: ShareBarPart[] = [
+const SPENDING: PnShareBarPart[] = [
   { label: 'Rent', value: 980 },
   { label: 'Groceries', value: 412.5 },
   { label: 'Transport', value: 129 },
   { label: 'Leisure', value: 86.4 },
 ];
-const MANY: ShareBarPart[] = [420, 310, 180, 160, 90, 75, 40, 25].map((value, i) => ({
+const MANY: PnShareBarPart[] = [420, 310, 180, 160, 90, 75, 40, 25].map((value, i) => ({
   label: `Category ${i + 1}`,
   value,
 }));

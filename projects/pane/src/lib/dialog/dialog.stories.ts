@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { PnButton } from '../button/button.component';
-import { PnDialogComponent, type DialogAction } from './dialog.component';
+import { PnDialogComponent, type PnDialogAction } from './dialog.component';
 import { PnDialog } from './dialog.service';
 
 const meta: Meta<PnDialogComponent> = {
@@ -27,12 +27,12 @@ export const Overview: Story = {
       remove: [
         { label: 'Cancel' },
         { label: 'Delete', kind: 'destructive' },
-      ] satisfies DialogAction[],
-      send: [{ label: 'Cancel' }, { label: 'Send', kind: 'primary' }] satisfies DialogAction[],
+      ] satisfies PnDialogAction[],
+      send: [{ label: 'Cancel' }, { label: 'Send', kind: 'primary' }] satisfies PnDialogAction[],
       long: [
         { label: 'Keep all bookings' },
         { label: 'Delete all bookings', kind: 'destructive' },
-      ] satisfies DialogAction[],
+      ] satisfies PnDialogAction[],
     },
     styles: [`.ov { display: grid; gap: var(--space-6); }`],
     template: `<div class="ov">

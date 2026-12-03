@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { PnTimeline, type TimelineItem } from './timeline.component';
+import { PnTimeline, type PnTimelineItem } from './timeline.component';
 
-const ORDER: TimelineItem[] = [
+const ORDER: PnTimelineItem[] = [
   { title: 'Ordered', time: '12 March, 14:05', state: 'done' },
   { title: 'Paid', time: '12 March, 14:06', text: 'By card.', state: 'done' },
   {

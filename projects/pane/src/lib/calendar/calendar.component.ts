@@ -27,7 +27,7 @@ import {
   weekday,
 } from './calendar-dates';
 
-export interface CalendarRange {
+export interface PnCalendarRange {
   from: string;
   /** Missing while only the start is picked. */
   to?: string;
@@ -39,7 +39,7 @@ const SEEK_DAYS = 370;
 /**
  * Pane `Calendar`, a month grid for picking a day or a period:
  * `<pn-calendar [(value)]="day" min="2026-03-01" />` with a day as `YYYY-MM-DD`, or
- * `<pn-calendar mode="range" [(value)]="stay" />` with a `CalendarRange`.
+ * `<pn-calendar mode="range" [(value)]="stay" />` with a `PnCalendarRange`.
  *
  * Without `[(month)]` (`YYYY-MM`) it starts at the month of the value, else at the current month, and pages by
  * itself. In a range the first tap sets the start and the second the end; a tap before the start or on a finished
@@ -117,10 +117,10 @@ const SEEK_DAYS = 370;
     </div>`,
 })
 export class PnCalendar<
-  V extends string | CalendarRange = string | CalendarRange,
+  V extends string | PnCalendarRange = string | PnCalendarRange,
 > implements OnInit {
   readonly mode = input<'single' | 'range'>('single');
-  /** A day as `YYYY-MM-DD`; with `mode="range"` a `CalendarRange`. A value of the other kind selects nothing. */
+  /** A day as `YYYY-MM-DD`; with `mode="range"` a `PnCalendarRange`. A value of the other kind selects nothing. */
   readonly value = model<V | null>(null);
   /** The shown month as `YYYY-MM`. */
   readonly month = model<string>();
@@ -152,7 +152,7 @@ export class PnCalendar<
   });
   /** The selected span; without `to` a single day or a range that is still open. */
   private readonly selection = computed<{ from?: string; to?: string }>(() => {
-    const value = this.value() as string | CalendarRange | null | undefined;
+    const value = this.value() as string | PnCalendarRange | null | undefined;
     if (this.mode() !== 'range') return isDay(value) ? { from: value } : {};
     if (!value || typeof value === 'string' || !isDay(value.from)) return {};
     return isDay(value.to) && value.to >= value.from

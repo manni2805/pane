@@ -14,8 +14,8 @@ import {
 import { chartFit, chartFrame, chartThin, chartTicks, chartWhole } from '../chart/chart-axis';
 import { chartBox } from '../chart/chart-box';
 import {
-  type ChartFormat,
-  type ChartSurface,
+  type PnChartFormat,
+  type PnChartSurface,
   chartFormat,
   chartSeriesClass,
   chartSize,
@@ -31,7 +31,7 @@ import {
 import { ChartReadout, PnChartPlot } from '../chart/chart-readout';
 import { PnI18n } from '../i18n/pn-i18n';
 
-export interface BarChartSeries {
+export interface PnBarChartSeries {
   name: string;
   values: readonly number[];
 }
@@ -153,17 +153,17 @@ function barPath(x: number, y: number, width: number, height: number, radius: nu
 export class PnBarChart {
   readonly categories = input.required<readonly string[]>();
   /** One to six series; with `horizontal` only the first one counts. */
-  readonly series = input.required<readonly BarChartSeries[]>();
+  readonly series = input.required<readonly PnBarChartSeries[]>();
   readonly label = input.required<string>();
   /** Format of the values; by default a number in the language of the page. */
-  readonly format = input<ChartFormat>();
+  readonly format = input<PnChartFormat>();
   /** Height in pixels including the x-axis; a ranking is as high as its rows. */
   readonly height = input(220, { transform: chartSize(220) });
   /** Ranking with long names. The order stays as supplied: sort descending. */
   readonly horizontal = input(false, { transform: booleanAttribute });
   /** Index of the category to emphasise, all others are grey; only for one series. */
   readonly highlight = input<number, unknown>(-1, { transform: (v) => numberAttribute(v, -1) });
-  readonly surface = input<ChartSurface>('surface');
+  readonly surface = input<PnChartSurface>('surface');
 
   protected readonly i18n = inject(PnI18n);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
