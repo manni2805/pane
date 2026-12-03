@@ -181,6 +181,24 @@ describe('PnProgressRing', () => {
     expect(calm()).toBe(true);
   });
 
+  it('takes the plain ease when it falls from a nearly full value', () => {
+    const { ring, update } = render();
+    update((h) => h.value.set(0.95));
+    update((h) => h.value.set(0.6));
+    expect(ring.classList).toContain('pn-ring-full');
+  });
+
+  it('takes the plain ease when a higher maximum makes the arc fall', () => {
+    const { ring, share, update } = render((h) => {
+      h.value.set(1);
+      h.max.set(2);
+    });
+    expect(ring.classList).not.toContain('pn-ring-full');
+    update((h) => h.max.set(100));
+    expect(share()).toBeCloseTo(0.01);
+    expect(ring.classList).toContain('pn-ring-full');
+  });
+
   it('shows the content in the centre, and no label element without content', () => {
     const { ring, update } = render();
     expect(ring.querySelector('.pn-ring-label')).toBeNull();

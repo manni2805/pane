@@ -127,20 +127,23 @@ export class PnProgressRing implements AfterContentChecked {
   protected readonly drawn = computed(() => (this.armed() ? this.current() : 0));
   protected readonly offset = computed(() => this.length() * (1 - this.drawn() / this.max()));
 
-  private readonly change = linkedSignal<number, { value: number; falling: boolean }>({
-    source: this.current,
-    computation: (value, previous) => ({
-      value,
-      falling: previous !== undefined && value < previous.value.value,
+  private readonly share = computed(() => this.current() / this.max());
+  private readonly change = linkedSignal<number, { share: number; falling: boolean }>({
+    source: this.share,
+    computation: (share, previous) => ({
+      share,
+      falling: previous !== undefined && share < previous.value.share,
     }),
   });
   /**
    * The spring may overshoot only while the arc grows towards a value well inside the ring. Going down or
    * to nearly full takes the plain ease, otherwise a round dot shows at the far end.
    */
-  protected readonly calm = computed(
-    () => this.current() / this.max() > 0.9 || this.change().falling,
-  );
+  protected readonly calm = computed(() => {
+    // Read on every change: it is lazy and would otherwise compare with an outdated share.
+    const { share, falling } = this.change();
+    return falling || share > 0.9;
+  });
 
   constructor() {
     const view = inject(DOCUMENT).defaultView;
