@@ -8,6 +8,15 @@ Pane has a version number following the pattern major.minor.patch. In code it is
 
 Every app notes which version it is on and upgrades deliberately. Every change to the system gets an entry here, newest first.
 
+## 3.17.2 – 3 December 2026
+
+Fix: the disabled `Segmented` looked enabled. The brand book requires 40 % opacity for every disabled control; `components.css` had no rule for the Segmented (reported in the Angular library, manni2805/pane#11).
+
+**Fixed**
+- `components.css`: `.pn-seg-disabled` fades the whole group to `opacity-disabled` and takes the pointer off its options.
+- `Segmented` component doc: disabled state described (class, no interaction, `aria-disabled` on the group).
+- `Pane.version` is `3.17.2`. No token, markup or API of other components changed.
+
 ## 3.17.1 – 30 November 2026
 
 Documentation in English (reason: the repositories are English). No change to components, tokens or behaviour.
