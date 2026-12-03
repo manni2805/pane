@@ -27,6 +27,8 @@ export const appConfig = {
 <pn-icon name="target" label="Goal" />   <!-- image with a name -->
 ```
 
+App icons take precedence over Pane's own when the names collide, so pick names Pane does not use. If a name is neither a Pane icon nor provided, `pn-icon` draws nothing and, in development mode, warns once in the console (`pn-icon: unknown icon "…"`).
+
 ## Rules for new icons
 
 - 24px grid, stroke 1.75, round caps and joins, no fill – like Pane's icons.
