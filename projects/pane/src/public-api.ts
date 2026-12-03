@@ -71,5 +71,6 @@ export * from './lib/artwork/artwork.component';
 export * from './lib/media-tile/media-tile.component';
 export * from './lib/carousel/carousel.component';
 export * from './lib/palette-switch/palette-switch.component';
+export * from './lib/appearance-settings/appearance-settings.component';
 // Internal host directive of PnSegmented; exported only so that tools can resolve it. Not part of the API.
 export { PnSlidePick as ɵPnSlidePick } from './lib/slide/slide-pick.directive';
