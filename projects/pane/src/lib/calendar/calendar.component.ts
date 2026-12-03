@@ -316,12 +316,13 @@ export class PnCalendar<
   }
   /** The focus goes to that day, the month follows. */
   private moveTo(day: string): void {
+    const find = () => this.host.querySelector<HTMLElement>(`[data-date="${day}"]:not([disabled])`);
     this.cursor.set(day);
     this.show(monthOf(day));
-    afterNextRender(
-      () => this.host.querySelector<HTMLElement>(`[data-date="${day}"]:not([disabled])`)?.focus(),
-      { injector: this.injector },
-    );
+    // At once where possible, so that the next key starts from here; another month has to be rendered first.
+    const shown = find();
+    if (shown) shown.focus();
+    else afterNextRender(() => find()?.focus(), { injector: this.injector });
   }
   /** Next day in that direction that can be picked. */
   private seek(day: string, step: number): string | null {

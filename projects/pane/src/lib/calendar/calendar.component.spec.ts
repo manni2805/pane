@@ -269,6 +269,17 @@ describe('PnCalendar', () => {
       expect(focused()).toBe('2026-03-15');
     });
 
+    it('loses no key when several arrive before the next rendering', async () => {
+      const { day, fixture, focused } = await render(DayHost);
+      day('2026-03-10').focus();
+      for (let i = 0; i < 3; i++)
+        document.activeElement?.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }),
+        );
+      await fixture.whenStable();
+      expect(focused()).toBe('2026-03-13');
+    });
+
     it('stays inside the month with Home and End', async () => {
       const { day, key, focused } = await render(DayHost);
       day('2026-03-31').focus();
@@ -294,6 +305,15 @@ describe('PnCalendar', () => {
       await key('PageDown', { shiftKey: true });
       await key('PageUp');
       expect(focused()).toBe('2026-03-30');
+    });
+
+    it('takes the later of two equally near days when a day is locked in the other month', async () => {
+      const { day, key, focused } = await render(DayHost, (h) =>
+        h.isDisabled.set((d) => d === '2026-04-10'),
+      );
+      day('2026-03-10').focus();
+      await key('PageDown');
+      expect(focused()).toBe('2026-04-11');
     });
 
     it('skips locked days and stops at min and max', async () => {
@@ -352,6 +372,30 @@ describe('PnCalendar', () => {
       expect(host.value()).toEqual({ from: '2026-03-05', to: '2026-03-08' });
       await act(() => day('2026-03-02').click());
       expect(host.value()).toEqual({ from: '2026-03-02' });
+    });
+
+    it('rounds the band where the month ends and takes one day as start and end', async () => {
+      const { host, el, day, act } = await render(RangeHost, (h) =>
+        h.value.set({ from: '2026-04-28', to: '2026-05-06' }),
+      );
+      expect(marks(day('2026-04-30'))).toEqual(['pn-cal-band', 'pn-cal-band-r', 'pn-cal-mid']);
+      await act(() => el.querySelectorAll<HTMLButtonElement>('.pn-cal-nav-btn')[1]?.click());
+      expect(marks(day('2026-05-01'))).toEqual(['pn-cal-band', 'pn-cal-band-l', 'pn-cal-mid']);
+      await act(() => day('2026-05-20').click());
+      await act(() => day('2026-05-20').click());
+      expect(host.value()).toEqual({ from: '2026-05-20', to: '2026-05-20' });
+      expect(marks(day('2026-05-20'))).toEqual(['pn-cal-on']);
+    });
+
+    it('keeps the tapped day in the tab order, and the end where only that is shown', async () => {
+      const { day, el, act, tabbable } = await render(RangeHost, (h) =>
+        h.value.set({ from: '2026-04-28', to: '2026-05-06' }),
+      );
+      await act(() => el.querySelectorAll<HTMLButtonElement>('.pn-cal-nav-btn')[1]?.click());
+      expect(tabbable()).toEqual(['2026-05-06']);
+      await act(() => day('2026-05-10').click());
+      await act(() => day('2026-05-20').click());
+      expect(tabbable()).toEqual(['2026-05-20']);
     });
 
     it('ignores an end before the start', async () => {
