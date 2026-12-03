@@ -8,6 +8,14 @@ Pane has a version number following the pattern major.minor.patch. In code it is
 
 Every app notes which version it is on and upgrades deliberately. Every change to the system gets an entry here, newest first.
 
+## 3.17.4 – 3 December 2026
+
+Fixes found while porting the remaining components to Angular.
+
+**Fixed**
+- `Amount`: the muted cents keep 4.5:1 (WCAG 1.4.3). They are the inherited colour mixed half with `ink-muted` instead of 55 % opacity, which gave 3.9:1 for `ink` and 2.3:1 for `success` in light. With increased contrast the mix is 75 %; the system setting `prefers-contrast: more` now also reaches amounts with cents.
+- `Pane.version` is `3.17.4`.
+
 ## 3.17.3 – 3 December 2026
 
 Fix: two gaps of the `IconButton`, found while porting it to Angular.

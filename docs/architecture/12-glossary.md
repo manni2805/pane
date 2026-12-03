@@ -10,7 +10,7 @@
 | **`ink`** | The text colour token; `ink-muted` and `ink-subtle` are secondary and tertiary text. |
 | **Pane** | The design system; also this Angular package. |
 | **`pn`** | Prefix of all selectors, CSS classes (`pn-…`) and exported names (`Pn…`). |
-| **Specification** | Pane 3.17.3: brand book, component docs, tokens, icons and texts. |
+| **Specification** | Pane 3.17.4: brand book, component docs, tokens, icons and texts. |
 | **Surface** | Opaque backgrounds: `bg` (page), `surface` (cards), `surface-2` (fields, tracks). |
 | **Token** | A named design value (colour, size, spacing …) defined in `tokens.json` and exposed as a CSS variable. |
 | **TALA** | The layout engine used to render the D2 diagrams. |

@@ -1183,10 +1183,10 @@ button.pn-row:active { background: var(--surface-2); }
 
 /* ---------- Amount (3.5.0, 3.5.1 large numbers only): quieter cents. Opacity on the inherited colour: grey on ink, a lighter green or red on +/− ---------- */
 .pn-amt { white-space: nowrap; }
-.pn-amt-minor { opacity: .6; }
-.pn-amt-lg .pn-amt-minor { font-size: .6em; font-weight: 600; letter-spacing: 0; opacity: .55; }
-[data-contrast="more"] .pn-amt-minor, [data-reduce-transparency] .pn-amt-minor { opacity: .75; }
-@media (prefers-contrast: more) { .pn-amt-minor { opacity: .75; } }
+.pn-amt-minor { color: color-mix(in srgb, currentColor 50%, var(--ink-muted)); } /* 3.17.4: a colour instead of opacity, so that the cents keep 4.5:1 */
+.pn-amt-lg .pn-amt-minor { font-size: .6em; font-weight: 600; letter-spacing: 0; }
+[data-contrast="more"] .pn-amt-minor, [data-reduce-transparency] .pn-amt-minor { color: color-mix(in srgb, currentColor 75%, var(--ink-muted)); }
+@media (prefers-contrast: more) { .pn-amt-minor { color: color-mix(in srgb, currentColor 75%, var(--ink-muted)); } }
 /* 3.12.3: a tab keeps room for its whole label (at most 84px, then ellipsis) – "Freistellung" in bold is no longer cut to "Freistellu…"; the rest of the bar is still shared equally */
 .pn-tab { min-width: fit-content; padding: 0 var(--space-2); } /* 3.12.4: side padding so the ends of a long label stay inside the rounded selection pill */
 .pn-tab-label { max-width: min(100%, 84px); }
