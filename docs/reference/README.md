@@ -18,7 +18,7 @@ The component pages, `angular-components.md`, `storybook-plan.md` and `spec-chan
 
 `styles/tokens.json` differs from the specification in three `usage` texts, which were German and are translated (`title-3`, `radius-sm`, `layer-dialog`); the tokens and values are unchanged.
 
-`PnIcon` types `name` as `IconName | (string & {})` instead of `IconName` (`angular-components.md`): app icons from `PN_ICONS` have names outside `IconName`, and editors still suggest the built-in names.
+`PnIcon` types `name`, and `PnButton` types `icon`, as `IconName | (string & {})` instead of `IconName` (`angular-components.md`): app icons from `PN_ICONS` have names outside `IconName`, and editors still suggest the built-in names.
 
 ## Known gaps of the specification
 
