@@ -43,6 +43,7 @@ let groups = 0;
     '[attr.aria-disabled]': 'isDisabled() || null',
     '(focusout)': 'blurred($event)',
   },
+  // The `checked` attribute follows the value, because a reset button makes the browser go back to it.
   template: `@for (o of options(); track o.value) {
     <label class="pn-check" [class.pn-check-disabled]="isDisabled() || o.disabled">
       <input
@@ -50,6 +51,7 @@ let groups = 0;
         class="pn-check-input"
         [attr.name]="groupName()"
         [value]="o.value"
+        [attr.checked]="o.value === value() ? '' : null"
         [checked]="o.value === value()"
         [disabled]="isDisabled() || !!o.disabled"
         (change)="pick(o.value)"

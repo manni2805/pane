@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { PnRadioGroup, type PnRadioOption } from './radio-group.component';
 
 const OPTIONS: PnRadioOption[] = [
@@ -33,6 +33,18 @@ class ModelHost {
 class FormHost {
   readonly options = OPTIONS;
   readonly control = new FormControl<string | null>('express');
+}
+
+@Component({
+  imports: [PnRadioGroup, ReactiveFormsModule],
+  template: `<form [formGroup]="form">
+    <pn-radio-group [options]="options" formControlName="field" label="Delivery" />
+    <button type="reset">Reset</button>
+  </form>`,
+})
+class ResetHost {
+  readonly options = OPTIONS;
+  readonly form = new FormGroup({ field: new FormControl('express', { nonNullable: true }) });
 }
 
 function setup<T>(type: new () => T) {
@@ -195,6 +207,28 @@ describe('PnRadioGroup', () => {
       host.control.enable();
       await fixture.whenStable();
       expect(radios().map((r) => r.disabled)).toEqual([false, false, true]);
+    });
+
+    it('keeps the initial value when a reset button resets an unchanged form', async () => {
+      const { checked, host, fixture } = setup(ResetHost);
+      (fixture.nativeElement as HTMLElement)
+        .querySelector<HTMLElement>('button[type=reset]')
+        ?.click();
+      await fixture.whenStable();
+      expect(host.form.value.field).toBe('express');
+      expect(checked()).toEqual([false, true, false]);
+    });
+
+    it('goes back to the initial value when a reset button resets a changed form', async () => {
+      const { rows, checked, host, fixture } = setup(ResetHost);
+      rows()[0]?.click();
+      await fixture.whenStable();
+      (fixture.nativeElement as HTMLElement)
+        .querySelector<HTMLElement>('button[type=reset]')
+        ?.click();
+      await fixture.whenStable();
+      expect(host.form.value.field).toBe('express');
+      expect(checked()).toEqual([false, true, false]);
     });
   });
 });
