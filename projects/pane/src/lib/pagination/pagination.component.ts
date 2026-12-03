@@ -68,8 +68,8 @@ export class PnPagination {
   readonly page = model.required<number>();
   /** Number of pages. */
   readonly count = input.required({ transform: numberAttribute });
-  /** Neighbours next to the current page. */
-  readonly siblings = input(1, { transform: numberAttribute });
+  /** Neighbours next to the current page; 1 also for `undefined`. */
+  readonly siblings = input(1, { transform: (v: unknown) => numberAttribute(v, 1) });
   /** Name of the navigation for screen readers, default “Pages”. */
   readonly label = input<string>();
 
@@ -79,7 +79,7 @@ export class PnPagination {
     Math.min(this.pages(), Math.max(1, Math.floor(this.page()) || 1)),
   );
   protected readonly slots = computed(() =>
-    pageSlots(this.current(), this.pages(), Math.max(0, Math.floor(this.siblings()) || 0)),
+    pageSlots(this.current(), this.pages(), Math.max(0, Math.floor(this.siblings()))),
   );
 
   protected go(page: number): void {

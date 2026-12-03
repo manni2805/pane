@@ -18,7 +18,7 @@ import { PnPagination } from './pagination.component';
 class Host {
   readonly page = signal(1);
   readonly count = signal<number | string>(12);
-  readonly siblings = signal<number | string>(1);
+  readonly siblings = signal<number | string | undefined>(1);
   readonly label = signal<string | undefined>(undefined);
   readonly changes: number[] = [];
 }
@@ -139,6 +139,12 @@ describe('PnPagination', () => {
     expect(status()?.textContent?.trim()).toBe('Page 3 of 3');
     button(3)?.click(); // the shown page is already current
     expect(host.changes).toEqual([]);
+  });
+
+  it('shows one sibling while siblings is undefined', async () => {
+    const { texts, update } = setup(6);
+    await update((h) => h.siblings.set(undefined));
+    expect(texts()).toBe('1 … 5 6 7 … 12');
   });
 
   it('shows one page for a count that is not a number', async () => {
