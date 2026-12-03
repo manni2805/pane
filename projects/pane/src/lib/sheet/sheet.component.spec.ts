@@ -309,6 +309,38 @@ describe('PnSheetComponent', () => {
     expect(host.closedCount).toBe(2);
   });
 
+  it('leaves Escape to the input method, and outside an in-place sheet to the page', () => {
+    openByButton();
+    press(closeButton(), 'Escape', { isComposing: true });
+    expect(host.closedCount).toBe(0);
+    host.open.set(undefined);
+    fixture.detectChanges();
+    press(document.body, 'Escape');
+    expect(host.closedCount).toBe(0);
+  });
+
+  it('does not enter any more when it is closed within the first frames', () => {
+    host.open.set(true);
+    fixture.detectChanges();
+    host.open.set(false);
+    fixture.detectChanges();
+    vi.advanceTimersByTime(40);
+    fixture.detectChanges();
+    expect(layer()?.classList).not.toContain('pn-layer-in');
+  });
+
+  it('springs back when the browser cancels the pull', () => {
+    openByButton();
+    const zone = panel().querySelector('.pn-sheet-grabzone')!;
+    pointer(zone, 'pointerdown', 100);
+    vi.advanceTimersByTime(1000);
+    pointer(zone, 'pointermove', 150);
+    pointer(zone, 'pointercancel', 150);
+    expect(panel().classList).not.toContain('pn-dragging');
+    expect(panel().style.getPropertyValue('--pn-drag')).toBe('0px');
+    expect(host.closedCount).toBe(0);
+  });
+
   it('closes on a tap outside without pulling the focus out', () => {
     openByButton();
     const scrim = layer()!.querySelector('.pn-layer-scrim')!;

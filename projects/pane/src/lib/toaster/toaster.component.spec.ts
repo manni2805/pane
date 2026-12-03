@@ -129,6 +129,13 @@ describe('PnToaster and PnToast', () => {
     expect(box()?.style.bottom).toBe('6rem');
   });
 
+  it('stops its timer when the app is destroyed', () => {
+    toasts.show('Saved');
+    TestBed.resetTestingModule();
+    vi.advanceTimersByTime(60);
+    expect(toasts.current()).toBeNull();
+  });
+
   it('leaves nothing on the body when it is destroyed', () => {
     toasts.show('Saved');
     after(60);

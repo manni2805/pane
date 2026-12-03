@@ -29,6 +29,7 @@ class Host {
   ];
   onClosed(): void {
     this.closedCount++;
+    this.selected.push('closed');
     if (this.open()) this.open.set(false);
   }
 }
@@ -163,7 +164,7 @@ describe('PnMenu', () => {
   it('picks on click: first onSelect, then closed; nothing for disabled entries', () => {
     entries()[2]!.click();
     entries()[0]!.click();
-    expect(host.selected).toEqual(['duplicate']);
+    expect(host.selected).toEqual(['duplicate', 'closed']);
     expect(host.closedCount).toBe(1);
   });
 
@@ -171,6 +172,7 @@ describe('PnMenu', () => {
     const pos = present();
     expect(layer()?.parentElement).toBe(document.body);
     expect(layer()?.classList).toContain('pn-layer-in');
+    expect(document.body.style.overflow).toBe(''); // a menu leaves the page free
     expect([pos.style.left, pos.style.top]).toEqual(['184px', '20px']);
     expect(pos.style.getPropertyValue('--pn-menu-origin')).toBe('top right');
     expect(pos.style.getPropertyValue('--pn-menu-from')).toBe(
@@ -340,6 +342,39 @@ describe('PnMenuTrigger', () => {
     leave(fixture);
     expect(layer()).toBeNull();
     expect(fixture.componentInstance.selected).toEqual([]);
+  });
+
+  it('closes when its trigger goes', () => {
+    fixture.destroy();
+    const shared = TestBed.createComponent(SharedHost);
+    shared.detectChanges();
+    el('row').click();
+    enter(shared);
+    shared.componentInstance.rows.set(['other']);
+    leave(shared);
+    expect(layer()).toBeNull();
+  });
+
+  it('does not open while the right button is held, and picks nothing when the drag is cancelled', () => {
+    el('one').dispatchEvent(
+      Object.defineProperty(
+        new MouseEvent('pointerdown', { button: 2, bubbles: true }),
+        'isPrimary',
+        { value: true },
+      ),
+    );
+    vi.advanceTimersByTime(400);
+    enter(fixture);
+    expect(layer()).toBeNull();
+    pointer('pointerdown', 10, 10, el('one'));
+    vi.advanceTimersByTime(320);
+    enter(fixture);
+    const target = entries()[1]!;
+    document.elementFromPoint = () => target;
+    pointer('pointermove', 10, 80);
+    pointer('pointercancel', 10, 80);
+    expect(fixture.componentInstance.selected).toEqual([]);
+    vi.advanceTimersByTime(200);
   });
 
   it('does not appear in place when the entry removes the last trigger', () => {
