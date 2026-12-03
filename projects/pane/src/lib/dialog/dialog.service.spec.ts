@@ -49,7 +49,7 @@ describe('PnDialog.confirm', () => {
   it('resolves false on the safe action, which has a built-in label, with a primary deed', async () => {
     const answer = TestBed.inject(PnDialog).confirm({ title: 'Senden?', confirmLabel: 'Senden' });
     tick();
-    expect(buttons().map((b) => b.textContent?.trim())).toEqual(['Schließen', 'Senden']);
+    expect(buttons().map((b) => b.textContent?.trim())).toEqual(['Abbrechen', 'Senden']);
     expect(buttons()[1]?.classList).toContain('pn-dialog-action-primary');
     expect(document.querySelector('.pn-dialog')?.hasAttribute('aria-describedby')).toBe(false);
     buttons()[0]!.click();

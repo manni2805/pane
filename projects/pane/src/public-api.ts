@@ -38,5 +38,14 @@ export * from './lib/text-area/text-area.component';
 export * from './lib/select/select.component';
 export * from './lib/date-field/date-field.component';
 export * from './lib/search-field/search-field.component';
+export * from './lib/sheet/sheet.component';
+export * from './lib/sheet/sheet.service';
+export * from './lib/dialog/dialog.component';
+export * from './lib/dialog/dialog.service';
+export * from './lib/menu/menu.component';
+export * from './lib/toast/toast.component';
+export * from './lib/toast/toast.service';
+export * from './lib/toaster/toaster.component';
+export * from './lib/tooltip/tooltip.component';
 // Internal host directive of PnSegmented; exported only so that tools can resolve it. Not part of the API.
 export { PnSlidePick as ɵPnSlidePick } from './lib/slide/slide-pick.directive';

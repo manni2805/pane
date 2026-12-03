@@ -44,6 +44,7 @@ The package version is independent of the version of the Pane specification it i
 - `PnAvatar`, `PnAvatarGroup`: image or initials, and the overlapping group with “and n more”.
 - `PnSwitch`, `PnCheckbox`, `PnRadioGroup`, `PnChip`, `PnStepper`, `PnSlider`, `PnRating`: choice controls with `model()` and `ControlValueAccessor`.
 - `PnFieldGroup`, `PnTextField`, `PnTextArea`, `PnSelect`, `PnDateField`, `PnSearchField`: text and picker fields with label, hint and error, `model()` and `ControlValueAccessor`.
+- `PnSheet`, `PnDialog`, `PnToast` services with their components, `PnMenu`, `PnToaster` and `PnTooltip`: overlays with focus trap, Escape, scroll lock and return of the focus.
 
 ### Changed
 

@@ -16,6 +16,7 @@ Fixes found while porting the remaining components to Angular.
 - `Amount`: the muted cents keep 4.5:1 (WCAG 1.4.3). They are the inherited colour mixed half with `ink-muted` instead of 55 % opacity, which gave 3.9:1 for `ink` and 2.3:1 for `success` in light. With increased contrast the mix is 75 %; the system setting `prefers-contrast: more` now also reaches amounts with cents.
 - `components.css`: a disabled `Chip` and a disabled `Rating` fade to `opacity-disabled`; the icon of a cut `Chip` no longer shrinks.
 - `components.css`: a disabled field (`TextField`, `TextArea`, `Select`, `DateField`, `SearchField`) fades to `opacity-disabled`.
+- `components.css`: a disabled entry of a presented `Menu` stays faded.
 - `Pane.version` is `3.17.4`.
 
 ## 3.17.3 – 3 December 2026

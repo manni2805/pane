@@ -19,7 +19,7 @@ export interface PnConfirmOptions {
   text?: string;
   /** Names the deed: “Delete”, not “OK”. */
   confirmLabel: string;
-  /** The safe action; default is the built-in text “Close”. */
+  /** The safe action; default is the built-in text “Cancel”. */
   cancelLabel?: string;
   /** Kind of the deed, default `primary`. */
   kind?: DialogAction['kind'];
@@ -72,7 +72,7 @@ export class PnDialog {
       host.instance.text = options.text ?? '';
       host.instance.actions = [
         {
-          label: options.cancelLabel ?? this.i18n.texts().close,
+          label: options.cancelLabel ?? this.i18n.texts().cancel,
           onClick: () => answer(false),
         },
         {
