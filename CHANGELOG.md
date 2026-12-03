@@ -14,7 +14,7 @@ The package version is independent of the version of the Pane specification it i
 - Claude Code setup: `CLAUDE.md` working agreement, permission rules and format hook, project skills, read-only PR reviewer agent.
 - Contributing guide and development documentation.
 - Angular 22 workspace with the library `@manni2805/pane` (prefix `pn`), strict TypeScript and template checks, Vitest unit tests.
-- `PANE_SPEC_VERSION`: the version of the Pane specification the package implements (3.17.2).
+- `PANE_SPEC_VERSION`: the version of the Pane specification the package implements (3.17.3).
 - ESLint (angular-eslint, typescript-eslint) and Prettier.
 - Pinning check `pnpm check:pinning` for dependencies, Node and pnpm versions, GitHub Actions, container images and tool checksums.
 - Git hooks with lefthook: commitlint (body required) and Prettier/ESLint on staged files.
@@ -34,6 +34,7 @@ The package version is independent of the version of the Pane specification it i
 - `PnButton`: unit tests for the five variants and their `pn-` classes, sizes, `block`, icon and custom icon slot, `type`, disabled and loading; stories under Components › Button.
 - `PnSegmented`: unit tests for the radio group markup and ARIA, roving tab order, `model()`, arrow keys and the `ControlValueAccessor`; stories under Components › Segmented.
 - `PnSegmented`: the `accent-tint` thumb glides to the selected option; pressing and sliding along the group selects on release; Home and End select the first and last option.
+- `PnIconButton` (with counter) and `PnIconGroup`; `PnTexts` contains the built-in texts of all Pane components in German and English.
 
 ### Changed
 
@@ -41,7 +42,7 @@ The package version is independent of the version of the Pane specification it i
 - `PnIcon`: an unknown `name` now warns once per name in development mode; it still draws nothing.
 - `PnButton`: `icon` is typed `IconName | (string & {})` like `PnIcon.name`.
 - `PnButton`: while loading, the spinner is hidden from assistive technology, so the label stays the name of the button; `aria-busy` tells the state.
-- Pane specification 3.17.2: `components.css` and `Segmented.md` describe the disabled Segmented (`PANE_SPEC_VERSION` is `3.17.2`).
+- Pane specification 3.17.3 (`PANE_SPEC_VERSION`): `components.css` and the component pages describe the disabled Segmented (3.17.2) and the disabled IconButton (3.17.3).
 
 ### Fixed
 

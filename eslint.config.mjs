@@ -52,6 +52,10 @@ export default tseslint.config(
   {
     files: ['**/*.html'],
     extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
+    rules: {
+      // <button pnIconButton label="…"> has no content of its own; `label` is required and becomes its name.
+      '@angular-eslint/template/elements-content': ['error', { allowList: ['pnIconButton'] }],
+    },
   },
   {
     files: ['**/*.mjs', '**/*.js'],
