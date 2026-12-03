@@ -121,6 +121,20 @@ describe('PnBarChart', () => {
       await fixture.whenStable();
       expect(svg().getAttribute('height')).toBe('160');
       expect(plot.style.height).toBe('160px');
+      for (const unusable of ['', 'auto', 0, -5]) {
+        host.height.set(unusable);
+        await fixture.whenStable();
+        expect(svg().getAttribute('height')).toBe('220');
+      }
+    });
+
+    it('keeps a plot in a box that is too small for its axis', async () => {
+      vi.restoreAllMocks();
+      stubLayout(30);
+      const { root } = await render((h) => h.height.set(20));
+      // the axis takes at most half of the width, the plot is at least 24 px high
+      const grid = root.querySelector('.pn-chart-grid')!;
+      expect([grid.getAttribute('x1'), grid.getAttribute('y1')]).toEqual(['15', '31.5']);
     });
 
     it('draws nothing until it knows its width, and follows a resize', async () => {
@@ -186,6 +200,28 @@ describe('PnBarChart', () => {
     }
   });
 
+  it('measures its labels with the text scale of the page', async () => {
+    document.documentElement.style.setProperty('--pn-text-scale', '2');
+    try {
+      const { root } = await render();
+      // two digits at 22 px → 27 + 8; 13 px above the plot, 28 + 6 px below it
+      const grid = root.querySelector('.pn-chart-grid')!;
+      expect([grid.getAttribute('x1'), grid.getAttribute('y1')]).toEqual(['35', '186.5']);
+    } finally {
+      document.documentElement.style.removeProperty('--pn-text-scale');
+    }
+  });
+
+  it('never draws axis labels below 11 px, whatever the text scale', async () => {
+    document.documentElement.style.setProperty('--pn-text-scale', '0.5');
+    try {
+      const { root } = await render();
+      expect(root.querySelector('.pn-chart-grid')?.getAttribute('x1')).toBe('22'); // 14 + 8
+    } finally {
+      document.documentElement.style.removeProperty('--pn-text-scale');
+    }
+  });
+
   it('measures its labels again when the web font has arrived', async () => {
     let digit = 5;
     const context = { measureText: (t: string) => ({ width: t.length * digit }) };
@@ -236,6 +272,14 @@ describe('PnBarChart', () => {
       expect(shown.length).toBeLessThan(10);
     });
 
+    it('cuts a long category name to its slot', async () => {
+      const { texts } = await render((h) =>
+        h.categories.set(['A category name far too long for its slot', 'Feb', 'Mar']),
+      );
+      // slot of 126 px − 8: 17 characters of 6.6 px
+      expect(texts('.pn-chart-tick')[4]).toBe('A category name…');
+    });
+
     it('stacks several series in the fixed colour order with 2 px of surface between', async () => {
       const { root } = await render((h) => {
         h.categories.set(['Jan', 'Feb']);
@@ -253,6 +297,26 @@ describe('PnBarChart', () => {
       expect(paths(first!, '.pn-barchart-gap')).toHaveLength(1);
       // a value of zero draws nothing, the other series keeps its colour
       expect(paths(second!).map((p) => p[0])).toEqual(['pn-barchart-seg pn-chart-s2']);
+    });
+
+    it('keeps 40 % of a narrow slot free', async () => {
+      const { root } = await render((h) => {
+        h.categories.set(Array.from({ length: 37 }, (_, i) => `${i}`));
+        h.series.set([{ name: 'S', values: Array.from({ length: 37 }, () => 30) }]);
+      });
+      // slots of 10 px (400 − 22 px axis), columns of 6 px
+      expect(paths(root)[0]![1]).toMatch(/^M24 200V10Q24 7 27 7H27Q30 7 30 10V200Z$/);
+    });
+
+    it('keeps the smallest value visible', async () => {
+      const { root } = await render((h) => {
+        h.categories.set(['Jan']);
+        h.series.set([
+          { name: 'Tiny', values: [1] },
+          { name: 'Large', values: [2999] },
+        ]);
+      });
+      expect(paths(root)[0]![1]).toMatch(/^M\d+ 200V199Q/);
     });
 
     it('never shows more than six series', async () => {
@@ -295,6 +359,8 @@ describe('PnBarChart', () => {
     await fixture.whenStable();
     const legend = root.querySelector('ul.pn-chart-legend')!;
     expect(plot.compareDocumentPosition(legend)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    // components.css puts the distance below the legend, here it has to be above
+    expect(legend.getAttribute('style')).toContain('margin: var(--space-3) 0');
     expect(texts('.pn-chart-legend-name')).toEqual(['Rent', 'Food']);
     expect(
       Array.from(legend.querySelectorAll('.pn-chart-swatch'), (s) => [
@@ -369,6 +435,14 @@ describe('PnBarChart', () => {
       await pointer('pointermove', { clientY: 0 });
       expect(tipPosition()).toEqual(['111px', '24px']); // 0 + 20 + 4
     });
+
+    it('moves the readout inward when it would leave the chart on the right', async () => {
+      vi.restoreAllMocks();
+      stubLayout(150);
+      const { key, tipPosition } = await render(ranking);
+      await key('ArrowDown');
+      expect(tipPosition()[0]).toBe('50px'); // 150 − 100, the names end at 60
+    });
   });
 
   describe('readout', () => {
@@ -397,6 +471,12 @@ describe('PnBarChart', () => {
       }
     });
 
+    it('reaches the last of any number of categories', async () => {
+      const { key, at } = await render((h) => h.categories.set(['Q1', 'Q2', 'Q3', 'Q4', 'Q5']));
+      await key('End');
+      expect(at()).toBe('Q5');
+    });
+
     it('starts at the last category with the left arrow key', async () => {
       const { key, at } = await render();
       await key('ArrowLeft');
@@ -407,7 +487,9 @@ describe('PnBarChart', () => {
       const { key, tip } = await render();
       expect((await key('ArrowDown')).defaultPrevented).toBe(false);
       expect((await key('Enter')).defaultPrevented).toBe(false);
-      expect((await key('ArrowRight', { ctrlKey: true })).defaultPrevented).toBe(false);
+      for (const modifier of ['altKey', 'ctrlKey', 'metaKey']) {
+        expect((await key('ArrowLeft', { [modifier]: true })).defaultPrevented).toBe(false);
+      }
       expect(tip()).toBeNull();
     });
 
@@ -458,6 +540,24 @@ describe('PnBarChart', () => {
       expect(tipPosition()).toEqual(['105px', '136px']);
       await key('End');
       expect(tipPosition()).toEqual(['217px', '7px']);
+    });
+
+    it('does not reach below the axis', async () => {
+      const { key, tipPosition } = await render((h) =>
+        h.series.set([{ name: 'S', values: [0, 20, 30] }]),
+      );
+      await key('Home');
+      expect(tipPosition()[1]).toBe('160px'); // axis at 200 − 40
+    });
+
+    it('moves inward when neither side of the column has room', async () => {
+      vi.restoreAllMocks();
+      stubLayout(150);
+      const { key, tipPosition } = await render();
+      await key('ArrowRight');
+      await key('ArrowRight');
+      // column from 74 to 98, centred readout: 86 − 50
+      expect(tipPosition()[0]).toBe('36px');
     });
 
     it('goes when the mouse leaves but stays after a touch until a tap outside', async () => {

@@ -129,6 +129,14 @@ describe('PnLineChart', () => {
     expect(days.length).toBeLessThan(12);
   });
 
+  it('cuts long names so that the first and the last one fit side by side', async () => {
+    const long = 'A point in time with a very long name indeed';
+    const { texts } = await render((h) => h.categories.set([long, 'Feb', long]));
+    const [first, last] = texts('.pn-chart-tick').slice(3);
+    expect(first).toMatch(/^A point in time.*…$/);
+    expect(last).toBe(first);
+  });
+
   it('shows negative values below zero', async () => {
     const { texts, lines } = await render((h) =>
       h.series.set([{ name: 'S', values: [-50, 0, 50] }]),
@@ -164,6 +172,11 @@ describe('PnLineChart', () => {
     host.series.set(GAPS);
     await fixture.whenStable();
     expect(areas()).toEqual(['M34 7L105.6 7L105.6 200L34 200Z']);
+    host.categories.set(['A', 'B', 'C']);
+    host.series.set([{ name: 'S', values: [50, 0, -50] }]);
+    await fixture.whenStable();
+    // the axis runs from -50 to 50: zero is in the middle, not at the lower edge
+    expect(areas()[0]).toMatch(/L392 103\.5L[\d.]+ 103\.5Z$/);
     host.series.set(TWO);
     await fixture.whenStable();
     expect(areas()).toEqual([]);
