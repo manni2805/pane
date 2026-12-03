@@ -1,5 +1,6 @@
 import { Component, TemplateRef, computed, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { PN_ICON_PATHS } from '../../icons/pane-icons';
 import { PnI18n } from '../i18n/pn-i18n';
 import { PnTable, type TableColumn, type TableSort } from './table.component';
@@ -65,6 +66,32 @@ class PlainHost {
   ];
   readonly rows = ROWS;
   readonly rowKey = (row: Booking) => row.id;
+}
+
+/** `TableColumn` without a type argument, as the specification writes it, fits rows of any type. */
+@Component({
+  imports: [PnTable],
+  template: `@if (shown()) {
+    <pn-table
+      label="Untyped"
+      [columns]="columns"
+      [rows]="rows"
+      [rowKey]="rowKey"
+      (rowClick)="open($event)"
+    />
+  }`,
+})
+class UntypedHost {
+  readonly shown = signal(true);
+  readonly columns: TableColumn[] = [
+    { key: 'amount', label: 'Amount', render: (row) => row.amount * 2 },
+  ];
+  readonly rows = ROWS;
+  readonly rowKey = (row: Booking) => row.id;
+  readonly opened: string[] = [];
+  open(row: Booking) {
+    this.opened.push(row.id);
+  }
 }
 
 class ResizeObserverStub {
@@ -184,6 +211,36 @@ describe('PnTable', () => {
     expect(rows()[0]?.className).toBe('pn-table-row');
     expect(rows()[0]?.hasAttribute('tabindex')).toBe(false);
     expect(key(rows()[0]!, 'Enter').defaultPrevented).toBe(false);
+  });
+
+  it('takes columns without a type argument, also when the table appears later', async () => {
+    const { fixture, host } = await render(UntypedHost);
+    const row = () => (fixture.nativeElement as HTMLElement).querySelector('tbody tr');
+    host.shown.set(false);
+    await fixture.whenStable();
+    expect(row()).toBeNull();
+    host.shown.set(true);
+    await fixture.whenStable();
+    expect(row()?.textContent?.trim()).toBe('2569');
+    expect(row()?.getAttribute('tabindex')).toBe('0');
+    row()?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(host.opened).toEqual(['a']);
+  });
+
+  it('makes rows plain again when the last listener leaves', async () => {
+    const { fixture, rows } = await render(PlainHost);
+    const table = fixture.debugElement.query(By.directive(PnTable))
+      .componentInstance as PnTable<Booking>;
+    const subscription = table.rowClick.subscribe(() => undefined);
+    await fixture.whenStable();
+    expect(rows()[0]?.getAttribute('tabindex')).toBe('0');
+    subscription.unsubscribe();
+    subscription.unsubscribe();
+    await fixture.whenStable();
+    expect(rows()[0]?.hasAttribute('tabindex')).toBe(false);
+    table.rowClick.subscribe(() => undefined);
+    await fixture.whenStable();
+    expect(rows()[0]?.getAttribute('tabindex')).toBe('0');
   });
 
   it('keeps the element of a row when the rows are reordered', async () => {

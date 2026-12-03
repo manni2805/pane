@@ -18,7 +18,8 @@ import { PnI18n } from '../i18n/pn-i18n';
 import { PnIcon } from '../icon/icon.component';
 import { asTemplate } from '../util/template-ref';
 
-export interface TableColumn<T = unknown> {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- `any` as in the specification: a bare TableColumn fits every row
+export interface TableColumn<T = any> {
   /** Field of the row, and the name of the column in `TableSort`. */
   key: string;
   label: string;
