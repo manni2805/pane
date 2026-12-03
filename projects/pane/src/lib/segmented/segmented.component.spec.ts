@@ -368,6 +368,41 @@ describe('PnSegmented', () => {
       }
     });
 
+    it('measures again when only an option changes its size, e.g. when the web font arrives', async () => {
+      const observed = new Set<Element>();
+      let resized: () => void = () => undefined;
+      const original = globalThis.ResizeObserver;
+      globalThis.ResizeObserver = class {
+        constructor(callback: () => void) {
+          resized = callback;
+        }
+        observe(target: Element): void {
+          expect(observed.has(target)).toBe(false); // observing twice reports again: an endless loop
+          observed.add(target);
+        }
+        unobserve(target: Element): void {
+          observed.delete(target);
+        }
+        disconnect(): void {
+          observed.clear();
+        }
+      } as unknown as typeof ResizeObserver;
+      try {
+        const { group, items, host, fixture } = setup(ModelHost);
+        host.value.set('quarter');
+        await fixture.whenStable();
+        expect([...observed]).toEqual(expect.arrayContaining([group(), ...items()]));
+        layout(items(), 60);
+        resized();
+        resized();
+        expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('62px');
+        fixture.destroy();
+        expect(observed.size).toBe(0);
+      } finally {
+        globalThis.ResizeObserver = original;
+      }
+    });
+
     it('selects on release after sliding, not on the way', async () => {
       const { group, items, host, fixture } = setup(ModelHost);
       layout(items());
