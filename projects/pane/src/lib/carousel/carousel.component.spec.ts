@@ -200,6 +200,14 @@ describe('PnCarousel', () => {
     expect(host.index()).toBe(2);
     expect(arrow('next')).toBeNull();
     expect(document.activeElement).toBe(track);
+    arrow('prev')?.click();
+    await fixture.whenStable();
+    arrow('prev')?.focus();
+    expect(document.activeElement).not.toBe(track);
+    arrow('prev')?.click();
+    await fixture.whenStable();
+    expect(host.index()).toBe(0);
+    expect(document.activeElement).toBe(track);
   });
 
   it('moves with the keyboard, stops at the ends and ignores modifiers', async () => {
@@ -214,7 +222,10 @@ describe('PnCarousel', () => {
     expect(host.index()).toBe(1);
     await key('Home');
     expect(host.index()).toBe(0);
-    expect((await key('ArrowRight', undefined, { altKey: true })).defaultPrevented).toBe(false);
+    for (const modifier of ['altKey', 'ctrlKey', 'metaKey'])
+      expect((await key('ArrowRight', undefined, { [modifier]: true })).defaultPrevented).toBe(
+        false,
+      );
     expect((await key('a')).defaultPrevented).toBe(false);
     expect(host.index()).toBe(0);
   });
@@ -235,16 +246,28 @@ describe('PnCarousel', () => {
     expect(scrolls).toEqual([]); // the scroll position already matches
   });
 
-  it('does not report slides it passes on the way, unless a finger takes over', async () => {
-    const { fixture, host, scroll, motion, track } = await render();
+  it.each(['pointerdown', 'touchstart', 'wheel'])(
+    'does not report slides it passes on the way until %s takes over',
+    async (type) => {
+      const { fixture, host, scroll, motion, track } = await render();
+      motion.frozen = true;
+      host.index.set(2);
+      await fixture.whenStable();
+      await scroll(STEP, false);
+      expect(host.index()).toBe(2);
+      track.dispatchEvent(new Event(type));
+      await scroll(STEP, false);
+      expect(host.index()).toBe(1);
+    },
+  );
+
+  it('turns back when the way back is asked for before the scroll has moved', async () => {
+    const { host, key, scrolls, motion } = await render();
     motion.frozen = true;
-    host.index.set(2);
-    await fixture.whenStable();
-    await scroll(STEP, false);
-    expect(host.index()).toBe(2);
-    track.dispatchEvent(new Event('pointerdown'));
-    await scroll(STEP, false);
-    expect(host.index()).toBe(1);
+    await key('ArrowRight');
+    await key('ArrowLeft');
+    expect(host.index()).toBe(0);
+    expect(scrolls.map((s) => s.left)).toEqual([STEP, 0]);
   });
 
   it('settles on the slide where scrolling has come to rest', async () => {
@@ -269,6 +292,31 @@ describe('PnCarousel', () => {
     host.index.set(1);
     await fixture.whenStable();
     expect(scrolls).toEqual([{ left: STEP, behavior: 'auto' }]);
+  });
+
+  it('jumps without an animation when the system reduces motion', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+    }));
+    const { fixture, host, scrolls } = await render();
+    host.index.set(1);
+    await fixture.whenStable();
+    expect(scrolls).toEqual([{ left: STEP, behavior: 'auto' }]);
+  });
+
+  it('stops watching and reporting when it is destroyed', async () => {
+    const disconnect = vi.spyOn(MutationObserver.prototype, 'disconnect');
+    const { fixture, host, track } = await render();
+    track.scrollLeft = STEP;
+    track.dispatchEvent(new Event('scroll'));
+    const clear = vi.spyOn(globalThis, 'clearTimeout');
+    const cancel = vi.spyOn(globalThis, 'cancelAnimationFrame');
+    fixture.destroy();
+    expect(disconnect.mock.contexts).toHaveLength(1);
+    expect(clear.mock.calls.some(([timer]) => timer !== undefined)).toBe(true);
+    expect(cancel).toHaveBeenCalled();
+    await new Promise((done) => setTimeout(done, 180));
+    expect(host.index()).toBe(0);
   });
 
   it('shows its slide when it gets a size later or another one, without an animation', async () => {

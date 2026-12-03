@@ -209,7 +209,8 @@ export class PnCarousel {
   private scrollToSlide(i: number, behavior: ScrollBehavior): void {
     const track = this.trackRef().nativeElement;
     const left = this.leftOf(i);
-    if (Math.abs(track.scrollLeft - left) <= 1) return;
+    // A scroll on its way elsewhere has to be turned back, even if it has not moved yet.
+    if (this.aim === null && Math.abs(track.scrollLeft - left) <= 1) return;
     this.aim = i;
     // jsdom, in which apps test, has no scrollTo
     if (typeof track.scrollTo === 'function') track.scrollTo({ left, behavior });
