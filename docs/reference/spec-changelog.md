@@ -8,6 +8,27 @@ Pane has a version number following the pattern major.minor.patch. In code it is
 
 Every app notes which version it is on and upgrades deliberately. Every change to the system gets an entry here, newest first.
 
+## 3.17.4 – 3 December 2026
+
+Fixes found while porting the remaining components to Angular.
+
+**Fixed**
+- `Amount`: the muted cents keep 4.5:1 (WCAG 1.4.3). They are the inherited colour mixed half with `ink-muted` instead of 55 % opacity, which gave 3.9:1 for `ink` and 2.3:1 for `success` in light. With increased contrast the mix is 75 %; the system setting `prefers-contrast: more` now also reaches amounts with cents.
+- `components.css`: a disabled `Chip` and a disabled `Rating` fade to `opacity-disabled`; the icon of a cut `Chip` no longer shrinks.
+- `components.css`: a disabled field (`TextField`, `TextArea`, `Select`, `DateField`, `SearchField`) fades to `opacity-disabled`.
+- `components.css`: a disabled entry of a presented `Menu` stays faded.
+- `Segmented` and `TabBar`: the lifted thumb stays under the finger. It is positioned with `translate` instead of `transform`, which the `scale` of the lift had stretched, so the thumb was drawn too far to the right.
+- `Pane.version` is `3.17.4`.
+
+## 3.17.3 – 3 December 2026
+
+Fix: two gaps of the `IconButton`, found while porting it to Angular.
+
+**Fixed**
+- `components.css`: `.pn-icbtn[disabled]` fades to `opacity-disabled` and takes the pointer off, as the brand book requires for every disabled control.
+- `IconButton`: the default counter text for screen readers names the visible number (“9+ new” instead of “12 new”), so that the visible label is part of the name (WCAG 2.5.3).
+- `Pane.version` is `3.17.3`.
+
 ## 3.17.2 – 3 December 2026
 
 Fix: the disabled `Segmented` looked enabled. The brand book requires 40 % opacity for every disabled control; `components.css` had no rule for the Segmented (reported in the Angular library, manni2805/pane#11).

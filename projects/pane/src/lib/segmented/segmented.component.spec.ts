@@ -291,7 +291,14 @@ describe('PnSegmented', () => {
       init: PointerEventInit = {},
     ) =>
       target.dispatchEvent(
-        new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 1, clientX, ...init }),
+        new PointerEvent(type, {
+          bubbles: true,
+          cancelable: true,
+          pointerId: 1,
+          buttons: type === 'pointerup' ? 0 : 1,
+          clientX,
+          ...init,
+        }),
       );
     const thumbOf = (group: HTMLElement) => group.querySelector('.pn-seg-thumb') as HTMLElement;
 
@@ -308,7 +315,7 @@ describe('PnSegmented', () => {
       layout(items());
       host.value.set('year');
       await fixture.whenStable();
-      expect(thumbOf(group()).style.transform).toBe('translateX(202px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('202px');
       expect(thumbOf(group()).style.width).toBe('100px');
       expect(thumbOf(group()).style.opacity).toBe('1');
     });
@@ -318,7 +325,7 @@ describe('PnSegmented', () => {
       layout(items());
       host.control.setValue('month');
       await fixture.whenStable();
-      expect(thumbOf(group()).style.transform).toBe('translateX(2px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('2px');
     });
 
     it('hides the thumb while nothing is selected', async () => {
@@ -354,7 +361,7 @@ describe('PnSegmented', () => {
         await fixture.whenStable();
         layout(items(), 60);
         callbacks.forEach((callback) => callback());
-        expect(thumbOf(group()).style.transform).toBe('translateX(62px)');
+        expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('62px');
         expect(thumbOf(group()).style.width).toBe('60px');
       } finally {
         globalThis.ResizeObserver = original;
@@ -370,7 +377,7 @@ describe('PnSegmented', () => {
       expect(group().classList).toContain('pn-slide-drag');
       expect(group().classList).toContain('pn-slide-press');
       expect(items()[2]?.classList).toContain('pn-slide-over');
-      expect(thumbOf(group()).style.transform).toBe('translateX(200px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('200px');
       expect(host.value()).toBe('month');
       pointer(group(), 'pointerup', 250);
       await fixture.whenStable();
@@ -378,7 +385,7 @@ describe('PnSegmented', () => {
       expect(group().classList).not.toContain('pn-slide-drag');
       expect(group().classList).not.toContain('pn-slide-press');
       expect(items()[2]?.classList).not.toContain('pn-slide-over');
-      expect(thumbOf(group()).style.transform).toBe('translateX(202px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('202px');
     });
 
     it('can slide while nothing is selected yet', async () => {
@@ -399,9 +406,9 @@ describe('PnSegmented', () => {
       layout(items());
       pointer(items()[0]!, 'pointerdown', 50);
       pointer(group(), 'pointermove', 900);
-      expect(thumbOf(group()).style.transform).toBe('translateX(208px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('208px');
       pointer(group(), 'pointermove', -900);
-      expect(thumbOf(group()).style.transform).toBe('translateX(-4px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('-4px');
     });
 
     it('ignores the click that follows a slide, the next tap counts again', async () => {
@@ -427,7 +434,7 @@ describe('PnSegmented', () => {
       pointer(group(), 'pointercancel', 250);
       await fixture.whenStable();
       expect(host.value()).toBe('month');
-      expect(thumbOf(group()).style.transform).toBe('translateX(2px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('2px');
     });
 
     it('treats a movement below 8 px as a tap', () => {
@@ -459,6 +466,108 @@ describe('PnSegmented', () => {
       pointer(group(), 'pointermove', 250);
       pointer(group(), 'pointerup', 250);
       expect(host.control.value).toBe('quarter');
+    });
+
+    it('drops a press whose release was never seen (mouse left the group)', async () => {
+      const { group, items, host, fixture } = setup(ModelHost);
+      layout(items());
+      pointer(items()[0]!, 'pointerdown', 50);
+      expect(group().classList).toContain('pn-slide-press');
+      pointer(group(), 'pointermove', 250, { buttons: 0 });
+      await fixture.whenStable();
+      expect(group().classList).not.toContain('pn-slide-drag');
+      expect(group().classList).not.toContain('pn-slide-press');
+      pointer(group(), 'pointerup', 250);
+      expect(host.value()).toBe('month');
+    });
+
+    it('lets only the first finger lead', async () => {
+      const { group, items, host, fixture } = setup(ModelHost);
+      layout(items());
+      pointer(items()[0]!, 'pointerdown', 50);
+      pointer(group(), 'pointermove', 250);
+      pointer(items()[1]!, 'pointerdown', 150, { pointerId: 2 });
+      pointer(group(), 'pointercancel', 150, { pointerId: 2 });
+      pointer(group(), 'pointerup', 150, { pointerId: 2 });
+      expect(group().classList).toContain('pn-slide-drag');
+      pointer(group(), 'pointerup', 250);
+      await fixture.whenStable();
+      expect(host.value()).toBe('year');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('202px');
+    });
+
+    it('selects when the group itself loses the pointer, not when an option does', async () => {
+      const { group, items, host, fixture } = setup(ModelHost);
+      layout(items());
+      pointer(items()[0]!, 'pointerdown', 50);
+      pointer(group(), 'pointermove', 250);
+      pointer(items()[0]!, 'lostpointercapture', 250);
+      expect(host.value()).toBe('month');
+      pointer(group(), 'lostpointercapture', 250);
+      await fixture.whenStable();
+      expect(host.value()).toBe('year');
+    });
+
+    it('captures the pointer so that sliding goes on outside the group', () => {
+      const { group, items } = setup(ModelHost);
+      layout(items());
+      const captured: number[] = [];
+      group().setPointerCapture = (id) => captured.push(id);
+      pointer(items()[0]!, 'pointerdown', 50, { pointerId: 7 });
+      pointer(group(), 'pointermove', 250, { pointerId: 7 });
+      expect(captured).toEqual([7]);
+    });
+
+    it('stops sliding when the control is disabled on the way', async () => {
+      const { group, items, host, fixture } = setup(FormHost);
+      layout(items());
+      pointer(items()[1]!, 'pointerdown', 150);
+      pointer(group(), 'pointermove', 250);
+      host.control.disable();
+      await fixture.whenStable();
+      pointer(group(), 'pointermove', 50);
+      expect(group().classList).not.toContain('pn-slide-drag');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('102px');
+      expect(host.control.value).toBe('quarter');
+    });
+
+    it('moves the focus along, so that the arrow keys go on from the new option', async () => {
+      const { group, items, host, fixture, key } = setup(ModelHost);
+      layout(items());
+      items()[0]?.focus();
+      pointer(items()[0]!, 'pointerdown', 50);
+      pointer(group(), 'pointermove', 150);
+      pointer(group(), 'pointerup', 150);
+      await fixture.whenStable();
+      expect(document.activeElement).toBe(items()[1]);
+      await key(document.activeElement as HTMLElement, 'ArrowRight');
+      expect(host.value()).toBe('year');
+    });
+
+    it('does not take the focus from elsewhere on the page', async () => {
+      const { group, items, el, fixture } = setup(ModelHost);
+      layout(items());
+      const outside = el.querySelector('.outside') as HTMLButtonElement;
+      outside.focus();
+      pointer(items()[0]!, 'pointerdown', 50);
+      pointer(group(), 'pointermove', 150);
+      pointer(group(), 'pointerup', 150);
+      await fixture.whenStable();
+      expect(document.activeElement).toBe(outside);
+    });
+
+    it('stops listening when it is destroyed', () => {
+      const { group, items, fixture } = setup(ModelHost);
+      const bar = group();
+      const item = items()[0]!;
+      fixture.destroy();
+      pointer(bar, 'pointermove', 250);
+      let clicks = 0;
+      bar.addEventListener('click', () => clicks++);
+      bar.append(item);
+      item.click();
+      expect(clicks).toBe(1);
+      expect(bar.classList).not.toContain('pn-slide-drag');
     });
 
     it('marks the form control dirty after sliding', async () => {

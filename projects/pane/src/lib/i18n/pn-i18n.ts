@@ -5,6 +5,7 @@ import { Injectable, InjectionToken, computed, inject, signal } from '@angular/c
 export interface PnTexts {
   loading: string;
   close: string;
+  cancel: string;
   back: string;
   reset: string;
   moreActions: string;
@@ -64,6 +65,7 @@ export type PnLang = 'de' | 'en';
 export const PN_TEXTS_DE: PnTexts = {
   loading: 'Lädt',
   close: 'Schließen',
+  cancel: 'Abbrechen',
   back: 'Zurück',
   reset: 'Zurücksetzen',
   moreActions: 'Weitere Aktionen',
@@ -120,6 +122,7 @@ export const PN_TEXTS_DE: PnTexts = {
 export const PN_TEXTS_EN: PnTexts = {
   loading: 'Loading',
   close: 'Close',
+  cancel: 'Cancel',
   back: 'Back',
   reset: 'Reset',
   moreActions: 'More actions',
