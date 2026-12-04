@@ -39,6 +39,9 @@ The package version is independent of the version of the Pane specification it i
 - `PnAmount`: large money amount with quieter cents; the decimal separator follows the language or `decimal`.
 - `PnStat` and `PnStatGroup`: key-figure card with label, value, change and hint, and the row whose tiles grow with their value and wrap.
 - `PnProgressBar` and `PnProgressRing`: progress for a known share, indeterminate without `value`; the ring also as a half ring with content in the centre.
+- `PnGlass`, `PnCard`, `PnList`, `PnListRow`: surfaces and grouped rows; a row with a click listener or `chevron` is a native button.
+- `PnEmptyState`, `PnBanner`, `PnSkeleton`: empty, notice and loading states.
+- `PnAvatar`, `PnAvatarGroup`: image or initials, and the overlapping group with “and n more”.
 
 ### Changed
 
