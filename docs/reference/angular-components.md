@@ -157,7 +157,7 @@ Selector: `pn-select` · extends `Omit<React.SelectHTMLAttributes<HTMLSelectElem
 |---|---|---|
 | Model | `value` | `model<string>()`; bound to forms via `ControlValueAccessor` |
 | Input | `label` | `string` |
-| Input | `options` (required) | `SelectOption[]` |
+| Input | `options` (required) | `PnSelectOption[]` |
 | Input | `placeholder` | `string` |
 | Input | `hint` | `string` |
 | Input | `error` | `string` |
@@ -218,12 +218,12 @@ Selector: `pn-multi-select`
 | Kind | Name | Type / note |
 |---|---|---|
 | Input | `label` | `string` |
-| Input | `options` (required) | `SelectOption[]` |
+| Input | `options` (required) | `PnSelectOption[]` |
 | Model | `value` | `string[]` · `model<string[]>()` |
 | — | `defaultValue` | dropped: set the initial value via `model()` |
 | — | `onChange` | via the value’s `model()` (`valueChange` / `checkedChange`) |
 | Input | `placeholder` | `string` |
-| Input | `summary` | `(selected: SelectOption[]) => string` |
+| Input | `summary` | `(selected: PnSelectOption[]) => string` |
 | Input | `resetLabel` | `string` |
 | Input | `hint` | `string` |
 | Input | `error` | `string` |
@@ -343,7 +343,7 @@ Selector: `pn-share-bar`
 
 | Kind | Name | Type / note |
 |---|---|---|
-| Input | `parts` (required) | `ShareBarPart[]` |
+| Input | `parts` (required) | `PnShareBarPart[]` |
 | Input | `label` (required) | `string` |
 | Input | `format` | `(value: number) => string` |
 | Input | `surface` | `'surface' ∣ 'bg'` |
@@ -383,7 +383,7 @@ Selector: `pn-bar-chart`
 | Kind | Name | Type / note |
 |---|---|---|
 | Input | `categories` (required) | `string[]` |
-| Input | `series` (required) | `BarChartSeries[]` |
+| Input | `series` (required) | `PnBarChartSeries[]` |
 | Input | `label` (required) | `string` |
 | Input | `format` | `(value: number) => string` |
 | Input | `height` | `number` · `numberAttribute` |
@@ -398,7 +398,7 @@ Selector: `pn-line-chart`
 | Kind | Name | Type / note |
 |---|---|---|
 | Input | `categories` (required) | `string[]` |
-| Input | `series` (required) | `LineChartSeries[]` |
+| Input | `series` (required) | `PnLineChartSeries[]` |
 | Input | `label` (required) | `string` |
 | Input | `format` | `(value: number) => string` |
 | Input | `height` | `number` · `numberAttribute` |
@@ -462,11 +462,11 @@ Selector: `pn-table`
 
 | Kind | Name | Type / note |
 |---|---|---|
-| Input | `columns` (required) | `TableColumn[]` |
+| Input | `columns` (required) | `PnTableColumn[]` |
 | Input | `rows` (required) | `any[]` |
 | Input | `rowKey` | `string ∣ ((row: any) => string ∣ number)` |
-| Input | `sort` | `TableSort` |
-| Output | `sortChange` | `output<…>()`; React `onSort: (sort: TableSort) => void` |
+| Input | `sort` | `PnTableSort` |
+| Output | `sortChange` | `output<…>()`; React `onSort: (sort: PnTableSort) => void` |
 | Output | `rowClick` | `output<…>()`; React `onRowClick: (row: any) => void` |
 | Input | `label` (required) | `string` |
 | Slot | `[pnEmpty]` | `<ng-content select="[pnEmpty]">` |
@@ -514,7 +514,7 @@ Selector: `pn-dialog`
 |---|---|---|
 | Slot | `[pnTitle]` | `<ng-content select="[pnTitle]">`; for plain text also an input `title: string` |
 | Content | `<ng-content>` | main content |
-| Input | `actions` (required) | `DialogAction[]` |
+| Input | `actions` (required) | `PnDialogAction[]` |
 | Output | `closed` | `output<…>()`; React `onClose: () => void` |
 | Input | `open` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Input | `autoFocus` | `boolean` · `input(false, { transform: booleanAttribute })` |
@@ -525,7 +525,7 @@ Selector: `pn-menu`
 
 | Kind | Name | Type / note |
 |---|---|---|
-| Input | `items` (required) | `MenuItem[]` |
+| Input | `items` (required) | `PnMenuItem[]` |
 | Input | `label` (required) | `string` |
 | Output | `closed` | `output<…>()`; React `onClose: () => void` |
 | Input | `open` | `boolean` · `input(false, { transform: booleanAttribute })` |
@@ -547,8 +547,8 @@ Selector: `pn-app-shell`
 
 | Kind | Name | Type / note |
 |---|---|---|
-| Input | `items` | `NavItem[]` |
-| Input | `sections` | `NavSection[]` |
+| Input | `items` | `PnNavItem[]` |
+| Input | `sections` | `PnNavSection[]` |
 | Model | `value` | `string` · `model<string>()` |
 | — | `defaultValue` | dropped: set the initial value via `model()` |
 | — | `onChange` | via the value’s `model()` (`valueChange` / `checkedChange`) |
@@ -577,7 +577,7 @@ Selector: `pn-tab-bar`
 
 | Kind | Name | Type / note |
 |---|---|---|
-| Input | `items` (required) | `TabItem[]` |
+| Input | `items` (required) | `PnTabItem[]` |
 | Model | `value` | `string` · `model<string>()` |
 | — | `defaultValue` | dropped: set the initial value via `model()` |
 | — | `onChange` | via the value’s `model()` (`valueChange` / `checkedChange`) |
@@ -624,7 +624,7 @@ Selector: `pn-accordion`
 
 | Kind | Name | Type / note |
 |---|---|---|
-| Input | `items` (required) | `AccordionItem[]` |
+| Input | `items` (required) | `PnAccordionItem[]` |
 | Input | `multiple` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | — | `defaultOpen` | dropped: set the initial value via `model()` |
 | — | `onChange` | via the value’s `model()` (`valueChange` / `checkedChange`) |
@@ -689,8 +689,8 @@ Selector: `pn-sidebar`
 
 | Kind | Name | Type / note |
 |---|---|---|
-| Input | `items` | `NavItem[]` |
-| Input | `sections` | `NavSection[]` |
+| Input | `items` | `PnNavItem[]` |
+| Input | `sections` | `PnNavSection[]` |
 | Model | `value` | `string` · `model<string>()` |
 | — | `defaultValue` | dropped: set the initial value via `model()` |
 | — | `onChange` | via the value’s `model()` (`valueChange` / `checkedChange`) |
@@ -716,7 +716,7 @@ Selector: `pn-tabs`
 
 | Kind | Name | Type / note |
 |---|---|---|
-| Input | `items` (required) | `TabsItem[]` |
+| Input | `items` (required) | `PnTabsItem[]` |
 | Model | `value` | `string` · `model<string>()` |
 | — | `defaultValue` | dropped: set the initial value via `model()` |
 | — | `onChange` | via the value’s `model()` (`valueChange` / `checkedChange`) |
@@ -728,7 +728,7 @@ Selector: `pn-breadcrumb`
 
 | Kind | Name | Type / note |
 |---|---|---|
-| Input | `items` (required) | `BreadcrumbItem[]` |
+| Input | `items` (required) | `PnBreadcrumbItem[]` |
 | Input | `label` | `string` |
 
 ### Sparkline
@@ -751,7 +751,7 @@ Selector: `pn-timeline`
 
 | Kind | Name | Type / note |
 |---|---|---|
-| Input | `items` (required) | `TimelineItem[]` |
+| Input | `items` (required) | `PnTimelineItem[]` |
 | Input | `label` | `string` |
 
 ### Carousel
@@ -774,7 +774,7 @@ Selector: `pn-artwork`
 
 | Kind | Name | Type / note |
 |---|---|---|
-| Input | `variant` | `ArtworkVariant` |
+| Input | `variant` | `PnArtworkVariant` |
 | Input | `seed` | `string ∣ number` |
 | Input | `flip` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Input | `ratio` | `string` |
@@ -783,7 +783,7 @@ Selector: `pn-artwork`
 
 ### Calendar
 
-Selector: `pn-calendar` · not used in FinTrack. `CalendarProps` is a union of `mode="single"` (value `string | null`) and `mode="range"` (value `CalendarRange`); in Angular one input `mode` and one `model<string | CalendarRange | null>()` with a runtime type check.
+Selector: `pn-calendar` · not used in FinTrack. `CalendarProps` is a union of `mode="single"` (value `string | null`) and `mode="range"` (value `PnCalendarRange`); in Angular one input `mode` and one `model<string | PnCalendarRange | null>()` with a runtime type check.
 
 ### Not in index.d.ts
 
@@ -791,7 +791,24 @@ Selector: `pn-calendar` · not used in FinTrack. `CalendarProps` is a union of `
 
 ## Helper types
 
-Taken over 1:1 as TypeScript interfaces (without `React.ReactNode`, use `string` or `TemplateRef` instead): `IconName`, `Material`, `TabItem`, `NavItem`, `NavSection`, `MenuItem`, `DialogAction`, `SelectOption`, `TableColumn`, `TableSort`, `AccordionItem`, `TabsItem`, `BreadcrumbItem`, `ShareBarPart`, `BarChartSeries`, `LineChartSeries`, `TimelineItem`, `CalendarRange`.
+Taken over as TypeScript interfaces with the prefix `Pn` (since 3.17.4, so that they do not collide with types of an app; `IconName` keeps its name) (without `React.ReactNode`, use `string` or `TemplateRef` instead): `IconName`, `PnMaterial`, `PnTabItem`, `PnNavItem`, `PnNavSection`, `PnMenuItem`, `PnDialogAction`, `PnSelectOption`, `PnTableColumn`, `PnTableSort`, `PnAccordionItem`, `PnTabsItem`, `PnBreadcrumbItem`, `PnShareBarPart`, `PnBarChartSeries`, `PnLineChartSeries`, `PnTimelineItem`, `PnCalendarRange`.
 
-`TableColumn.render` and `format` functions stay functions; where React returns an element, Angular takes a `TemplateRef` with the context `{ $implicit: row }`.
+`PnTableColumn.render` and `format` functions stay functions; where React returns an element, Angular takes a `TemplateRef` with the context `{ $implicit: row }`.
 
+
+## Decisions while porting (3.17.4)
+
+Where the tables above and the port differ, this list is right. The generated tables give every boolean the default `false`, which is wrong for some.
+
+- **Defaults:** `heading` (NavBar), `autoFocus` (Sheet, Dialog) and `dots` (Carousel) are on by default. `collapsed` (Sidebar) and `flip` (Artwork) have three states; without a value the layout or the seed decides.
+- **Class names:** `PnSheet`, `PnDialog` and `PnToast` are the services. The components are `PnSheetComponent`, `PnDialogComponent` and `PnToastComponent`.
+- **Glass:** no `as` input, an Angular component cannot change its own tag. Use `pnGlass` on the native element: `<nav pnGlass>`.
+- **ListRow:** a clickable row is a native `<button>` inside the list item, not a button role on the host. It becomes clickable through a `(click)` listener in the template or `chevron`; a listener added by a directive such as `routerLink` is not detected.
+- **Banner:** `secondaryAction` as in `Banner.md`; it needs `action`. The close button appears when the app binds `(closed)`.
+- **Rating:** becomes an input as soon as the app listens to the value or binds a form control. Rating is a form control, too.
+- **Table:** rows are clickable while `(rowClick)` has a listener. Call `stopPropagation()` in controls inside a clickable row.
+- **Accordion:** the open entries are the model `open` (`number[]`). **Calendar:** `month` is a model.
+- **TabBar, Sidebar:** choosing the current entry again emits nothing, because `model()` ignores equal values.
+- **Amount, Stat:** plain text in `pnValue` is set through `PnAmount`; elements with a meaning or a directive are projected unchanged.
+- **Select:** without a placeholder and without a matching value nothing is selected.
+- **Text fields:** native `focus` and `blur` do not bubble to the host; use `focusin` and `focusout`. In a grid use `minmax(0, 1fr)` tracks, or long options widen the column.

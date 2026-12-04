@@ -7,8 +7,8 @@ import {
   input,
 } from '@angular/core';
 import {
-  type ChartFormat,
-  type ChartSurface,
+  type PnChartFormat,
+  type PnChartSurface,
   chartFormat,
   chartSeriesClass,
 } from '../chart/chart-format';
@@ -16,7 +16,7 @@ import { chartNumber } from '../chart/chart-marks';
 import { chartShares } from '../chart/chart-shares';
 import { PnI18n } from '../i18n/pn-i18n';
 
-export interface ShareBarPart {
+export interface PnShareBarPart {
   label: string;
   value: number;
   /** Neutral grey instead of a series colour, e.g. for “Unassigned”. */
@@ -66,11 +66,11 @@ const COLOURS = 6;
 })
 export class PnShareBar {
   /** Only parts that together make a whole; they keep their order. */
-  readonly parts = input.required<readonly ShareBarPart[]>();
+  readonly parts = input.required<readonly PnShareBarPart[]>();
   readonly label = input.required<string>();
   /** Format of the values; by default a number in the language of the page. */
-  readonly format = input<ChartFormat>();
-  readonly surface = input<ChartSurface>('surface');
+  readonly format = input<PnChartFormat>();
+  readonly surface = input<PnChartSurface>('surface');
   protected readonly i18n = inject(PnI18n);
   private readonly formatted = chartFormat(this.format);
 

@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PnI18n } from '../i18n/pn-i18n';
-import { PnShareBar, type ShareBarPart } from './share-bar.component';
+import { PnShareBar, type PnShareBarPart } from './share-bar.component';
 
 @Component({
   imports: [PnShareBar],
@@ -13,7 +13,7 @@ import { PnShareBar, type ShareBarPart } from './share-bar.component';
   />`,
 })
 class Host {
-  readonly parts = signal<ShareBarPart[]>([
+  readonly parts = signal<PnShareBarPart[]>([
     { label: 'Rent', value: 1000 },
     { label: 'Food', value: 750.5 },
     { label: 'Travel', value: 249.5 },
@@ -41,7 +41,7 @@ function render(change: (h: Host) => void = () => {}, lang: 'de' | 'en' = 'en') 
   return { fixture, root, texts, segments, swatches };
 }
 
-const many = (count: number): ShareBarPart[] =>
+const many = (count: number): PnShareBarPart[] =>
   Array.from({ length: count }, (_, i) => ({ label: `P${i + 1}`, value: (i % 4) + 1 }));
 
 describe('PnShareBar', () => {

@@ -1,9 +1,9 @@
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { PnIconButton } from '../icon-button/icon-button.component';
 import { PnIconGroup } from '../icon-group/icon-group.component';
-import { PnMenu, PnMenuTrigger, type MenuItem } from './menu.component';
+import { PnMenu, PnMenuTrigger, type PnMenuItem } from './menu.component';
 
-const ITEMS: MenuItem[] = [
+const ITEMS: PnMenuItem[] = [
   { label: 'Edit', icon: 'edit' },
   { label: 'Duplicate', icon: 'copy' },
   { label: 'Share', icon: 'share', disabled: true },
@@ -35,7 +35,7 @@ export const Overview: Story = {
         { label: 'Edit', shortcut: 'E' },
         { label: 'Duplicate', shortcut: 'Ctrl D' },
         { label: 'Delete', shortcut: 'Del', destructive: true },
-      ] satisfies MenuItem[],
+      ] satisfies PnMenuItem[],
     },
     styles: [
       `.ov { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6); }`,

@@ -18,6 +18,7 @@ Fixes found while porting the remaining components to Angular.
 - `components.css`: a disabled field (`TextField`, `TextArea`, `Select`, `DateField`, `SearchField`) fades to `opacity-disabled`.
 - `components.css`: a disabled entry of a presented `Menu` stays faded.
 - `Segmented` and `TabBar`: the lifted thumb stays under the finger. It is positioned with `translate` instead of `transform`, which the `scale` of the lift had stretched, so the thumb was drawn too far to the right.
+- `angular-components.md`: the helper types have the prefix `Pn`; new section “Decisions while porting”.
 - `Pane.version` is `3.17.4`.
 
 ## 3.17.3 – 3 December 2026

@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { PnI18n } from '../i18n/pn-i18n';
 import { PN_LEAVE_MS } from '../overlay/presence';
-import { PnDialogComponent, type DialogAction } from './dialog.component';
+import { PnDialogComponent, type PnDialogAction } from './dialog.component';
 
 export interface PnConfirmOptions {
   /** The question with the object: “Delete appointment?” */
@@ -22,7 +22,7 @@ export interface PnConfirmOptions {
   /** The safe action; default is the built-in text “Cancel”. */
   cancelLabel?: string;
   /** Kind of the deed, default `primary`. */
-  kind?: DialogAction['kind'];
+  kind?: PnDialogAction['kind'];
 }
 
 @Component({
@@ -42,7 +42,7 @@ class PnDialogHost {
   readonly open = signal(true);
   title = '';
   text = '';
-  actions: DialogAction[] = [];
+  actions: PnDialogAction[] = [];
   answer!: (yes: boolean) => void;
 }
 

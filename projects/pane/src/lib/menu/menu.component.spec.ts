@@ -1,7 +1,7 @@
 import { Component, PLATFORM_ID, signal } from '@angular/core';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { PN_ICON_PATHS } from '../../icons/pane-icons';
-import { PnMenu, PnMenuTrigger, type MenuItem, type PnMenuAnchor } from './menu.component';
+import { PnMenu, PnMenuTrigger, type PnMenuItem, type PnMenuAnchor } from './menu.component';
 
 @Component({
   imports: [PnMenu],
@@ -21,7 +21,7 @@ class Host {
   readonly align = signal<'start' | 'end'>('end');
   closedCount = 0;
   selected: string[] = [];
-  readonly items: MenuItem[] = [
+  readonly items: PnMenuItem[] = [
     { label: 'Locked', disabled: true },
     { label: 'Edit', icon: 'edit', shortcut: 'E', onSelect: () => this.selected.push('edit') },
     { label: 'Duplicate', onSelect: () => this.selected.push('duplicate') },
@@ -43,7 +43,7 @@ class Host {
 class TriggerHost {
   closedCount = 0;
   selected: string[] = [];
-  readonly items: MenuItem[] = [
+  readonly items: PnMenuItem[] = [
     { label: 'Edit', onSelect: () => this.selected.push('edit') },
     { label: 'Delete', onSelect: () => this.selected.push('delete') },
   ];
@@ -67,7 +67,7 @@ class TriggerHost {
 class SharedHost {
   readonly rows = signal(['row']);
   readonly open = signal<boolean | undefined>(undefined);
-  readonly items: MenuItem[] = [{ label: 'Delete', onSelect: () => this.rows.set([]) }];
+  readonly items: PnMenuItem[] = [{ label: 'Delete', onSelect: () => this.rows.set([]) }];
 }
 
 const menu = () => document.querySelector<HTMLElement>('.pn-menu')!;

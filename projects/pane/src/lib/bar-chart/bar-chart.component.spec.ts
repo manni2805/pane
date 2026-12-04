@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PnI18n } from '../i18n/pn-i18n';
-import { PnBarChart, type BarChartSeries } from './bar-chart.component';
+import { PnBarChart, type PnBarChartSeries } from './bar-chart.component';
 
 @Component({
   imports: [PnBarChart],
@@ -19,7 +19,7 @@ import { PnBarChart, type BarChartSeries } from './bar-chart.component';
 })
 class Host {
   readonly categories = signal(['Jan', 'Feb', 'Mar']);
-  readonly series = signal<BarChartSeries[]>([{ name: 'Spending', values: [10, 20, 30] }]);
+  readonly series = signal<PnBarChartSeries[]>([{ name: 'Spending', values: [10, 20, 30] }]);
   readonly label = signal('Spending per month');
   readonly format = signal<((value: number) => string) | undefined>(undefined);
   readonly height = signal<number | string>(220);
@@ -28,7 +28,7 @@ class Host {
   readonly surface = signal<'surface' | 'bg'>('surface');
 }
 
-const STACK: BarChartSeries[] = [
+const STACK: PnBarChartSeries[] = [
   { name: 'Rent', values: [10, 0, 5] },
   { name: 'Food', values: [20, 5, 1000.5] },
 ];

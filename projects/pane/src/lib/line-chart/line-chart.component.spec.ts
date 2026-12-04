@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PnI18n } from '../i18n/pn-i18n';
-import { PnLineChart, type LineChartSeries } from './line-chart.component';
+import { PnLineChart, type PnLineChartSeries } from './line-chart.component';
 
 @Component({
   imports: [PnLineChart],
@@ -17,7 +17,7 @@ import { PnLineChart, type LineChartSeries } from './line-chart.component';
 })
 class Host {
   readonly categories = signal(['Jan', 'Feb', 'Mar']);
-  readonly series = signal<LineChartSeries[]>([{ name: 'Balance', values: [0, 50, 100] }]);
+  readonly series = signal<PnLineChartSeries[]>([{ name: 'Balance', values: [0, 50, 100] }]);
   readonly label = signal('Balance per month');
   readonly format = signal<((value: number) => string) | undefined>(undefined);
   readonly height = signal<number | string>(220);
@@ -25,11 +25,11 @@ class Host {
   readonly surface = signal<'surface' | 'bg'>('surface');
 }
 
-const TWO: LineChartSeries[] = [
+const TWO: PnLineChartSeries[] = [
   { name: 'Income', values: [100, 50, null] },
   { name: 'Spending', values: [0, 75.5, 100] },
 ];
-const GAPS: LineChartSeries[] = [{ name: 'S', values: [100, 100, null, 50, null, 100] }];
+const GAPS: PnLineChartSeries[] = [{ name: 'S', values: [100, 100, null, 50, null, 100] }];
 
 /** jsdom has no layout: a 400 px wide chart, a readout of 100 × 40 px, text measured as 0.6 em per character. */
 function stubLayout() {

@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { PnLineChart, type LineChartSeries } from './line-chart.component';
+import { PnLineChart, type PnLineChartSeries } from './line-chart.component';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const ONE: LineChartSeries[] = [
+const ONE: PnLineChartSeries[] = [
   {
     name: 'Balance',
     values: [820, 940, 900, 1180, 1320, 1290, 1500, 1740, 1690, 1880, 2050, 2240],
   },
 ];
-const TWO: LineChartSeries[] = [
+const TWO: PnLineChartSeries[] = [
   {
     name: 'Income',
     values: [2100, 2100, 2350, 2100, 2100, 2600, 2100, 2100, 2200, 2200, 2200, 2900],
@@ -18,7 +18,7 @@ const TWO: LineChartSeries[] = [
     values: [1900, 1750, 2050, 1980, 1600, 2300, 2500, 1700, 1800, 1950, 1870, 2400],
   },
 ];
-const GAPS: LineChartSeries[] = [
+const GAPS: PnLineChartSeries[] = [
   { name: 'Result', values: [-120, 40, 90, null, 60, null, -80, -30, 70, 130, null, null] },
 ];
 

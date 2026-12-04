@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
-import { PnDialogComponent, type DialogAction } from './dialog.component';
+import { PnDialogComponent, type PnDialogAction } from './dialog.component';
 
 @Component({
   imports: [PnDialogComponent],
@@ -23,7 +23,7 @@ class Host {
   readonly text = signal(true);
   closedCount = 0;
   clicked: string[] = [];
-  readonly actions: DialogAction[] = [
+  readonly actions: PnDialogAction[] = [
     { label: 'Cancel', onClick: () => this.clicked.push('cancel') },
     { label: 'Move', kind: 'primary' },
     { label: 'Delete', kind: 'destructive', onClick: () => this.clicked.push('delete') },
@@ -37,7 +37,7 @@ class Host {
   >`,
 })
 class SlotHost {
-  readonly actions: DialogAction[] = [{ label: 'Cancel' }];
+  readonly actions: PnDialogAction[] = [{ label: 'Cancel' }];
 }
 
 const dialog = () => document.querySelector<HTMLElement>('.pn-dialog')!;

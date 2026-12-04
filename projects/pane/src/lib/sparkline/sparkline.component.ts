@@ -6,7 +6,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { type ChartSurface, chartSize } from '../chart/chart-format';
+import { type PnChartSurface, chartSize } from '../chart/chart-format';
 import { chartLinePath, chartNumber, chartRound } from '../chart/chart-marks';
 
 /** Room for the end dot and its ring. */
@@ -55,7 +55,7 @@ export class PnSparkline {
   readonly area = input(false, { transform: booleanAttribute });
   /** Neutral line for numbers that are not supposed to move. */
   readonly muted = input(false, { transform: booleanAttribute });
-  readonly surface = input<ChartSurface>('surface');
+  readonly surface = input<PnChartSurface>('surface');
 
   protected readonly marks = computed(() => {
     const values = this.data().filter((v): v is number => chartNumber(v) !== null);

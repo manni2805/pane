@@ -1,13 +1,13 @@
 import { type Signal, computed, inject, numberAttribute } from '@angular/core';
 import { PnI18n } from '../i18n/pn-i18n';
 
-export type ChartFormat = (value: number) => string;
+export type PnChartFormat = (value: number) => string;
 
 /** What the chart sits on: the gaps between fills and the ring around dots wear this colour. */
-export type ChartSurface = 'surface' | 'bg';
+export type PnChartSurface = 'surface' | 'bg';
 
 /** The consumer's `format`, otherwise numbers in the language of the page (`de-DE` / `en-GB`). */
-export function chartFormat(format: Signal<ChartFormat | undefined>): Signal<ChartFormat> {
+export function chartFormat(format: Signal<PnChartFormat | undefined>): Signal<PnChartFormat> {
   const i18n = inject(PnI18n);
   return computed(() => {
     const given = format();

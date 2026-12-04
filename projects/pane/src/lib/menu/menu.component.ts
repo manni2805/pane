@@ -26,7 +26,7 @@ import { presence } from '../overlay/presence';
 import { glassClass } from '../util/glass';
 import { PnMenuHold } from './menu-hold';
 
-export interface MenuItem {
+export interface PnMenuItem {
   label: string;
   /** A built-in `IconName` or an app icon from `PN_ICONS` (as `PnIcon.name`). */
   icon?: IconName | (string & {});
@@ -101,7 +101,7 @@ export type PnMenuAnchor = Element | ElementRef<Element> | { x: number; y: numbe
     }`,
 })
 export class PnMenu {
-  readonly items = input.required<MenuItem[]>();
+  readonly items = input.required<PnMenuItem[]>();
   /** Name of the menu for screen readers. */
   readonly label = input.required<string>();
   readonly open = input<boolean | undefined, unknown>(undefined, { transform: openAttribute });
@@ -162,7 +162,7 @@ export class PnMenu {
     this.closed.emit();
   }
 
-  protected pick(item: MenuItem): void {
+  protected pick(item: PnMenuItem): void {
     item.onSelect?.();
     this.close();
   }

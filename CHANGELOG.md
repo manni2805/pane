@@ -47,6 +47,7 @@ The package version is independent of the version of the Pane specification it i
 - `PnSheet`, `PnDialog`, `PnToast` services with their components, `PnMenu`, `PnToaster` and `PnTooltip`: overlays with focus trap, Escape, scroll lock and return of the focus.
 - `PnSparkline`, `PnBarChart`, `PnLineChart`, `PnShareBar`: charts with keyboard readout, a table for screen readers and number formats of the language.
 - `PnNavBar`, `PnTabBar`, `PnSidebar`, `PnSplitView`, `PnTabs`, `PnBreadcrumb`, `PnPagination`, `PnActionBar`: navigation for phones and desktop.
+- `PnAccordion`, `PnTable`, `PnCalendar`, `PnTimeline`, `PnPageDots`, `PnArtwork`, `PnMediaTile`, `PnCarousel`: data and media components.
 
 ### Changed
 
