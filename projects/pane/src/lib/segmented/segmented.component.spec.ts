@@ -315,7 +315,7 @@ describe('PnSegmented', () => {
       layout(items());
       host.value.set('year');
       await fixture.whenStable();
-      expect(thumbOf(group()).style.transform).toBe('translateX(202px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('202px');
       expect(thumbOf(group()).style.width).toBe('100px');
       expect(thumbOf(group()).style.opacity).toBe('1');
     });
@@ -325,7 +325,7 @@ describe('PnSegmented', () => {
       layout(items());
       host.control.setValue('month');
       await fixture.whenStable();
-      expect(thumbOf(group()).style.transform).toBe('translateX(2px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('2px');
     });
 
     it('hides the thumb while nothing is selected', async () => {
@@ -361,8 +361,43 @@ describe('PnSegmented', () => {
         await fixture.whenStable();
         layout(items(), 60);
         callbacks.forEach((callback) => callback());
-        expect(thumbOf(group()).style.transform).toBe('translateX(62px)');
+        expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('62px');
         expect(thumbOf(group()).style.width).toBe('60px');
+      } finally {
+        globalThis.ResizeObserver = original;
+      }
+    });
+
+    it('measures again when only an option changes its size, e.g. when the web font arrives', async () => {
+      const observed = new Set<Element>();
+      let resized: () => void = () => undefined;
+      const original = globalThis.ResizeObserver;
+      globalThis.ResizeObserver = class {
+        constructor(callback: () => void) {
+          resized = callback;
+        }
+        observe(target: Element): void {
+          expect(observed.has(target)).toBe(false); // observing twice reports again: an endless loop
+          observed.add(target);
+        }
+        unobserve(target: Element): void {
+          observed.delete(target);
+        }
+        disconnect(): void {
+          observed.clear();
+        }
+      } as unknown as typeof ResizeObserver;
+      try {
+        const { group, items, host, fixture } = setup(ModelHost);
+        host.value.set('quarter');
+        await fixture.whenStable();
+        expect([...observed]).toEqual(expect.arrayContaining([group(), ...items()]));
+        layout(items(), 60);
+        resized();
+        resized();
+        expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('62px');
+        fixture.destroy();
+        expect(observed.size).toBe(0);
       } finally {
         globalThis.ResizeObserver = original;
       }
@@ -377,7 +412,7 @@ describe('PnSegmented', () => {
       expect(group().classList).toContain('pn-slide-drag');
       expect(group().classList).toContain('pn-slide-press');
       expect(items()[2]?.classList).toContain('pn-slide-over');
-      expect(thumbOf(group()).style.transform).toBe('translateX(200px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('200px');
       expect(host.value()).toBe('month');
       pointer(group(), 'pointerup', 250);
       await fixture.whenStable();
@@ -385,7 +420,7 @@ describe('PnSegmented', () => {
       expect(group().classList).not.toContain('pn-slide-drag');
       expect(group().classList).not.toContain('pn-slide-press');
       expect(items()[2]?.classList).not.toContain('pn-slide-over');
-      expect(thumbOf(group()).style.transform).toBe('translateX(202px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('202px');
     });
 
     it('can slide while nothing is selected yet', async () => {
@@ -406,9 +441,9 @@ describe('PnSegmented', () => {
       layout(items());
       pointer(items()[0]!, 'pointerdown', 50);
       pointer(group(), 'pointermove', 900);
-      expect(thumbOf(group()).style.transform).toBe('translateX(208px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('208px');
       pointer(group(), 'pointermove', -900);
-      expect(thumbOf(group()).style.transform).toBe('translateX(-4px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('-4px');
     });
 
     it('ignores the click that follows a slide, the next tap counts again', async () => {
@@ -434,7 +469,7 @@ describe('PnSegmented', () => {
       pointer(group(), 'pointercancel', 250);
       await fixture.whenStable();
       expect(host.value()).toBe('month');
-      expect(thumbOf(group()).style.transform).toBe('translateX(2px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('2px');
     });
 
     it('treats a movement below 8 px as a tap', () => {
@@ -493,7 +528,7 @@ describe('PnSegmented', () => {
       pointer(group(), 'pointerup', 250);
       await fixture.whenStable();
       expect(host.value()).toBe('year');
-      expect(thumbOf(group()).style.transform).toBe('translateX(202px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('202px');
     });
 
     it('selects when the group itself loses the pointer, not when an option does', async () => {
@@ -527,7 +562,7 @@ describe('PnSegmented', () => {
       await fixture.whenStable();
       pointer(group(), 'pointermove', 50);
       expect(group().classList).not.toContain('pn-slide-drag');
-      expect(thumbOf(group()).style.transform).toBe('translateX(102px)');
+      expect(thumbOf(group()).style.getPropertyValue('translate')).toBe('102px');
       expect(host.control.value).toBe('quarter');
     });
 

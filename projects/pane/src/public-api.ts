@@ -52,5 +52,13 @@ export * from './lib/bar-chart/bar-chart.component';
 export * from './lib/line-chart/line-chart.component';
 export * from './lib/share-bar/share-bar.component';
 export type { ChartFormat, ChartSurface } from './lib/chart/chart-format';
+export * from './lib/nav-bar/nav-bar.component';
+export * from './lib/tab-bar/tab-bar.component';
+export * from './lib/sidebar/sidebar.component';
+export * from './lib/split-view/split-view.component';
+export * from './lib/tabs/tabs.component';
+export * from './lib/breadcrumb/breadcrumb.component';
+export * from './lib/pagination/pagination.component';
+export * from './lib/action-bar/action-bar.component';
 // Internal host directive of PnSegmented; exported only so that tools can resolve it. Not part of the API.
 export { PnSlidePick as ɵPnSlidePick } from './lib/slide/slide-pick.directive';

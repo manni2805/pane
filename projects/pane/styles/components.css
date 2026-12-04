@@ -131,8 +131,8 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .pn-slide { touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .pn-slide-thumb {
   position: absolute; left: 0; z-index: 0; opacity: 0; pointer-events: none; background: var(--accent-tint);
-  --pn-stretch: 1; scale: var(--pn-stretch) 1; will-change: transform;
-  transition: transform var(--pn-dur-spring) var(--pn-spring), width var(--pn-dur-spring) var(--pn-spring), scale .35s var(--pn-spring),
+  --pn-stretch: 1; scale: var(--pn-stretch) 1; will-change: translate; /* 3.17.4: translate, not transform, which scale would stretch as well */
+  transition: translate var(--pn-dur-spring) var(--pn-spring), width var(--pn-dur-spring) var(--pn-spring), scale .35s var(--pn-spring),
     background-color .25s, box-shadow .25s, opacity .15s;
 }
 .pn-tab-thumb { top: var(--space-1); bottom: var(--space-1); border-radius: calc(var(--radius-xl) - 4px); }
