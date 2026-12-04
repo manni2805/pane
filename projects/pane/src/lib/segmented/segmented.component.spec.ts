@@ -617,6 +617,20 @@ describe('PnSegmented', () => {
     });
   });
 
+  it('leaves browser shortcuts with arrow keys alone, e.g. Alt+Left to go back', () => {
+    const { items, host } = setup(ModelHost);
+    for (const modifier of ['altKey', 'ctrlKey', 'metaKey']) {
+      const event = new KeyboardEvent('keydown', {
+        key: 'ArrowRight',
+        bubbles: true,
+        cancelable: true,
+        [modifier]: true,
+      });
+      items()[0]?.dispatchEvent(event);
+      expect([modifier, event.defaultPrevented, host.value()]).toEqual([modifier, false, 'month']);
+    }
+  });
+
   it('selects the first and last option with Home and End', async () => {
     const { items, key, host } = setup(ModelHost);
     await key(items()[0]!, 'End');

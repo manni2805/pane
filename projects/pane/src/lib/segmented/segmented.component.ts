@@ -113,6 +113,7 @@ export class PnSegmented implements ControlValueAccessor {
     if (!this.host.nativeElement.contains(e.relatedTarget as Node | null)) this.onTouched();
   }
   protected key(e: KeyboardEvent): void {
+    if (e.altKey || e.ctrlKey || e.metaKey) return; // a shortcut of the browser, e.g. Alt+Left to go back
     const os = this.options();
     // Move from the focused option, which is also right while nothing is selected.
     const items = Array.from(this.host.nativeElement.querySelectorAll('.pn-seg-item'));
