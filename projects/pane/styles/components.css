@@ -210,6 +210,8 @@ button.pn-row:active { background: var(--surface-2); }
 .pn-field textarea { display: block; flex: 1; min-width: 0; margin: 0; border: 0; background: transparent; font: inherit; font-size: calc(16px * var(--pn-text-scale)); line-height: calc(22px * var(--pn-text-scale)); color: var(--ink); padding: 0; resize: vertical; }
 .pn-field textarea::placeholder { color: var(--ink-subtle); }
 .pn-field-search { border-radius: var(--radius-pill); }
+.pn-field:has(input:disabled, textarea:disabled, select:disabled) { opacity: var(--opacity-disabled); } /* 3.17.4: like every disabled control */
+.pn-field select:disabled { opacity: 1; } /* the browser would fade it a second time */
 .pn-field-glass { background: var(--glass-thick); color: var(--ink-muted); -webkit-backdrop-filter: blur(var(--blur-thick)) saturate(var(--saturate-glass)); backdrop-filter: blur(var(--blur-thick)) saturate(var(--saturate-glass)); box-shadow: var(--shadow-glass); }
 .pn-field-glass input::placeholder { color: var(--ink-muted); }
 .pn-field-label { display: block; font-size: calc(13px * var(--pn-text-scale)); line-height: calc(18px * var(--pn-text-scale)); color: var(--ink-muted); margin: 0 0 var(--space-1) var(--space-1); }

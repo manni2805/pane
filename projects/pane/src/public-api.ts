@@ -32,5 +32,11 @@ export * from './lib/chip/chip.component';
 export * from './lib/stepper/stepper.component';
 export * from './lib/slider/slider.component';
 export * from './lib/rating/rating.component';
+export * from './lib/field-group/field-group.component';
+export * from './lib/text-field/text-field.component';
+export * from './lib/text-area/text-area.component';
+export * from './lib/select/select.component';
+export * from './lib/date-field/date-field.component';
+export * from './lib/search-field/search-field.component';
 // Internal host directive of PnSegmented; exported only so that tools can resolve it. Not part of the API.
 export { PnSlidePick as ɵPnSlidePick } from './lib/slide/slide-pick.directive';

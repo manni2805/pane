@@ -43,6 +43,7 @@ The package version is independent of the version of the Pane specification it i
 - `PnEmptyState`, `PnBanner`, `PnSkeleton`: empty, notice and loading states.
 - `PnAvatar`, `PnAvatarGroup`: image or initials, and the overlapping group with “and n more”.
 - `PnSwitch`, `PnCheckbox`, `PnRadioGroup`, `PnChip`, `PnStepper`, `PnSlider`, `PnRating`: choice controls with `model()` and `ControlValueAccessor`.
+- `PnFieldGroup`, `PnTextField`, `PnTextArea`, `PnSelect`, `PnDateField`, `PnSearchField`: text and picker fields with label, hint and error, `model()` and `ControlValueAccessor`.
 
 ### Changed
 
