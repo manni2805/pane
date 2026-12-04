@@ -503,6 +503,7 @@ button.pn-row:active { background: var(--surface-2); }
 .pn-menu-anchor-open { opacity: 0; } /* 3.6.1: the menu takes the button's place; .pn-icbtn already fades its opacity */
 .pn-icgroup:has(.pn-menu-anchor-open) .pn-count { opacity: 0; transition: opacity .12s; } /* counters that stick out of the group would peek over the menu */
 .pn-layer-menu .pn-menu-item { opacity: 0; transform: translateY(-6px) scale(.98); transition: opacity .12s, transform .12s; }
+.pn-layer-in .pn-menu-item[disabled] { opacity: var(--opacity-disabled); } /* 3.17.4: the open menu had won over the disabled entry */
 .pn-layer-in .pn-menu-item { opacity: 1; transform: none; transition: opacity .22s ease-out calc(70ms + var(--pn-i, 0) * 28ms), transform .45s var(--pn-spring) calc(70ms + var(--pn-i, 0) * 28ms), background-color var(--pn-dur-press); }
 .pn-layer-menu .pn-menu { box-shadow: var(--shadow-float), inset 0 1px 1px rgba(255,255,255,.45), inset 0 0 0 1px rgba(255,255,255,.12); }
 .pn-toaster { position: fixed; left: 0; right: 0; bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px)); z-index: var(--layer-toast); display: flex; justify-content: center; padding: 0 var(--space-4); pointer-events: none; }
