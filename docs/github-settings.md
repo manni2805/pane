@@ -56,6 +56,7 @@ The ruleset is kept in [`github-ruleset.json`](github-ruleset.json) so that it c
 | Dependabot security updates | on | ✅ |
 | Dependency graph | on | ✅ (always on for public repositories) |
 | Secret scanning and push protection | on (public repositories or GitHub Advanced Security) | ✅ |
+| Code scanning | CodeQL default setup (JavaScript/TypeScript and Actions), on pull requests and weekly | ✅ (since 2026-12-07) |
 | Actions: workflow permissions | read repository contents only; do not allow Actions to create or approve pull requests | ✅ |
 | Actions: allowed actions | all actions pinned by SHA (enforced by `pnpm check:pinning`) | ✅ |
 
