@@ -1,13 +1,14 @@
 import { Component, inject } from '@angular/core';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { PnButton } from '../button/button.component';
+import { PnSheetOffline } from './sheet-offline.component';
 import { PnSheetComponent } from './sheet.component';
 import { PN_SHEET_DATA, PnSheet, PnSheetRef } from './sheet.service';
 
 const meta: Meta<PnSheetComponent> = {
   title: 'Components/Sheet',
   component: PnSheetComponent,
-  decorators: [moduleMetadata({ imports: [PnButton] })],
+  decorators: [moduleMetadata({ imports: [PnButton, PnSheetOffline] })],
   parameters: {
     docs: {
       description: {
@@ -38,6 +39,28 @@ export const Overview: Story = {
       <pn-sheet [autoFocus]="false">
         <span pnTitle>Details without actions</span>
         <p class="t-body">The actions bar is only there when there are actions.</p>
+      </pn-sheet>
+    </div>`,
+  }),
+};
+
+/**
+ * Offline (spec 3.16.0): the line with `wifi-off` and the reason sits above the buttons, the primary action is
+ * disabled and points at the reason; `plain` buttons stay usable.
+ */
+export const Offline: Story = {
+  render: () => ({
+    styles: [`.ov { color: var(--ink); }`],
+    template: `<div class="ov">
+      <pn-sheet title="Edit booking" [autoFocus]="false">
+        <p class="t-body">Groceries on the household account.</p>
+        <p pnActions pnSheetOffline id="sheet-offline-reason">
+          Saving needs a connection. Your input stays until you close the sheet.
+        </p>
+        <button pnActions pnButton size="lg" block disabled aria-describedby="sheet-offline-reason">
+          Save
+        </button>
+        <button pnActions pnButton variant="plain" size="lg" block>Cancel</button>
       </pn-sheet>
     </div>`,
   }),

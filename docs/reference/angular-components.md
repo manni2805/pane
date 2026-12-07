@@ -106,6 +106,7 @@ Selector: `pn-sheet`
 | Input | `autoFocus` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Content | `<ng-content>` | main content |
 | Slot | `[pnActions]` | `<ng-content select="[pnActions]">` |
+| Component | `PnSheetOffline` | `p[pnSheetOffline]`, `div[pnSheetOffline]`: the offline line (3.18.0), first in `[pnActions]` or in a `pn-sheet-actions` element |
 
 ### Banner · used 28× in FinTrack
 

@@ -41,6 +41,7 @@ export * from './lib/date-field/date-field.component';
 export * from './lib/search-field/search-field.component';
 export * from './lib/sheet/sheet.component';
 export * from './lib/sheet/sheet.service';
+export * from './lib/sheet/sheet-offline.component';
 export * from './lib/dialog/dialog.component';
 export * from './lib/dialog/dialog.service';
 export * from './lib/menu/menu.component';

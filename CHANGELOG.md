@@ -11,6 +11,7 @@ The package version is independent of the version of the Pane specification it i
 ### Added
 
 - `PnSegmented`: an option can name its language (`lang`), which is set as the `lang` attribute of the option, e.g. “Deutsch” and “English” in a language switch.
+- `PnSheetOffline` (`<p pnActions pnSheetOffline>`): the offline line of a sheet with `wifi-off` and the reason above the buttons (class `pn-sheet-offline`).
 
 ## [0.1.0] - 2026-12-07
 
