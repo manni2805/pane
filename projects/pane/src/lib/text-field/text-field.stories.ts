@@ -8,7 +8,7 @@ const meta: Meta<PnTextField> = {
     docs: {
       description: {
         component:
-          'Single-line field with a visible label: `<pn-text-field label="Name" [(value)]="name" />` or with a form control. The placeholder is only an example. An error replaces the hint and says what to do. Sits on `bg` or `surface`, not on glass.',
+          'Single-line field with a visible label: `<pn-text-field label="Name" [(value)]="name" />` or with a form control. The placeholder is only an example. An error replaces the hint and says what to do. `prefix` and `suffix` put a short text such as the currency sign into the field. Sits on `bg` or `surface`, not on glass.',
       },
     },
   },
@@ -26,6 +26,23 @@ export const Overview: StoryObj<PnTextField> = {
       <pn-text-field label="E-mail" type="email" value="name@" hint="Not shown" error="Enter a complete address." />
       <pn-text-field label="Reference" value="2026-0042" readonly />
       <pn-text-field label="Locked" value="Closed account" disabled />
+    </div>`,
+  }),
+};
+
+/**
+ * Prefix and suffix: the currency sign sits in the amount field instead of an icon – before the amount in English
+ * (“€12.50”), after it in German (“12,50 €”). A screen reader hears it once, after the label.
+ */
+export const PrefixAndSuffix: StoryObj<PnTextField> = {
+  render: () => ({
+    styles: [`.ov { display: grid; gap: var(--space-4); max-width: 420px; color: var(--ink); }`],
+    template: `<div class="ov">
+      <pn-text-field label="Amount (English)" prefix="€" value="12.50" inputmode="decimal" />
+      <pn-text-field label="Amount (German)" suffix="€" value="12,50" inputmode="decimal" hint="Balance afterwards: 1.080,00 €" />
+      <pn-text-field label="Interest rate" suffix="%" value="2.5" inputmode="decimal" />
+      <pn-text-field label="Target" prefix="€" placeholder="0.00" inputmode="decimal" error="Enter an amount." />
+      <pn-text-field label="Locked amount" suffix="€" value="12,50" disabled />
     </div>`,
   }),
 };

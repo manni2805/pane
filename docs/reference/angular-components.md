@@ -149,6 +149,8 @@ Selector: `pn-text-field (wraps <input>)` · extends `React.InputHTMLAttributes<
 | Input | `hint` | `string` |
 | Input | `error` | `string` |
 | Input | `icon` | `IconName`; custom SVG via `<ng-content select="[pnIcon]">` |
+| Input | `prefix` | `string`; short text before the value, e.g. `€` (3.18.0) |
+| Input | `suffix` | `string`; short text after the value, e.g. `€` (3.18.0) |
 
 ### Select · used 16× in FinTrack
 

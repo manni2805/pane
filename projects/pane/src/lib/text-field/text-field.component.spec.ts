@@ -58,6 +58,22 @@ class TemplateFormHost {
   readonly name = signal('Car');
 }
 
+@Component({
+  imports: [PnTextField],
+  template: `<pn-text-field
+    label="Amount"
+    inputmode="decimal"
+    [prefix]="prefix()"
+    [suffix]="suffix()"
+    [hint]="hint()"
+  />`,
+})
+class AffixHost {
+  readonly prefix = signal<string | undefined>(undefined);
+  readonly suffix = signal<string | undefined>('€');
+  readonly hint = signal<string | undefined>('Balance afterwards: €1,080.00');
+}
+
 async function setup<T>(type: new () => T) {
   const fixture = TestBed.createComponent(type);
   fixture.autoDetectChanges();
@@ -94,7 +110,7 @@ describe('PnTextField', () => {
       host.label.set(undefined);
       await fixture.whenStable();
       expect(input.parentElement?.className).toBe('pn-field');
-      expect(field.querySelector('label, .pn-field-hint, svg')).toBeNull();
+      expect(field.querySelector('label, .pn-field-hint, svg, .pn-field-affix')).toBeNull();
       for (const a of ['aria-invalid', 'aria-describedby', 'aria-label', 'type', 'name']) {
         expect(input.hasAttribute(a), a).toBe(false);
       }
@@ -128,6 +144,57 @@ describe('PnTextField', () => {
       expect(svg.getAttribute('aria-hidden')).toBe('true');
       expect(svg.compareDocumentPosition(input)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
       expect(fields[1]?.querySelector('.pn-field svg.custom')).not.toBeNull();
+    });
+
+    it('shows a suffix after the input, e.g. the euro sign of a German amount', async () => {
+      const { field, input } = await setup(AffixHost);
+      const affixes = Array.from(
+        field.querySelectorAll<HTMLElement>('.pn-field > .pn-field-affix'),
+      );
+      expect(affixes.map((a) => a.textContent?.trim())).toEqual(['€']);
+      expect(input.compareDocumentPosition(affixes[0]!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+
+    it('shows a prefix before the input, e.g. the euro sign of an English amount', async () => {
+      const { fixture, field, input, host } = await setup(AffixHost);
+      host.prefix.set('€');
+      host.suffix.set(undefined);
+      await fixture.whenStable();
+      const affixes = Array.from(
+        field.querySelectorAll<HTMLElement>('.pn-field > .pn-field-affix'),
+      );
+      expect(affixes.map((a) => a.textContent?.trim())).toEqual(['€']);
+      expect(affixes[0]!.compareDocumentPosition(input)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+
+    it('announces prefix and suffix once, as part of the description before the hint', async () => {
+      const { fixture, field, input, host } = await setup(AffixHost);
+      host.prefix.set('approx.');
+      await fixture.whenStable();
+      const described = () =>
+        (input.getAttribute('aria-describedby') ?? '')
+          .split(' ')
+          .map((id) => document.getElementById(id));
+      // Hidden from reading in sequence, so the screen reader does not read the sign a second time.
+      for (const affix of Array.from(field.querySelectorAll('.pn-field-affix'))) {
+        expect(affix.getAttribute('aria-hidden')).toBe('true');
+      }
+      expect(described().map((el) => el?.textContent?.trim())).toEqual([
+        'approx.',
+        '€',
+        'Balance afterwards: €1,080.00',
+      ]);
+      host.hint.set(undefined);
+      await fixture.whenStable();
+      expect(described().map((el) => el?.textContent?.trim())).toEqual(['approx.', '€']);
+      expect(input.getAttribute('aria-label')).toBeNull();
+      expect(field.querySelector('label')?.textContent).toBe('Amount');
+    });
+
+    it('moves the focus into the input when the prefix or suffix is clicked', async () => {
+      const { field, input } = await setup(AffixHost);
+      field.querySelector<HTMLElement>('.pn-field-affix')!.click();
+      expect(document.activeElement).toBe(input);
     });
 
     it('passes the native attributes on and leaves id and aria-label to the input', async () => {
