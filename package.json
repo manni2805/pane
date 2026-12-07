@@ -23,6 +23,7 @@
     "test:lib": "ng test pane --watch=false",
     "test:tools": "vitest run --config vitest.tools.config.mjs",
     "check:pinning": "node tools/check-pinning.mjs",
+    "release:verify": "node tools/verify-release.mjs",
     "tokens:build": "node tools/tokens/generate.mjs",
     "tokens:check": "node tools/tokens/generate.mjs --check",
     "storybook": "ng run pane:storybook",

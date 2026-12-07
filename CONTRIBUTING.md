@@ -77,7 +77,7 @@ Releases follow Git Flow and Semantic Versioning ([policy](docs/policies/version
 1. branch `release/x.y.z` from `develop`;
 2. bump the version and move the `Unreleased` changelog entries into the release section;
 3. pull request into `main`;
-4. tag `vX.Y.Z` on `main` and publish the GitHub release;
+4. tag `vX.Y.Z` on `main` and publish the GitHub release; the release workflow builds the package and, after the owner's approval, publishes it to npm ([how-to](docs/how-to/publish-a-release.md));
 5. back-merge `main` into `develop` through a pull request.
 
 Hotfixes work the same way from `main` with `hotfix/x.y.z`.
