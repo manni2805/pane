@@ -44,7 +44,16 @@ function render() {
     Array.from(el.querySelectorAll('rect, circle, path')).map(
       (s) => `${s.getAttribute('class')?.replace('pn-artwork-', '')}:${s.tagName}`,
     );
-  const picture = () => el.querySelector('svg')?.innerHTML.replace(/<!--.*?-->/g, '');
+  /** The SVG markup without Angular's comment nodes, removed in the DOM rather than with a regexp. */
+  const picture = () => {
+    const svg = el.querySelector('svg')?.cloneNode(true) as SVGSVGElement | undefined;
+    if (!svg) return undefined;
+    const walker = document.createTreeWalker(svg, NodeFilter.SHOW_COMMENT);
+    const comments: Node[] = [];
+    while (walker.nextNode()) comments.push(walker.currentNode);
+    comments.forEach((c) => c.parentNode?.removeChild(c));
+    return svg.innerHTML;
+  };
   return { el, update, shapes, picture };
 }
 
