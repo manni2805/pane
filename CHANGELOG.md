@@ -1,0 +1,89 @@
+# Changelog
+
+All notable changes to the `@manni2805/pane` package are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Entries are derived from the Conventional Commits on `develop`.
+
+The package version is independent of the version of the Pane specification it implements; the history of the specification is kept in `docs/reference/spec-changelog.md`.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-07
+
+### Added
+
+- Repository bootstrap: Apache-2.0 license, NOTICE, line ending and editor settings, pinned Node.js version.
+- Claude Code setup: `CLAUDE.md` working agreement, permission rules and format hook, project skills, read-only PR reviewer agent.
+- Contributing guide and development documentation.
+- Angular 22 workspace with the library `@manni2805/pane` (prefix `pn`), strict TypeScript and template checks, Vitest unit tests.
+- `PANE_SPEC_VERSION`: the version of the Pane specification the package implements (3.17.4).
+- ESLint (angular-eslint, typescript-eslint) and Prettier.
+- Pinning check `pnpm check:pinning` for dependencies, Node and pnpm versions, GitHub Actions, container images and tool checksums.
+- Git hooks with lefthook: commitlint (body required) and Prettier/ESLint on staged files.
+- GitHub Actions CI (install, pinning, commit messages, lint, test, build) and Dependabot for npm and actions.
+- Diagrams as code: D2 0.10.1 with TALA, pinned by checksum and downloaded on demand; shared style in Pane colours with Geist; `pnpm docs:diagrams` and a CI check for stale SVGs; diagrams for context, building blocks, token pipeline and Git Flow.
+- Documentation: Diátaxis structure (getting started, how-to guides for theming, accent colour, language, icons and forms), lean arc42 architecture, ADRs 0001–0010, policies for versioning and deprecation, browser support and accessibility, migration guide folder.
+- Community files: code of conduct (Contributor Covenant 3.0), security policy, support page, issue forms (bug, feature, component), pull request template with the Definition of Done, CODEOWNERS.
+- Checklist of the GitHub repository settings (`docs/github-settings.md`) with the ruleset for `main` and `develop` as JSON.
+- Pane specification 3.17.1 imported: `tokens.json`, `tokens.css` and `components.css` shipped under `styles/`, Geist and Geist Mono under `fonts/` (OFL-1.1, `LICENSES/`, `THIRD_PARTY_NOTICES.md`), icon paths (58 icons), `PnI18n` with `PN_TEXTS_DE`/`PN_TEXTS_EN`, and the example components `PnIcon`, `PnSpinner`, `PnButton` and `PnSegmented`.
+- Icon and brand SVG files in `assets/`; component docs, brand book, Angular component list, Storybook plan and the specification changelog in `docs/`; token, icon and brand asset reference pages.
+- Token generator: `pnpm tokens:build` generates `tokens.css` from `tokens.json`; a golden test and the CI job "Tokens up to date" (`pnpm tokens:check`) keep both in sync.
+- Contrast test for the colour tokens: the pairs required by the brand book (`styles/tokens.contrast.json`) are checked in light and dark against WCAG 2.2.
+- Storybook 10.6 as the living reference: toolbar for theme, accent, chart colours, density, language and reduced motion, viewports 320–1440 px, a11y addon, foundation stories for colours, typography, scales and icons.
+- Visual and accessibility tests: Playwright checks every story with axe in light and dark and compares screenshots (light/dark, `de`/`en`, 390/1440 px, all accents) in the pinned Playwright container – locally with `pnpm test:visual`, in CI as "Visual and accessibility tests".
+- `PnIcon`: unit tests for size, stroke, decorative and labelled use, filled icons and app icons from `PN_ICONS`; stories under Components › Icon.
+- `PnSpinner`: unit tests for the status role, size, built-in name in `de`/`en` (also after a language switch) and a label of its own; stories under Components › Spinner.
+- `PnButton`: unit tests for the five variants and their `pn-` classes, sizes, `block`, icon and custom icon slot, `type`, disabled and loading; stories under Components › Button.
+- `PnSegmented`: unit tests for the radio group markup and ARIA, roving tab order, `model()`, arrow keys and the `ControlValueAccessor`; stories under Components › Segmented.
+- `PnSegmented`: the `accent-tint` thumb glides to the selected option; pressing and sliding along the group selects on release; Home and End select the first and last option.
+- `PnIconButton` (with counter) and `PnIconGroup`; `PnTexts` contains the built-in texts of all Pane components in German and English.
+- `PnBadge`: small status label with five tones; success, warning and danger bring their icon.
+- `PnAmount`: large money amount with quieter cents; the decimal separator follows the language or `decimal`.
+- `PnStat` and `PnStatGroup`: key-figure card with label, value, change and hint, and the row whose tiles grow with their value and wrap.
+- `PnProgressBar` and `PnProgressRing`: progress for a known share, indeterminate without `value`; the ring also as a half ring with content in the centre.
+- `PnGlass`, `PnCard`, `PnList`, `PnListRow`: surfaces and grouped rows; a row with a click listener or `chevron` is a native button.
+- `PnEmptyState`, `PnBanner`, `PnSkeleton`: empty, notice and loading states.
+- `PnAvatar`, `PnAvatarGroup`: image or initials, and the overlapping group with “and n more”.
+- `PnSwitch`, `PnCheckbox`, `PnRadioGroup`, `PnChip`, `PnStepper`, `PnSlider`, `PnRating`: choice controls with `model()` and `ControlValueAccessor`.
+- `PnFieldGroup`, `PnTextField`, `PnTextArea`, `PnSelect`, `PnDateField`, `PnSearchField`: text and picker fields with label, hint and error, `model()` and `ControlValueAccessor`.
+- `PnSheet`, `PnDialog`, `PnToast` services with their components, `PnMenu`, `PnToaster` and `PnTooltip`: overlays with focus trap, Escape, scroll lock and return of the focus.
+- `PnSparkline`, `PnBarChart`, `PnLineChart`, `PnShareBar`: charts with keyboard readout, a table for screen readers and number formats of the language.
+- `PnNavBar`, `PnTabBar`, `PnSidebar`, `PnSplitView`, `PnTabs`, `PnBreadcrumb`, `PnPagination`, `PnActionBar`: navigation for phones and desktop.
+- `PnAccordion`, `PnTable`, `PnCalendar`, `PnTimeline`, `PnPageDots`, `PnArtwork`, `PnMediaTile`, `PnCarousel`: data and media components.
+- `PnMultiSelect`: field for several values with a checkbox panel, Reset, `summary` and form control support.
+- `PnAppShell`: frame of an app that shows one navigation as a Sidebar from 840 px and as a TabBar below.
+- `PnAppearanceSettings` and `PnPaletteSwitch`: accent colour and softer chart colours as settings, optionally stored.
+- Release to npm ([ADR-0012](docs/adr/0012-publish-to-npm.md)): the workflow `release.yml` checks, builds and packs every published GitHub release and publishes the tarball through trusted publishing after the owner's approval; `pnpm release:verify vX.Y.Z` checks tag, versions, changelog and package metadata; a how-to guide describes the release, including the first release by hand.
+- Package metadata for npm: public access, `exports` for `./styles/*` and `./fonts/*` (CSS imports such as `@manni2805/pane/styles/tokens.css`), CSS kept as a side effect, keywords, homepage and issue links, and a README with installation, styles and a first example.
+
+### Changed
+
+- `PnIcon`: `name` is typed `IconName | (string & {})`, so editors suggest the built-in names while app icons from `PN_ICONS` still work.
+- `PnIcon`: an unknown `name` now warns once per name in development mode; it still draws nothing.
+- `PnButton`: `icon` is typed `IconName | (string & {})` like `PnIcon.name`.
+- `PnButton`: while loading, the spinner is hidden from assistive technology, so the label stays the name of the button; `aria-busy` tells the state.
+- Security policy: the 14-day first answer is a goal, the steps after a report are listed, and low-severity issues outside the published package may be fixed in the open; a how-to guide describes handling a report with a security advisory and a temporary private fork.
+- Pane specification 3.17.4 (`PANE_SPEC_VERSION`): `components.css` and the component pages describe the disabled Segmented (3.17.2) and the disabled IconButton (3.17.3); the muted cents of `Amount` keep 4.5:1 (3.17.4).
+
+### Fixed
+
+- `PnButton`: while loading, a custom `pnIcon` svg is replaced by the spinner like the built-in icon; before, both were shown.
+- `PnSegmented`: while nothing is selected, the first option is in the tab order; before, no option could be reached with Tab.
+- `PnSegmented`: the form control becomes touched when focus leaves the group, not when an option is selected.
+- `PnSegmented`: selecting the option that is already selected no longer marks the form dirty; `null` from a form reset selects nothing.
+- `PnSegmented`: labels are wrapped in `pn-seg-label`, so `components.css` cuts long labels with “…”.
+- `PnSegmented`: a disabled form control fades the whole group (`pn-seg-disabled`, 40 % opacity) and sets `aria-disabled`; before, it looked enabled. The rule is new in `components.css`.
+- `pnpm storybook` starts again: the dev server needs a `browserTarget`.
+- Pinning check: it checks `overrides` in `pnpm-workspace.yaml` and reports `pnpm.overrides` in `package.json`, which pnpm 12 ignores.
+- `PnSegmented`: the lifted thumb stays under the finger while pressing and sliding; it was drawn too far to the right. It is also measured again when only the options change their size, for example when the web font arrives.
+- `PnSegmented`: arrow keys with Alt, Ctrl or Meta stay with the browser, for example Alt+Left to go back.
+- `tokens.json`: the `usage` texts of `title-3`, `radius-sm` and `layer-dialog` are translated from German to English.
+- Visual and accessibility tests: the axe checks no longer fail now and then with "Axe is already running"; the a11y addon of Storybook does not run axe next to the suite.
+- Visual tests: screenshots are compared with a colour threshold of 0.05 and at most 100 differing pixels, so faint changes such as a disabled state no longer pass on wide pages.
+
+### Security
+
+- Development dependencies: overrides in `pnpm-workspace.yaml` lift `webpack-dev-middleware` to 7.4.6 (GHSA-g84c-rxfj-3j2c), `minimatch` to 11.0.10 (GHSA-c859-jr93-m5j4, GHSA-3924-r96c-gp9w), `http-proxy-middleware` to 4.2.2 (GHSA-hvp5-3mrg-q5hg) and `terser` to 5.51.4 (GHSA-6jpm-p5cq-9q44); the lockfile lifts `cross-spawn` to 7.1.2 (Dependabot). The published package is not affected.
+
+[Unreleased]: https://github.com/manni2805/pane/compare/v0.1.0...develop
+[0.1.0]: https://github.com/manni2805/pane/releases/tag/v0.1.0

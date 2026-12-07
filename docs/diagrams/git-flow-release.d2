@@ -1,0 +1,31 @@
+# Git Flow and release process (CLAUDE.md rules 1 and 5). Every arrow into develop or main is a
+# pull request merged with a merge commit; nothing is pushed to develop or main directly.
+...@_style
+
+direction: right
+
+feature: feature/*\nfrom develop {class: block}
+develop: develop\n(integration, default) {class: focus}
+release: release/x.y.z\nfrom develop {class: block}
+main: main\n(releases only) {class: focus}
+tag: Tag vX.Y.Z\n+ GitHub release {class: file}
+hotfix: hotfix/x.y.z\nfrom main {class: block}
+
+process: Release steps {
+  class: group
+  s1: 1. branch release/x.y.z {class: block}
+  s2: 2. bump version,\nCHANGELOG {class: block}
+  s3: 3. PR to main {class: block}
+  s4: 4. tag on main {class: block}
+  s5: 5. back-merge PR\nmain -> develop {class: block}
+  s1 -> s2 -> s3 -> s4 -> s5 {class: flow}
+}
+
+develop -> feature: branch {class: later}
+feature -> develop: PR, merge commit {class: flow}
+develop -> release: branch {class: later}
+release -> main: PR, merge commit {class: flow}
+main -> tag: tag {class: flow}
+main -> develop: back-merge PR {class: flow}
+main -> hotfix: branch {class: later}
+hotfix -> main: PR, merge commit {class: flow}

@@ -1,0 +1,25 @@
+# arc42 section 3 - context: who uses Pane and what Pane depends on.
+...@_style
+
+direction: right
+
+users: People using the apps {class: actor}
+
+apps: Everyday apps (self-hosted) {
+  class: group
+  fintrack: FinTrack {class: focus}
+  next: Further apps {class: external}
+}
+
+pane: Pane\n@manni2805/pane {class: focus}
+
+angular: Angular 22 {class: external}
+spec: Pane specification 3.17.4\n(brand book, component docs, tokens) {class: external}
+contributors: Contributors and Claude Code {class: actor}
+
+users -> apps: use {class: flow}
+apps.fintrack -> pane: tokens, styles, components, i18n, icons {class: flow}
+apps.next -> pane: same package {class: later}
+pane -> angular: peer dependency {class: flow}
+contributors -> pane: develop via pull requests {class: flow}
+pane -> spec: implements {class: flow}

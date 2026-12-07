@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest an improvement to an existing part of Pane (tokens, styles, tooling, docs).
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a new component, use the "Component request" form instead.
+        Pane is a shared design system: changes must fit every app, not only one.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can you not do today, and in which app or situation?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change? How does it fit the brand book?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: What else did you consider?
+  - type: dropdown
+    id: breaking
+    attributes:
+      label: Would this change existing behaviour?
+      options:
+        - 'No'
+        - 'Yes – existing apps would have to change'
+        - Not sure
+    validations:
+      required: true

@@ -1,0 +1,42 @@
+# arc42 section 5 - building blocks of the package.
+...@_style
+
+direction: down
+
+app: Consuming app {class: external}
+
+pane: "@manni2805/pane" {
+  class: group
+
+  components: Components {
+    class: focus
+    tooltip: Standalone components with the pn prefix (PnButton, PnIcon, PnSegmented, ...)
+  }
+  i18n: i18n {
+    class: block
+    tooltip: PnI18n service, PN_TEXTS_DE / PN_TEXTS_EN, follows the lang attribute of the page
+  }
+  icons: Icons {
+    class: block
+    tooltip: pane-icons.ts paths, IconName type, PN_ICONS token for app icons
+  }
+  styles: Styles {
+    class: block
+    tooltip: components.css - the pn- classes of every component
+  }
+  tokens: Tokens {
+    class: block
+    tooltip: tokens.json (source) and tokens.css (generated CSS variables, light and dark)
+  }
+  fonts: Fonts (Geist, OFL) {class: block}
+
+  components -> i18n: texts and number formats {class: flow}
+  components -> icons: draws {class: flow}
+  components -> styles: renders pn- classes {class: flow}
+  styles -> tokens: CSS variables {class: flow}
+  tokens -> fonts: font-face {class: flow}
+}
+
+app -> pane.components: imports {class: flow}
+app -> pane.styles: global styles {class: flow}
+app -> pane.i18n: setLang() {class: flow}

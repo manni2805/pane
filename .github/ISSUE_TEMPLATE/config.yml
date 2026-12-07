@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or help
+    url: https://github.com/manni2805/pane/blob/develop/SUPPORT.md
+    about: Where to ask questions about using Pane.
+  - name: Security vulnerability
+    url: https://github.com/manni2805/pane/security/advisories/new
+    about: Report security problems privately – never in a public issue.

@@ -1,0 +1,112 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "pnpm",
+    "analytics": false
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "pane": {
+      "projectType": "library",
+      "root": "projects/pane",
+      "sourceRoot": "projects/pane/src",
+      "prefix": "pn",
+      "schematics": {
+        "@schematics/angular:component": {
+          "changeDetection": "OnPush"
+        }
+      },
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/pane/tsconfig.lib.json",
+            "outputPath": "dist/pane",
+            "assets": [
+              {
+                "glob": "LICENSE",
+                "input": ".",
+                "output": "."
+              },
+              {
+                "glob": "NOTICE",
+                "input": ".",
+                "output": "."
+              },
+              {
+                "glob": "THIRD_PARTY_NOTICES.md",
+                "input": ".",
+                "output": "."
+              },
+              {
+                "glob": "**/*",
+                "input": "LICENSES",
+                "output": "LICENSES"
+              },
+              {
+                "glob": "README.md",
+                "input": "projects/pane",
+                "output": "."
+              },
+              {
+                "glob": "**/*.css",
+                "input": "projects/pane/styles",
+                "output": "styles"
+              },
+              {
+                "glob": "tokens.json",
+                "input": "projects/pane/styles",
+                "output": "styles"
+              },
+              {
+                "glob": "**/*.woff2",
+                "input": "projects/pane/fonts",
+                "output": "fonts"
+              }
+            ]
+          },
+          "configurations": {
+            "production": {
+              "compilationMode": "partial"
+            },
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/pane/tsconfig.spec.json"
+          }
+        },
+        "storybook": {
+          "builder": "@storybook/angular:start-storybook",
+          "options": {
+            "browserTarget": "pane:build",
+            "configDir": "projects/pane/.storybook",
+            "tsConfig": "projects/pane/.storybook/tsconfig.json",
+            "compodoc": false,
+            "experimentalZoneless": true,
+            "styles": ["projects/pane/styles/tokens.css", "projects/pane/styles/components.css"],
+            "port": 6006
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular:build-storybook",
+          "options": {
+            "configDir": "projects/pane/.storybook",
+            "tsConfig": "projects/pane/.storybook/tsconfig.json",
+            "compodoc": false,
+            "experimentalZoneless": true,
+            "styles": ["projects/pane/styles/tokens.css", "projects/pane/styles/components.css"],
+            "outputDir": "storybook-static"
+          }
+        }
+      }
+    }
+  }
+}

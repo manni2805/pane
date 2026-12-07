@@ -1,0 +1,26 @@
+# Token pipeline: tokens.json is the single source; tokens.css is generated and checked in CI.
+...@_style
+
+direction: right
+
+json: tokens.json\n(source, from the specification) {class: file}
+generator: pnpm tokens:build\ntools/tokens {class: focus}
+css: tokens.css\n(CSS variables, light / dark) {class: file}
+components_css: components.css\n(pn- classes) {class: file}
+components: Angular components {class: block}
+app: App (data-theme, data-accent, lang) {class: external}
+
+checks: CI {
+  class: group
+  drift: tokens:check\n(generated = committed) {class: block}
+  contrast: Contrast test\n(WCAG AA pairs) {class: block}
+}
+
+json -> generator: read {class: flow}
+generator -> css: write {class: flow}
+css -> components_css: var(--…) {class: flow}
+components_css -> components: classes {class: flow}
+components -> app: rendered {class: flow}
+app -> css: selects theme and accent {class: later}
+json -> checks.contrast {class: flow}
+css -> checks.drift {class: flow}
