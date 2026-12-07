@@ -37,6 +37,13 @@ describe('checkRelease', () => {
     ]);
   });
 
+  it.each(['v1.0.0-rc..1', 'v01.0.0', 'v1.0.0-', 'v1.0.0-01'])(
+    'rejects %s, which is not valid semver',
+    (tag) => {
+      expect(checkRelease(release({ tag }))).toEqual([`tag "${tag}" is not of the form vX.Y.Z`]);
+    },
+  );
+
   it('accepts a pre-release tag', () => {
     const version = '1.0.0-rc.1';
     expect(

@@ -22,7 +22,7 @@ Chosen option: "npm through trusted publishing", because it needs no stored toke
 
 - `.github/workflows/release.yml` runs when the owner publishes a GitHub release for a tag `vX.Y.Z` on `main`.
   - **Build and pack** checks that the tag is on `main` and that tag, versions, changelog and package metadata agree (`tools/verify-release.mjs`). It runs lint, tests and build, and keeps the packed tarball as the artifact `npm-package`.
-  - **Publish to npm** runs in the GitHub environment `npm`, which needs the owner's approval. Only this job gets `id-token: write`. It publishes exactly the tarball of the first job with `npm publish`. A pre-release goes to the dist-tag `next`.
+  - **Publish to npm** runs in the GitHub environment `npm`, which needs the owner's approval. Only this job gets `id-token: write`. It publishes exactly the tarball of the first job with `npm publish`. A version with a pre-release part (for example `1.0.0-rc.1`) goes to the dist-tag `next` and must be published as a GitHub pre-release; every other version goes to `latest`.
 - npm can only configure a trusted publisher in the settings of a package that exists. So **the first release, 0.1.0, is published by hand**: the owner downloads the `npm-package` artifact and runs `npm publish <tarball>` with two-factor authentication. The publish job stays off until the repository variable `NPM_TRUSTED_PUBLISHING` is `true`. After the first release the owner configures the trusted publisher on npm (workflow `release.yml`, environment `npm`), sets the variable, and disallows token publishing for the package.
 - Claude never publishes (`.claude/settings.json` denies `npm publish` and `pnpm publish`).
 

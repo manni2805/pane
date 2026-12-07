@@ -9,7 +9,8 @@ This guide is for the maintainer. It complements the `release-start` and `releas
    - **Required reviewers:** yourself.
    - **Deployment branches and tags:** selected tags, pattern `v*`.
    - No secrets.
-3. **Do not set the repository variable `NPM_TRUSTED_PUBLISHING` yet.** Until it is `true`, the workflow only builds and packs.
+3. **Tag ruleset:** go to **Settings → Rules → Rulesets → New tag ruleset**, target `v*`, restrict creations, updates and deletions to yourself. Only you can then create release tags, which the `npm` environment trusts.
+4. **Do not set the repository variable `NPM_TRUSTED_PUBLISHING` yet.** Until it is `true`, the workflow only builds and packs.
 
 ## Every release
 
@@ -49,7 +50,7 @@ npm can only set up trusted publishing for a package that already exists, so 0.1
 
 ## If something goes wrong
 
-- **Build and pack fails:** nothing is published. Fix the cause on `develop` and release a new patch version. A version number that npm has seen once cannot be used again.
+- **Build and pack fails:** nothing is published, but the tag and the GitHub release already exist on `main`. Fix the cause on `develop` and release the next patch version rather than moving the tag.
 - **A broken version is on npm:** do not unpublish. Publish a fixed patch version and deprecate the broken one:
 
   ```sh

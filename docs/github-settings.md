@@ -92,6 +92,7 @@ Needed by `.github/workflows/release.yml` ([ADR-0012](adr/0012-publish-to-npm.md
 
 | Setting | Value | Status |
 |---|---|---|
+| Tag ruleset `v*` | only the owner creates, updates or deletes release tags | open |
 | Environment `npm` | required reviewer: the owner; deployment tags `v*`; no secrets | open |
 | Variable `NPM_TRUSTED_PUBLISHING` | `true` only after 0.1.0 is on npm and the trusted publisher is configured | open (after 0.1.0) |
 | npm package settings | trusted publisher: `manni2805/pane`, workflow `release.yml`, environment `npm`; publishing access "Require two-factor authentication and disallow tokens" | open (after 0.1.0) |

@@ -7,7 +7,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPOSITORY_URL = 'git+https://github.com/manni2805/pane.git';
-const TAG = /^v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/;
+// Semantic Versioning 2.0.0: no leading zeros, dot-separated pre-release identifiers.
+const NUMBER = String.raw`(?:0|[1-9]\d*)`;
+const IDENTIFIER = String.raw`(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)`;
+const TAG = new RegExp(
+  String.raw`^v(${NUMBER}\.${NUMBER}\.${NUMBER}(?:-${IDENTIFIER}(?:\.${IDENTIFIER})*)?)$`,
+);
 
 /** Tag, both package versions and the changelog section must agree. */
 export function checkRelease({ tag, rootVersion, libVersion, changelog }) {
