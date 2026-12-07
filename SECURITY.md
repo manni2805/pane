@@ -21,7 +21,17 @@ Please include:
 - a description of the problem and its impact;
 - steps or a minimal example to reproduce it.
 
-You get a first answer within 14 days. Once the problem is confirmed, a fix is prepared in a private fork, released as a hotfix and published with a security advisory; reporters are credited unless they prefer not to be.
+## What happens next
+
+Pane is maintained by one person, so the timeline is a goal, not a guarantee:
+
+1. **First answer:** we aim to reply within 14 days: the report is received, a question, or why it is not a vulnerability.
+2. **Fix:** once the problem is confirmed, the fix is prepared in a temporary private fork of the security advisory, so it does not become public before the release.
+3. **Release:** the fix ships as a hotfix release, and the advisory is published, with a CVE if it warrants one. Reporters are credited unless they prefer not to be.
+
+Low-severity issues that do not affect the published package, for example in development-only dependencies, may be fixed in the open through a normal pull request.
+
+Please give us time to release a fix before you disclose the problem publicly.
 
 ## Scope
 

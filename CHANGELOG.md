@@ -58,6 +58,7 @@ The package version is independent of the version of the Pane specification it i
 - `PnIcon`: an unknown `name` now warns once per name in development mode; it still draws nothing.
 - `PnButton`: `icon` is typed `IconName | (string & {})` like `PnIcon.name`.
 - `PnButton`: while loading, the spinner is hidden from assistive technology, so the label stays the name of the button; `aria-busy` tells the state.
+- Security policy: the 14-day first answer is a goal, the steps after a report are listed, and low-severity issues outside the published package may be fixed in the open; a how-to guide describes handling a report with a security advisory and a temporary private fork.
 - Pane specification 3.17.4 (`PANE_SPEC_VERSION`): `components.css` and the component pages describe the disabled Segmented (3.17.2) and the disabled IconButton (3.17.3); the muted cents of `Amount` keep 4.5:1 (3.17.4).
 
 ### Fixed
