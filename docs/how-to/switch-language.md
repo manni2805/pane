@@ -19,6 +19,34 @@ export class SettingsPage {
 
 `PnI18n` exposes `lang()`, `locale()` (`de-DE` or `en-GB`) and `texts()` as signals.
 
+## Offer a language switch
+
+Show every language in its own spelling and set `lang` on its option, so that screen readers pronounce it correctly:
+
+```ts
+import { Component, inject } from '@angular/core';
+import { PnI18n, PnSegmented, type PnSegmentedOption } from '@manni2805/pane';
+
+@Component({
+  imports: [PnSegmented],
+  template: `<pn-segmented
+    label="Language"
+    [options]="languages"
+    [value]="i18n.lang()"
+    (valueChange)="i18n.setLang($event === 'en' ? 'en' : 'de')"
+  />`,
+})
+export class LanguageSwitch {
+  protected readonly i18n = inject(PnI18n);
+  protected readonly languages: PnSegmentedOption[] = [
+    { value: 'de', label: 'Deutsch', lang: 'de' },
+    { value: 'en', label: 'English', lang: 'en' },
+  ];
+}
+```
+
+The brand book wants the switch in the settings and before sign-in.
+
 ## Override single texts
 
 ```ts

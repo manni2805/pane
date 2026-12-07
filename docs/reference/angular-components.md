@@ -182,7 +182,7 @@ Selector: `pn-segmented`
 
 | Kind | Name | Type / note |
 |---|---|---|
-| Input | `options` (required) | `{ value: string; label: string }[]` |
+| Input | `options` (required) | `PnSegmentedOption[]`: `{ value: string; label: string; lang?: string }` (`lang` since 3.18.0) |
 | Model | `value` | `string` · `model<string>()` |
 | — | `defaultValue` | dropped: set the initial value via `model()` |
 | — | `onChange` | via the value’s `model()` (`valueChange` / `checkedChange`) |

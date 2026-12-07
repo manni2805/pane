@@ -8,6 +8,10 @@ The package version is independent of the version of the Pane specification it i
 
 ## [Unreleased]
 
+### Added
+
+- `PnSegmented`: an option can name its language (`lang`), which is set as the `lang` attribute of the option, e.g. “Deutsch” and “English” in a language switch.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added
