@@ -13,6 +13,7 @@ const IDENTIFIER = String.raw`(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)`;
 const TAG = new RegExp(
   String.raw`^v(${NUMBER}\.${NUMBER}\.${NUMBER}(?:-${IDENTIFIER}(?:\.${IDENTIFIER})*)?)$`,
 );
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Tag, both package versions and the changelog section must agree. */
 export function checkRelease({ tag, rootVersion, libVersion, changelog }) {
@@ -24,12 +25,12 @@ export function checkRelease({ tag, rootVersion, libVersion, changelog }) {
     problems.push(`package.json has version ${rootVersion}, the tag says ${version}`);
   if (libVersion !== version)
     problems.push(`projects/pane/package.json has version ${libVersion}, the tag says ${version}`);
-  const heading = new RegExp(
-    `^## \\[${version.replace(/\./g, '\\.')}\\] - \\d{4}-\\d{2}-\\d{2}$`,
-    'm',
-  );
-  if (!heading.test(changelog))
-    problems.push(`CHANGELOG.md has no section "## [${version}] - YYYY-MM-DD"`);
+  // Compared as text, not as a regexp built from the tag.
+  const prefix = `## [${version}] - `;
+  const hasSection = changelog
+    .split(/\r?\n/)
+    .some((line) => line.startsWith(prefix) && DATE.test(line.slice(prefix.length)));
+  if (!hasSection) problems.push(`CHANGELOG.md has no section "## [${version}] - YYYY-MM-DD"`);
   return problems;
 }
 

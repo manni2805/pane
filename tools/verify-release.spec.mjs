@@ -63,6 +63,22 @@ describe('checkRelease', () => {
     ]);
   });
 
+  it.each([
+    '## [0.1.0]',
+    '## [0.1.0] - 8.12.2026',
+    '## [0.1.0] - 2026-12-08 (draft)',
+    '## [0x1x0] - 2026-12-08',
+  ])('requires the exact heading with a date, not %s', (heading) => {
+    expect(checkRelease(release({ changelog: ['# Changelog', '', heading].join('\n') }))).toEqual([
+      'CHANGELOG.md has no section "## [0.1.0] - YYYY-MM-DD"',
+    ]);
+  });
+
+  it('accepts a changelog with Windows line endings', () => {
+    const crlf = changelog('0.1.0').split('\n').join('\r\n');
+    expect(checkRelease(release({ changelog: crlf }))).toEqual([]);
+  });
+
   it('requires a changelog section for the version', () => {
     expect(checkRelease(release({ changelog: changelog('0.0.9') }))).toEqual([
       'CHANGELOG.md has no section "## [0.1.0] - YYYY-MM-DD"',
