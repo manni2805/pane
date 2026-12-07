@@ -32,7 +32,7 @@ export const Overview: StoryObj<PnTextField> = {
 
 /**
  * Prefix and suffix: the currency sign sits in the amount field instead of an icon – before the amount in English
- * (“€12.50”), after it in German (“12,50 €”). A screen reader hears it once, after the label.
+ * (“€12.50”), after it in German (“12,50 €”). A screen reader hears it once, as the start of the description.
  */
 export const PrefixAndSuffix: StoryObj<PnTextField> = {
   render: () => ({
@@ -40,7 +40,7 @@ export const PrefixAndSuffix: StoryObj<PnTextField> = {
     template: `<div class="ov">
       <pn-text-field label="Amount (English)" prefix="€" value="12.50" inputmode="decimal" />
       <pn-text-field label="Amount (German)" suffix="€" value="12,50" inputmode="decimal" hint="Balance afterwards: 1.080,00 €" />
-      <pn-text-field label="Interest rate" suffix="%" value="2.5" inputmode="decimal" />
+      <pn-text-field label="Interest rate in %" suffix="%" value="2.5" inputmode="decimal" />
       <pn-text-field label="Target" prefix="€" placeholder="0.00" inputmode="decimal" error="Enter an amount." />
       <pn-text-field label="Locked amount" suffix="€" value="12,50" disabled />
     </div>`,

@@ -60,7 +60,7 @@ export class AmountField {
 }
 ```
 
-The value is the typed text without the sign. Screen readers hear the sign once, after the label.
+The value is the typed text without the sign. Screen readers hear the sign once, as the start of the field's description; put a unit that matters more than the currency into the label as well.
 
 ## Rules
 

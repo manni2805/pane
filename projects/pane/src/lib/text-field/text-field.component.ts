@@ -17,7 +17,6 @@ import { PnIcon } from '../icon/icon.component';
  * control. Renders the native `<input>`; the attributes it needs (`type`, `placeholder`, `autocomplete`,
  * `inputmode` …) are inputs with the native names. The value is always the text of the input.
  * Markup and classes as `TextField` of the reference (pn-field-label, pn-field, pn-field-hint). `prefix` and `suffix`
- * put a short text such as the currency sign into the field (pn-field-affix). `prefix` and `suffix`
  * put a short text such as the currency sign into the field (pn-field-affix).
  */
 @Component({
@@ -94,8 +93,8 @@ export class PnTextField extends PnTextControl {
   readonly max = input<number | string>();
   readonly step = input<number | string>();
   /**
-   * Short text before the value inside the field, e.g. `€` for an English amount (“€12.50”). Read out once, as part
-   * of the description; the value stays the text of the input.
+   * Short text before the value inside the field, e.g. `€` for an English amount (“€12.50”). Read out once, as the
+   * start of the description; the value stays the text of the input.
    */
   readonly prefix = input<string>();
   /** Short text after the value inside the field, e.g. `€` for a German amount (“12,50 €”). */
