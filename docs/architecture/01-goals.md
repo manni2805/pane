@@ -4,7 +4,7 @@ Pane is the shared design system of a collection of self-hostable, open-source e
 
 ## Requirements overview
 
-- Provide the Pane tokens, global styles, icons and the 62 components of the specification 3.17.4 as standalone Angular components with the `pn` prefix.
+- Provide the Pane tokens, global styles, icons and the 62 components of the specification 3.18.0 as standalone Angular components with the `pn` prefix.
 - Render the same markup and `pn-` classes as the reference implementation, so `components.css` applies unchanged.
 - Built-in texts and number/date formats in `de` and `en`, switchable at runtime.
 - Port the components in the order FinTrack needs them (`docs/reference/angular-components.md`).

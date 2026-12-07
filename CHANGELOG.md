@@ -14,6 +14,10 @@ The package version is independent of the version of the Pane specification it i
 - `PnSheetOffline` (`<p pnActions pnSheetOffline>`): the offline line of a sheet with `wifi-off` and the reason above the buttons (class `pn-sheet-offline`).
 - `PnTextField`: `prefix` and `suffix` put a short text such as the currency sign into the field (class `pn-field-affix`); screen readers hear it once, as part of the description.
 
+### Changed
+
+- The package implements the Pane specification 3.18.0 (`PANE_SPEC_VERSION`), which adds the three features above to the component docs and `components.css`.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added
