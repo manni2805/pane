@@ -8,6 +8,10 @@ The package version is independent of the version of the Pane specification it i
 
 ## [Unreleased]
 
+### Changed
+
+- The release guide explains how to check that a version is live on npm, the short delay before the registry serves a new package, and the `0.0.0-stage` placeholder npm creates on the first publish.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

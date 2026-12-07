@@ -43,10 +43,20 @@ npm can only set up trusted publishing for a package that already exists, so 0.1
    npm publish manni2805-pane-0.1.0.tgz --access public
    ```
 
-4. On npmjs.com, open the package settings:
+4. Check that the version is live:
+
+   ```sh
+   npm view @manni2805/pane name version dist-tags
+   ```
+
+   Expect `latest` to point to the new version. Two things can look wrong but are not:
+   - **For a few minutes after publishing**, the registry can still answer `E404`, while the npm page already lists the version without a date. Wait and run the command again.
+   - **`0.0.0-stage` with license "none"**: on the first publish of a new package, npm creates this placeholder for staged publishing. It contains no Pane code and cannot be removed. If **Staged Packages** on npmjs.com lists a version waiting for review, approve it with your second factor; if the list is empty, nothing is waiting.
+
+5. On npmjs.com, open the package settings:
    - **Trusted Publisher → GitHub Actions:** organization or user `manni2805`, repository `pane`, workflow `release.yml`, environment `npm`.
    - **Publishing access:** "Require two-factor authentication and disallow tokens".
-5. On GitHub, set the repository variable `NPM_TRUSTED_PUBLISHING` to `true` (**Settings → Secrets and variables → Actions → Variables**). From then on the workflow publishes every release after your approval.
+6. On GitHub, set the repository variable `NPM_TRUSTED_PUBLISHING` to `true` (**Settings → Secrets and variables → Actions → Variables**). From then on the workflow publishes every release after your approval.
 
 ## If something goes wrong
 
