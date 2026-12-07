@@ -14,7 +14,7 @@ Rules: CLAUDE.md rules 1, 3, 5 and `docs/policies/versioning-and-deprecation.md`
 3. **Bump.** Set `"version": "$ARGUMENTS"` in the root `package.json` and in `projects/pane/package.json` (no `pnpm version` tag creation).
 4. **Changelog.** Move the `Unreleased` entries into `## [$ARGUMENTS] - YYYY-MM-DD` (Keep a Changelog), leave an empty `Unreleased`, update the compare links at the bottom.
 5. **Major version?** Add `docs/migration/v<major>.md` and link it from the changelog.
-6. **Verify.** All checks green (see the `feature-pr` skill, step 1).
+6. **Verify.** All checks green (see the `feature-pr` skill, step 1), and `pnpm release:verify v$ARGUMENTS` reports the release as ready.
 7. **Commit.** `chore(release): prepare $ARGUMENTS` with a body listing the highlights (`prepare-commit` skill).
 8. **Approval and PR.** Show the owner the changelog section and the diff. After their OK: push and `gh pr create --base main --head release/$ARGUMENTS --title "chore(release): $ARGUMENTS"`.
 9. Continue with the `release-finish` skill after the PR is merged.

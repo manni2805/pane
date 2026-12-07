@@ -2,12 +2,12 @@
 
 In this tutorial you add Pane to an Angular 22 app and show a first button with an icon, in German and English.
 
-> Pane is in pre-release (`0.x`) and not yet published to npm. Until then, build it locally (`pnpm build`) and install `dist/pane` into your app. The components named here arrive step by step; see the [changelog](../../CHANGELOG.md).
+> Pane is in pre-release (`0.x`): the API can still change between minor versions. Pin the exact version and read the [changelog](../../CHANGELOG.md) before you update.
 
 ## 1. Install
 
 ```sh
-pnpm add @manni2805/pane
+pnpm add --save-exact @manni2805/pane
 ```
 
 Pane needs Angular 22 (`@angular/core`, `@angular/common`, `@angular/forms`).

@@ -22,4 +22,4 @@
 | Every commit, push, merge, tag and release approved by the owner (with recorded exceptions) | `CLAUDE.md` rule 3 |
 | Exact versions, updates via Dependabot | [ADR-0004](../adr/0004-pin-exact-versions.md) |
 | English in the repository | [ADR-0010](../adr/0010-english-in-the-repository.md) |
-| Published to npm only after moving to a GitHub organisation | Package name `@manni2805/pane` until then |
+| Published to npm as `@manni2805/pane`; a later move to an organisation renames the package as a breaking change | [ADR-0012](../adr/0012-publish-to-npm.md) |

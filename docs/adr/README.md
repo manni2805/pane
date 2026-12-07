@@ -15,6 +15,7 @@ Every decision that is not obvious from the code is recorded here as an ADR in t
 | [0009](0009-angular-library-builder.md) | Angular library builder instead of ng-packagr | accepted |
 | [0010](0010-english-in-the-repository.md) | English in the repository | accepted |
 | [0011](0011-storybook-and-playwright-visual-tests.md) | Storybook with webpack, visual and axe tests with our own Playwright suite | accepted |
+| [0012](0012-publish-to-npm.md) | Publish to npm through trusted publishing, the first release by hand | accepted |
 
 ## Writing a new ADR
 

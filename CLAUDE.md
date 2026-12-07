@@ -38,6 +38,7 @@ Development happens on Windows (PowerShell, nvm4w) and in CI on Linux. **Every s
 | `pnpm test`                                       | unit tests (library and tooling)                             |
 | `pnpm build`                                      | build the library into `dist/pane`                           |
 | `pnpm check:pinning`                              | fail on version ranges or unpinned actions/images/tools      |
+| `pnpm release:verify vX.Y.Z`                      | check tag, versions, changelog and package metadata          |
 | `pnpm tokens:build` / `pnpm tokens:check`         | generate `tokens.css` from `tokens.json` / fail on drift     |
 | `pnpm storybook` / `pnpm build-storybook`         | Storybook dev server / static build                          |
 | `pnpm test:visual` / `pnpm test:visual:update`    | axe + screenshot tests in the pinned Playwright Docker image |

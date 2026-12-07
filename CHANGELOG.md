@@ -51,6 +51,8 @@ The package version is independent of the version of the Pane specification it i
 - `PnMultiSelect`: field for several values with a checkbox panel, Reset, `summary` and form control support.
 - `PnAppShell`: frame of an app that shows one navigation as a Sidebar from 840 px and as a TabBar below.
 - `PnAppearanceSettings` and `PnPaletteSwitch`: accent colour and softer chart colours as settings, optionally stored.
+- Release to npm ([ADR-0012](docs/adr/0012-publish-to-npm.md)): the workflow `release.yml` checks, builds and packs every published GitHub release and publishes the tarball through trusted publishing after the owner's approval; `pnpm release:verify vX.Y.Z` checks tag, versions, changelog and package metadata; a how-to guide describes the release, including the first release by hand.
+- Package metadata for npm: public access, `exports` for `./styles/*` and `./fonts/*` (CSS imports such as `@manni2805/pane/styles/tokens.css`), CSS kept as a side effect, keywords, homepage and issue links, and a README with installation, styles and a first example.
 
 ### Changed
 
