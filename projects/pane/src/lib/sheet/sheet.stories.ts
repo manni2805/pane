@@ -66,6 +66,33 @@ export const Offline: Story = {
   }),
 };
 
+/**
+ * Presented with `open`, as an app shows it, without a click: on the phone anchored to the bottom edge with
+ * grabber, rounded top corners and the scrim over the page; from 840px a centred window with four rounded corners
+ * and without grabber. `autoFocus` is off so that the screenshot shows the sheet as after a tap, without a focus ring.
+ */
+export const Presented: Story = {
+  render: () => ({
+    styles: [
+      `.page { display: grid; gap: var(--space-3); max-width: var(--size-content-max); color: var(--ink); }
+       .page h1 { margin: 0 0 var(--space-2); }
+       .page p { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface); }`,
+    ],
+    template: `<div class="page">
+        <h1 class="t-large-title">Household</h1>
+        <p class="t-body">Groceries · €42.80</p>
+        <p class="t-body">Rent · €950.00</p>
+        <p class="t-body">Electricity · €64.00</p>
+        <p class="t-body">Internet · €39.99</p>
+      </div>
+      <pn-sheet title="Edit booking" open [autoFocus]="false">
+        <p class="t-body">Groceries on the household account, €42.80 on 7 December.</p>
+        <button pnActions pnButton size="lg" block>Save</button>
+        <button pnActions pnButton variant="plain" size="lg" block>Cancel</button>
+      </pn-sheet>`,
+  }),
+};
+
 @Component({
   selector: 'pn-story-sheet-content',
   imports: [PnButton],
