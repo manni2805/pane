@@ -8,6 +8,14 @@ The package version is independent of the version of the Pane specification it i
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-08
+
+The package is the same as 0.2.0, which never reached npm: its release workflow failed before anything was published. Upgrade from 0.1.0 directly to 0.2.1 and follow the migration notes of 0.2.0.
+
+### Fixed
+
+- Release workflow: `npm stage publish` gets the tarball as an explicit path (`./package/…`). npm read `package/…` as a GitHub `user/repo` shorthand and tried to clone it, so 0.2.0 was never staged. A test now checks the publish call.
+
 ## [0.2.0] - 2026-12-08
 
 ### Added
@@ -109,6 +117,7 @@ The package version is independent of the version of the Pane specification it i
 
 - Development dependencies: overrides in `pnpm-workspace.yaml` lift `webpack-dev-middleware` to 7.4.6 (GHSA-g84c-rxfj-3j2c), `minimatch` to 11.0.10 (GHSA-c859-jr93-m5j4, GHSA-3924-r96c-gp9w), `http-proxy-middleware` to 4.2.2 (GHSA-hvp5-3mrg-q5hg) and `terser` to 5.51.4 (GHSA-6jpm-p5cq-9q44); the lockfile lifts `cross-spawn` to 7.1.2 (Dependabot). The published package is not affected.
 
-[Unreleased]: https://github.com/manni2805/pane/compare/v0.2.0...develop
+[Unreleased]: https://github.com/manni2805/pane/compare/v0.2.1...develop
+[0.2.1]: https://github.com/manni2805/pane/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/manni2805/pane/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/manni2805/pane/releases/tag/v0.1.0

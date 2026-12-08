@@ -99,4 +99,4 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: |
           case "$TAG" in *-*) dist_tag=next ;; *) dist_tag=latest ;; esac
-          npm stage publish "package/$FILE" --access public --tag "$dist_tag" --provenance
+          npm stage publish "./package/$FILE" --access public --tag "$dist_tag" --provenance
