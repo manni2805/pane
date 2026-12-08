@@ -30,7 +30,6 @@ import { PnIcon } from '../icon/icon.component';
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PnCheckbox), multi: true },
   ],
-  host: { style: 'display: contents' },
   // The fallback of <ng-content> exists only while nothing is projected; that is how the component knows.
   // The `checked` attribute follows the value, because a reset button makes the browser go back to it.
   template: `<label class="pn-check" [class.pn-check-disabled]="isDisabled()">

@@ -15,14 +15,6 @@ import { PnIcon } from '../icon/icon.component';
   encapsulation: ViewEncapsulation.None,
   // `title` is an input; as an attribute it would also show the native tooltip.
   host: { class: 'pn-empty', '[attr.title]': 'null' },
-  // A component cannot ask whether a slot is filled, so an empty part is hidden instead of left out.
-  styles: `
-    .pn-empty > .pn-empty-icon:empty,
-    .pn-empty-text:empty,
-    .pn-empty-action:empty {
-      display: none;
-    }
-  `,
   template: `<span class="pn-empty-icon" aria-hidden="true">
       @if (icon()) {
         <pn-icon [name]="icon()!" [size]="28" />

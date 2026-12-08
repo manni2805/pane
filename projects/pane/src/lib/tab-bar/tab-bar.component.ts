@@ -45,36 +45,6 @@ export interface PnTabItem {
     '[class]': 'classes()',
     '[attr.aria-label]': 'label() || texts().mainNavigation',
   },
-  // Read out, not shown. The reference puts the counter into an aria-label, but then axe reports that the name
-  // lacks the visible “9+” (label-content-name-mismatch).
-  // The svg rules repeat `.pn-tab > svg` of components.css, which does not match through pn-icon: the icon under the
-  // finger is magnified.
-  styles: `
-    .pn-tab-sr {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-    .pn-tab > pn-icon > svg {
-      transition:
-        color var(--pn-dur-state),
-        scale 0.3s var(--pn-spring);
-    }
-    .pn-slide-drag .pn-tab.pn-slide-over > pn-icon > svg {
-      scale: 1.08;
-    }
-    [data-reduce-motion] .pn-tab.pn-slide-over > pn-icon > svg {
-      scale: none !important;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .pn-tab.pn-slide-over > pn-icon > svg {
-        scale: none !important;
-      }
-    }
-  `,
   // The counter is created anew for each number (@for tracks the text), so that it pops again.
   template: `<span class="pn-slide-thumb pn-tab-thumb" aria-hidden="true"></span>
     @for (it of tabs(); track it.value; let i = $index) {

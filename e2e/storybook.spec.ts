@@ -78,6 +78,8 @@ for (const story of stories) {
         await openStory(page, story.id, { theme, lang: 'en', width: 1440, accent: 'petrol' });
         const results = await new AxeBuilder({ page })
           .include('#storybook-root')
+          // Presented sheets, dialogs and menus move to the body; axe ignores a selector without a match.
+          .include('body > .pn-layer')
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
           .analyze();
         expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);

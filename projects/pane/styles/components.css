@@ -1210,7 +1210,8 @@ button.pn-row:active { background: var(--surface-2); }
 .pn-multi-row { padding: var(--space-2) 0; }
 .pn-multi-actions { display: flex; gap: var(--space-3); }
 .pn-multi-panel.pn-multi-up { top: auto; bottom: calc(100% + var(--space-2)); }
-/* 3.14.1: always reserve space for the scrollbar so the page does not jump sideways when a sheet/dialog opens (scroll lock) */
+/* 3.14.1: always reserve space for the scrollbar so the page does not jump sideways when a sheet/dialog opens (scroll lock).
+   3.18.0: while locked, the scroll lock sets `scrollbar-gutter: auto` and pads the body instead, so the scrim covers the gutter. */
 html { scrollbar-gutter: stable; }
 
 /* ---- 3.15.0 ---- */
@@ -1229,3 +1230,62 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
 .pn-sheet .pn-sheet-actions { position: sticky; bottom: calc(-1 * var(--space-6) - 1px); z-index: 1; margin: var(--space-6) calc(-1 * var(--space-5)) 0; padding: var(--space-3) var(--space-5) var(--space-6); }
 @container scroll-state(scrollable: bottom) { .pn-sheet .pn-sheet-actions { background: var(--glass-thick); -webkit-backdrop-filter: blur(var(--blur-thick)) saturate(var(--saturate-glass)); backdrop-filter: blur(var(--blur-thick)) saturate(var(--saturate-glass)); box-shadow: 0 -1px 0 var(--separator); } }
 @supports not (container-type: scroll-state) { .pn-sheet .pn-sheet-actions { background: var(--glass-thick); } }
+
+/* 3.18.0 Sheet: the offline line above the buttons (brand book, “Feedback and loading”) – wifi-off and the reason,
+   set like a field hint. It sits first in the actions, so it stays visible with the buttons while the sheet scrolls. */
+.pn-sheet-offline { display: flex; align-items: flex-start; gap: var(--space-1); margin: 0; font-size: calc(13px * var(--pn-text-scale)); line-height: calc(18px * var(--pn-text-scale)); color: var(--ink-muted); overflow-wrap: anywhere; hyphens: manual; }
+.pn-sheet-offline svg { width: 14px; height: 14px; flex: none; margin-top: calc((18px * var(--pn-text-scale) - 14px) / 2); }
+
+/* 3.18.0 TextField: a short text before or after the value inside the field, e.g. the currency sign of an amount
+   (“€12.50”, “12,50 €”). Same size as the value, ink-muted like secondary text; a tap on it focuses the input.
+   Only space-1 between the sign and the value, so that it reads as one amount; icons keep the space-2 of the field. */
+.pn-field-affix { flex: none; font-size: calc(16px * var(--pn-text-scale)); line-height: calc(22px * var(--pn-text-scale)); color: var(--ink-muted); white-space: nowrap; cursor: text; user-select: none; }
+.pn-field-affix + input { margin-inline-start: calc(var(--space-1) - var(--space-2)); }
+.pn-field input:has(+ .pn-field-affix) { margin-inline-end: calc(var(--space-1) - var(--space-2)); }
+
+/* ---------- Angular components: host elements and parts (until 0.1.x the components brought these rules themselves) ----------
+   Angular writes component `styles` into <style> elements and static style attributes with setAttribute, both at
+   runtime. A Content Security Policy with style-src 'self' and no nonce blocks both, so the rules live here instead.
+   They come last, as close as a stylesheet gets to where Angular used to add them. Hosts use :where(): every
+   class of the app beats them. A custom element is inline by default; where the reference renders a <div>, the host
+   takes its place and becomes a block ([hidden] keeps working). */
+pn-accordion:where(:not([hidden])), pn-calendar:where(:not([hidden])), pn-carousel:where(:not([hidden])), pn-date-field:where(:not([hidden])), pn-media-tile:where(:not([hidden])), pn-multi-select:where(:not([hidden])), pn-search-field:where(:not([hidden])), pn-select:where(:not([hidden])), pn-stat:where(:not([hidden])), pn-table:where(:not([hidden])), pn-text-area:where(:not([hidden])), pn-text-field:where(:not([hidden])), pn-timeline:where(:not([hidden])) { display: block; }
+:where(pn-appearance-settings:not([hidden]), pn-card:not([hidden]), pn-glass:not([hidden]), pn-list-row:not([hidden]), pn-list:not([hidden]), pn-palette-switch:not([hidden])), :where(pn-breadcrumb, pn-nav-bar, pn-tabs) { display: block; }
+/* As in React, only the native control or the <svg> inside counts in the layout */
+:where(pn-icon, pn-checkbox, pn-chip, pn-slider, pn-sparkline, pn-switch) { display: contents; }
+/* A component cannot ask whether a slot is filled, so an empty part stays in the DOM (React leaves it out) and is
+   hidden instead. The boxes contain nothing but comments then. */
+.pn-actionbar-info:not(:has(> :not(:empty))) { display: none; }
+.pn-banner-title:empty, .pn-banner-text:empty { display: none; }
+.pn-empty > .pn-empty-icon:empty, .pn-empty-text:empty, .pn-empty-action:empty { display: none; }
+.pn-row-icon:empty, .pn-row-text > .pn-row-sub:empty, .pn-row-value:empty { display: none; }
+.pn-row:has(> .pn-row-icon:not(:empty)) { --pn-inset: 58px; }
+.pn-list-head:empty, .pn-list-foot:empty { display: none; }
+pn-media-tile .pn-media-slot:empty, pn-media-tile .pn-media-cap > :empty, pn-media-tile .pn-media-cap:not(:has(> :not(:empty))) { display: none; }
+.pn-nav-sub:empty, .pn-nav-large > .pn-nav-trail:empty { display: none; }
+.pn-sidebar-head:empty, .pn-sidebar-foot:empty { display: none; }
+/* AppearanceSettings: the first row is no pn-list-row, its separator starts after the icon all the same */
+:where(pn-appearance-settings) .pn-accent-row { --pn-inset: 58px; }
+/* Chart legend (ul[pn-chart-legend]): below the plot, so the space is above it */
+.pn-chart-legend:where(ul[pn-chart-legend]) { margin: var(--space-3) 0 0; }
+/* FieldGroup: the slots for a projected error or hint take no part in the layout */
+.pn-fieldgroup-slot { display: contents; }
+/* Select and MultiSelect: the rules for `> svg:last-child` above do not match through pn-icon */
+.pn-field-select > pn-icon:last-child { pointer-events: none; }
+.pn-field-multi > pn-icon:last-child > svg { pointer-events: none; transition: transform 0.2s; }
+.pn-field-multi.pn-multi-open > pn-icon:last-child > svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .pn-field-multi > pn-icon:last-child > svg { transition: none; } }
+[data-reduce-motion] .pn-field-multi > pn-icon:last-child > svg { transition: none; }
+/* MultiSelect: the row class sits on pn-checkbox and not on the label; the ring of the focused button is the one of
+   the field; a disabled field fades like the others, which the rules above find by their native control */
+.pn-multi-row > .pn-check { padding: var(--space-2) 0; }
+.pn-multi-trigger:focus-visible { outline: none; }
+.pn-field-multi:has(.pn-multi-trigger:disabled) { opacity: var(--opacity-disabled); }
+.pn-field-multi:has(.pn-multi-trigger:disabled), .pn-multi-trigger:disabled { cursor: default; }
+/* TabBar: the counter is read out, not shown (an aria-label without the visible “9+” fails label-content-name-mismatch).
+   The svg rules repeat `.pn-tab > svg` above, which does not match through pn-icon: the icon under the finger grows. */
+.pn-tab-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pn-tab > pn-icon > svg { transition: color var(--pn-dur-state), scale 0.3s var(--pn-spring); }
+.pn-slide-drag .pn-tab.pn-slide-over > pn-icon > svg { scale: 1.08; }
+[data-reduce-motion] .pn-tab.pn-slide-over > pn-icon > svg { scale: none !important; }
+@media (prefers-reduced-motion: reduce) { .pn-tab.pn-slide-over > pn-icon > svg { scale: none !important; } }

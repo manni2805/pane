@@ -24,8 +24,6 @@ import { PnFieldHint } from '../field/field-hint.component';
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PnTextArea), multi: true },
   ],
-  // The reference wraps the field in a <div>; the host takes its place. [hidden] keeps working.
-  styles: 'pn-text-area:where(:not([hidden])) { display: block; }',
   template: `@if (label()) {
       <label class="pn-field-label" [attr.for]="controlId()">{{ label() }}</label>
     }

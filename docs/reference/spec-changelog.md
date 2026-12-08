@@ -8,6 +8,19 @@ Pane has a version number following the pattern major.minor.patch. In code it is
 
 Every app notes which version it is on and upgrades deliberately. Every change to the system gets an entry here, newest first.
 
+## 3.18.0 – 7 December 2026
+
+New: three things the brand book already asked for but no component offered, found while comparing the FinTrack specification with the Angular library. Existing tokens, classes and properties keep working.
+
+**Added**
+- `Sheet`: the offline line above the buttons is an element of the class `pn-sheet-offline` (`wifi-off` at 14px and the reason, set like a field hint in `ink-muted`), first in the actions; the disabled primary action points at it with `aria-describedby`. In Angular `PnSheetOffline`.
+- `Segmented`: an option can name its language (`lang`); the option carries it as its `lang` attribute, for the language switch (“Deutsch”, “English”) of the brand book.
+- `TextField`: `prefix` and `suffix`, a short text inside the field before or after the value (`pn-field-affix`, same size as the value, `ink-muted`, `space-1` from the value), e.g. the currency sign of an amount field. Screen readers hear it once, as part of the description.
+- `Pane.version` is `3.18.0`.
+
+**Fixed**
+- `Sheet`, `Dialog`: on desktop browsers with classic scrollbars a strip as wide as the scrollbar stayed undimmed at the right edge of a presented overlay. The gutter that `scrollbar-gutter: stable` (3.14.1) reserves cannot be painted by a fixed scrim. While the page is locked, the gutter goes to the overlay (`scrollbar-gutter: auto` on `<html>`) and the body is padded by its width, so the page still does not move.
+
 ## 3.17.4 – 3 December 2026
 
 Fixes found while porting the remaining components to Angular.

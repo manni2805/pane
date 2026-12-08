@@ -22,8 +22,6 @@ import { glassClass, type PnMaterial } from '../util/glass';
     '[class]': 'classes()',
     '[style.border-radius]': 'radius() ? "var(--radius-" + radius() + ")" : null',
   },
-  // The reference renders a div; :where() keeps the rule weaker than every class of the app.
-  styles: ':where(pn-glass:not([hidden])) { display: block; }',
   template: `<ng-content />`,
 })
 export class PnGlass {

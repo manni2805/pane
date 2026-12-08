@@ -80,7 +80,8 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/pane/tsconfig.spec.json"
+            "tsConfig": "projects/pane/tsconfig.spec.json",
+            "setupFiles": ["projects/pane/test-setup.ts"]
           }
         },
         "storybook": {

@@ -17,6 +17,8 @@ import { PnSlidePick } from '../slide/slide-pick.directive';
 export interface PnSegmentedOption {
   value: string;
   label: string;
+  /** Language of the label, e.g. `de` for “Deutsch” in a language switch; set as `lang` on the option. */
+  lang?: string;
 }
 
 /**
@@ -54,6 +56,7 @@ export interface PnSegmentedOption {
         data-pn-slide
         [class.pn-slide-over]="slide.over() === i"
         [attr.aria-checked]="o.value === value()"
+        [attr.lang]="o.lang || null"
         [attr.tabindex]="o.value === focusable() ? 0 : -1"
         [disabled]="isDisabled()"
         (click)="pick(o.value)"

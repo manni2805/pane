@@ -51,7 +51,7 @@ describe('PnSwitch', () => {
   it('keeps its host out of the layout, so that the switch is the flex item of a row', () => {
     const { button } = setup(ModelHost);
     expect(button.parentElement?.tagName).toBe('PN-SWITCH');
-    expect(button.parentElement?.style.display).toBe('contents');
+    expect(getComputedStyle(button.parentElement!).display).toBe('contents');
   });
 
   it('is off by default and takes disabled as a plain attribute', () => {

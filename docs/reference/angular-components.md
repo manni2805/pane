@@ -5,6 +5,7 @@ As of 30 Nov 2026 · based on Pane 3.17.0, `components/index.d.ts` (React). Gene
 ## Rules for the port
 
 - Every component is a standalone component with the prefix `pn-` (e.g. `<pn-list-row>`), `ChangeDetectionStrategy.OnPush`, `ViewEncapsulation.None`: the look comes unchanged from `bundle.css` (classes `pn-…`), so that the React prototype and Angular look the same.
+- No component brings CSS of its own: no `styles` or `styleUrl`, no static `style` attribute in the template and no static `style` on the host, because Angular writes them into the page at runtime and a Content Security Policy with `style-src 'self'` blocks that. Rules the port needs (host elements as blocks, hidden empty slots, icons inside `pn-icon`) go into the last section of `components.css` ([ADR 0013](../adr/0013-no-runtime-component-styles.md)); dynamic values use `[style.…]` bindings.
 - Props become signal inputs (`input()`, `input.required()`); booleans with `booleanAttribute`, numbers with `numberAttribute`.
 - A controlled value with `onChange` (value/checked/open …) becomes `model()`, so that `[(value)]` works. `defaultValue`/`defaultChecked` are dropped.
 - Other `onX` callbacks become `output()`; `onClick` is dropped where the element is a native `<button>`.
@@ -106,6 +107,7 @@ Selector: `pn-sheet`
 | Input | `autoFocus` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Content | `<ng-content>` | main content |
 | Slot | `[pnActions]` | `<ng-content select="[pnActions]">` |
+| Component | `PnSheetOffline` | `p[pnSheetOffline]`, `div[pnSheetOffline]`: the offline line (3.18.0), first in `[pnActions]` or in a `pn-sheet-actions` element |
 
 ### Banner · used 28× in FinTrack
 
@@ -148,6 +150,8 @@ Selector: `pn-text-field (wraps <input>)` · extends `React.InputHTMLAttributes<
 | Input | `hint` | `string` |
 | Input | `error` | `string` |
 | Input | `icon` | `IconName`; custom SVG via `<ng-content select="[pnIcon]">` |
+| Input | `prefix` | `string`; short text before the value, e.g. `€` (3.18.0) |
+| Input | `suffix` | `string`; short text after the value, e.g. `€` (3.18.0) |
 
 ### Select · used 16× in FinTrack
 
@@ -182,7 +186,7 @@ Selector: `pn-segmented`
 
 | Kind | Name | Type / note |
 |---|---|---|
-| Input | `options` (required) | `{ value: string; label: string }[]` |
+| Input | `options` (required) | `PnSegmentedOption[]`: `{ value: string; label: string; lang?: string }` (`lang` since 3.18.0) |
 | Model | `value` | `string` · `model<string>()` |
 | — | `defaultValue` | dropped: set the initial value via `model()` |
 | — | `onChange` | via the value’s `model()` (`valueChange` / `checkedChange`) |

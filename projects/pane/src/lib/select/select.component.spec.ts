@@ -76,6 +76,8 @@ describe('PnSelect', () => {
       const paths = Array.from(box.querySelectorAll('path')).map((p) => p.getAttribute('d'));
       expect(paths).toEqual([PN_ICON_PATHS['chevron-down']]);
       expect(box.lastElementChild?.querySelector('svg')?.getAttribute('width')).toBe('18');
+      // A click on the chevron reaches the select (components.css; pointer-events is inherited by the svg)
+      expect(getComputedStyle(box.lastElementChild!).pointerEvents).toBe('none');
       expect(document.querySelectorAll('#country')).toHaveLength(1);
     });
 

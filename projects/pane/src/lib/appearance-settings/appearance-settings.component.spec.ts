@@ -111,7 +111,7 @@ describe('PnAppearanceSettings', () => {
     const rows = Array.from(el.querySelectorAll('.pn-list-body > .pn-row-item[role=listitem]'));
     expect(rows).toHaveLength(2);
     const row = rows[0]!.querySelector<HTMLElement>(':scope > .pn-row.pn-accent-row')!;
-    expect(row.style.getPropertyValue('--pn-inset')).toBe('58px');
+    expect(getComputedStyle(row).getPropertyValue('--pn-inset')).toBe('58px');
     expect(row.querySelector('.pn-row-icon path')?.getAttribute('d')).toBe(PN_ICON_PATHS.settings);
     const title = row.querySelector('.pn-row-title')!;
     expect(title.textContent).toBe('Accent colour');

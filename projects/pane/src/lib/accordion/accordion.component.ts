@@ -29,8 +29,6 @@ let instances = 0;
   imports: [NgTemplateOutlet, PnIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  // The reference is a <div>; a custom element is inline by default.
-  styles: 'pn-accordion:where(:not([hidden])) { display: block; }',
   host: { class: 'pn-acc' },
   template: `@for (item of items(); track $index; let i = $index) {
     <div class="pn-acc-item" [class.pn-acc-open]="isOpen(i)">

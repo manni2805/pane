@@ -11,11 +11,11 @@ const OPTIONS: PnSegmentedOption[] = [
 
 @Component({
   imports: [PnSegmented],
-  template: `<pn-segmented [options]="options" [(value)]="value" [label]="label()" />
+  template: `<pn-segmented [options]="options()" [(value)]="value" [label]="label()" />
     <button type="button" class="outside">Outside</button>`,
 })
 class ModelHost {
-  readonly options = OPTIONS;
+  readonly options = signal<PnSegmentedOption[]>(OPTIONS);
   readonly value = signal<string | undefined>('month');
   readonly label = signal<string | undefined>('Period');
 }
@@ -85,6 +85,19 @@ describe('PnSegmented', () => {
         'false',
         'false',
       ]);
+    });
+
+    it('sets lang on an option that names its language, e.g. in a language switch', async () => {
+      const { items, host, fixture } = setup(ModelHost);
+      expect(items().some((b) => b.hasAttribute('lang'))).toBe(false);
+      host.options.set([
+        { value: 'de', label: 'Deutsch', lang: 'de' },
+        { value: 'en', label: 'English', lang: 'en' },
+        { value: 'system', label: 'System' },
+      ]);
+      await fixture.whenStable();
+      expect(items().map((b) => b.getAttribute('lang'))).toEqual(['de', 'en', null]);
+      expect(items()[0]?.querySelector('.pn-seg-label')?.hasAttribute('lang')).toBe(false);
     });
 
     it('has no aria-label without a label', async () => {

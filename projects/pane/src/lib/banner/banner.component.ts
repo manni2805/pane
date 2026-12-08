@@ -57,13 +57,6 @@ const RETURN_MS = 120;
     // `title` is an input; as an attribute it would also show the native tooltip.
     '[attr.title]': 'null',
   },
-  // A component cannot ask whether a slot is filled, so an empty part is hidden instead of left out.
-  styles: `
-    .pn-banner-title:empty,
-    .pn-banner-text:empty {
-      display: none;
-    }
-  `,
   template: `<span class="pn-banner-icon"><pn-icon [name]="icon()" [size]="20" /></span>
     <div class="pn-banner-body">
       <div class="pn-banner-title">{{ title() }}<ng-content select="[pnTitle]" /></div>

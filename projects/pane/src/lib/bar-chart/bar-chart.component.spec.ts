@@ -359,8 +359,14 @@ describe('PnBarChart', () => {
     await fixture.whenStable();
     const legend = root.querySelector('ul.pn-chart-legend')!;
     expect(plot.compareDocumentPosition(legend)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-    // components.css puts the distance below the legend, here it has to be above
-    expect(legend.getAttribute('style')).toContain('margin: var(--space-3) 0');
+    // The legend of the reference sits above the plot, with the space below it; here it has to be above. jsdom
+    // computes no var() inside margin, so the test looks for the last rule that sets it (both weigh one class).
+    const margins = Array.from(document.styleSheets)
+      .flatMap((sheet) => Array.from(sheet.cssRules))
+      .filter((r): r is CSSStyleRule => r instanceof CSSStyleRule && legend.matches(r.selectorText))
+      .map((r) => /(?:^|[{;\s])margin:\s*([^;}]+)/.exec(r.cssText)?.[1]?.trim())
+      .filter(Boolean);
+    expect(margins.at(-1)).toBe('var(--space-3) 0 0');
     expect(texts('.pn-chart-legend-name')).toEqual(['Rent', 'Food']);
     expect(
       Array.from(legend.querySelectorAll('.pn-chart-swatch'), (s) => [

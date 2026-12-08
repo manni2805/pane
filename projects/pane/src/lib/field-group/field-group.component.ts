@@ -53,11 +53,11 @@ function filled(slot: HTMLElement): boolean {
         <pn-icon name="alert" [size]="14" />
       }
       <span [style.display]="hasError() ? 'contents' : 'none'"
-        ><span #errorSlot style="display: contents"><ng-content select="[pnError]" /></span
+        ><span #errorSlot class="pn-fieldgroup-slot"><ng-content select="[pnError]" /></span
         >{{ errorFilled() ? '' : error() }}</span
       >
       <span [style.display]="hasError() ? 'none' : 'contents'"
-        ><span #hintSlot style="display: contents"><ng-content select="[pnHint]" /></span
+        ><span #hintSlot class="pn-fieldgroup-slot"><ng-content select="[pnHint]" /></span
         >{{ hintFilled() ? '' : hint() }}</span
       >
     </div>`,

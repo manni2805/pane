@@ -9,3 +9,4 @@ All decisions are recorded as ADRs in [`docs/adr/`](../adr/README.md). The most 
 - [ADR-0009](../adr/0009-angular-library-builder.md) – `@angular/build:library` instead of ng-packagr
 - [ADR-0011](../adr/0011-storybook-and-playwright-visual-tests.md) – Storybook (webpack) and our own Playwright suite for axe and screenshots
 - [ADR-0012](../adr/0012-publish-to-npm.md) – publish to npm through trusted publishing, the first release by hand
+- [ADR-0013](../adr/0013-no-runtime-component-styles.md) – component CSS lives in `components.css`; no styles at runtime, so Pane works with `style-src 'self'`

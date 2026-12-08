@@ -147,6 +147,9 @@ describe('PnFieldGroup', () => {
     const { fixture, group, referenced, host } = await setup(SlotHost);
     expect(referenced('aria-labelledby')).toBe('Type');
     expect(referenced('aria-describedby')).toBe('Rich hint');
+    // The spans around the slots take no part in the layout of the hint line
+    const slots = Array.from(group.querySelectorAll<HTMLElement>('.pn-field-hint > span > span'));
+    expect(slots.map((s) => getComputedStyle(s).display)).toEqual(['contents', 'contents']);
     host.failed.set(true);
     await fixture.whenStable();
     expect(referenced('aria-describedby')).toBe('Choose a type.');

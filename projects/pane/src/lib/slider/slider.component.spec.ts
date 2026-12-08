@@ -71,7 +71,7 @@ describe('PnSlider', () => {
     expect(range.getAttribute('aria-label')).toBe('Volume');
     expect(range.hasAttribute('aria-valuetext')).toBe(false);
     expect(range.hasAttribute('step')).toBe(false);
-    expect(range.parentElement?.style.display).toBe('contents');
+    expect(getComputedStyle(range.parentElement!).display).toBe('contents');
   });
 
   it('goes from 0 to 100 and starts at min by default', async () => {

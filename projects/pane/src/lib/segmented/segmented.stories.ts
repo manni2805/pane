@@ -81,3 +81,20 @@ export const Overview: Story = {
     </div>`,
   }),
 };
+
+/**
+ * Language switch (brand book, “Language”): every language in its own spelling, with `lang` on its option, so that
+ * a screen reader pronounces “Deutsch” in German also in an English app.
+ */
+export const LanguageSwitch: Story = {
+  render: () => ({
+    props: {
+      languages: [
+        { value: 'de', label: 'Deutsch', lang: 'de' },
+        { value: 'en', label: 'English', lang: 'en' },
+      ] satisfies PnSegmentedOption[],
+    },
+    styles: [`.ov { max-width: 420px; }`],
+    template: `<div class="ov"><pn-segmented [options]="languages" value="de" label="Language" /></div>`,
+  }),
+};
