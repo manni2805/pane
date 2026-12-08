@@ -35,6 +35,33 @@ readonly type = new FormControl('expense');
 
 `disable()` on the control disables the Pane component.
 
+## Amount fields with a currency sign
+
+The currency sign sits in the field, not in an icon: before the amount in English, after it in German. Follow the language of the app with `PnI18n`:
+
+```ts
+import { Component, computed, inject, signal } from '@angular/core';
+import { PnI18n, PnTextField } from '@manni2805/pane';
+
+@Component({
+  imports: [PnTextField],
+  template: `<pn-text-field
+    label="Amount"
+    inputmode="decimal"
+    [prefix]="en() ? '€' : undefined"
+    [suffix]="en() ? undefined : '€'"
+    [(value)]="amount"
+  />`,
+})
+export class AmountField {
+  private readonly i18n = inject(PnI18n);
+  protected readonly en = computed(() => this.i18n.lang() === 'en');
+  readonly amount = signal('');
+}
+```
+
+The value is the typed text without the sign. Screen readers hear the sign once, as the start of the field's description; put a unit that matters more than the currency into the label as well.
+
 ## Rules
 
 - Every control needs a visible label or a `label` input (it becomes the accessible name).

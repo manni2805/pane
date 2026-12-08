@@ -8,7 +8,7 @@ Pane is the design system of a collection of self-hostable, open-source everyday
 - built-in texts in German and English;
 - accessible standalone components, from buttons, fields and dialogs to charts, tables and an app shell.
 
-> **Status:** pre-release (`0.x`). The API can still change between minor versions: pin the exact version and read the [changelog](https://github.com/manni2805/pane/blob/main/CHANGELOG.md) before you update. The package implements the Pane specification 3.17.4 (`PANE_SPEC_VERSION`).
+> **Status:** pre-release (`0.x`). The API can still change between minor versions: pin the exact version and read the [changelog](https://github.com/manni2805/pane/blob/main/CHANGELOG.md) before you update. The package implements the Pane specification 3.18.0 (`PANE_SPEC_VERSION`).
 
 ## Requirements
 

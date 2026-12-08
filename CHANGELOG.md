@@ -8,6 +8,20 @@ The package version is independent of the version of the Pane specification it i
 
 ## [Unreleased]
 
+### Added
+
+- `PnSegmented`: an option can name its language (`lang`), which is set as the `lang` attribute of the option, e.g. “Deutsch” and “English” in a language switch.
+- `PnSheetOffline` (`<p pnActions pnSheetOffline>`): the offline line of a sheet with `wifi-off` and the reason above the buttons (class `pn-sheet-offline`).
+- `PnTextField`: `prefix` and `suffix` put a short text such as the currency sign into the field (class `pn-field-affix`); screen readers hear it once, as part of the description.
+
+### Fixed
+
+- `PnSheetComponent`, `PnDialogComponent`: a presented overlay covers the whole width also with classic scrollbars; the scroll lock hands the reserved scrollbar gutter to the scrim and pads the body by its width, so the page does not move.
+
+### Changed
+
+- The package implements the Pane specification 3.18.0 (`PANE_SPEC_VERSION`), which adds the three features above to the component docs and `components.css`.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

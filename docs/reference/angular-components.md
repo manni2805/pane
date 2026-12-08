@@ -106,6 +106,7 @@ Selector: `pn-sheet`
 | Input | `autoFocus` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Content | `<ng-content>` | main content |
 | Slot | `[pnActions]` | `<ng-content select="[pnActions]">` |
+| Component | `PnSheetOffline` | `p[pnSheetOffline]`, `div[pnSheetOffline]`: the offline line (3.18.0), first in `[pnActions]` or in a `pn-sheet-actions` element |
 
 ### Banner · used 28× in FinTrack
 
@@ -148,6 +149,8 @@ Selector: `pn-text-field (wraps <input>)` · extends `React.InputHTMLAttributes<
 | Input | `hint` | `string` |
 | Input | `error` | `string` |
 | Input | `icon` | `IconName`; custom SVG via `<ng-content select="[pnIcon]">` |
+| Input | `prefix` | `string`; short text before the value, e.g. `€` (3.18.0) |
+| Input | `suffix` | `string`; short text after the value, e.g. `€` (3.18.0) |
 
 ### Select · used 16× in FinTrack
 
@@ -182,7 +185,7 @@ Selector: `pn-segmented`
 
 | Kind | Name | Type / note |
 |---|---|---|
-| Input | `options` (required) | `{ value: string; label: string }[]` |
+| Input | `options` (required) | `PnSegmentedOption[]`: `{ value: string; label: string; lang?: string }` (`lang` since 3.18.0) |
 | Model | `value` | `string` · `model<string>()` |
 | — | `defaultValue` | dropped: set the initial value via `model()` |
 | — | `onChange` | via the value’s `model()` (`valueChange` / `checkedChange`) |

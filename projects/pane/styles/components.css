@@ -1210,7 +1210,8 @@ button.pn-row:active { background: var(--surface-2); }
 .pn-multi-row { padding: var(--space-2) 0; }
 .pn-multi-actions { display: flex; gap: var(--space-3); }
 .pn-multi-panel.pn-multi-up { top: auto; bottom: calc(100% + var(--space-2)); }
-/* 3.14.1: always reserve space for the scrollbar so the page does not jump sideways when a sheet/dialog opens (scroll lock) */
+/* 3.14.1: always reserve space for the scrollbar so the page does not jump sideways when a sheet/dialog opens (scroll lock).
+   3.18.0: while locked, the scroll lock sets `scrollbar-gutter: auto` and pads the body instead, so the scrim covers the gutter. */
 html { scrollbar-gutter: stable; }
 
 /* ---- 3.15.0 ---- */
@@ -1229,3 +1230,15 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
 .pn-sheet .pn-sheet-actions { position: sticky; bottom: calc(-1 * var(--space-6) - 1px); z-index: 1; margin: var(--space-6) calc(-1 * var(--space-5)) 0; padding: var(--space-3) var(--space-5) var(--space-6); }
 @container scroll-state(scrollable: bottom) { .pn-sheet .pn-sheet-actions { background: var(--glass-thick); -webkit-backdrop-filter: blur(var(--blur-thick)) saturate(var(--saturate-glass)); backdrop-filter: blur(var(--blur-thick)) saturate(var(--saturate-glass)); box-shadow: 0 -1px 0 var(--separator); } }
 @supports not (container-type: scroll-state) { .pn-sheet .pn-sheet-actions { background: var(--glass-thick); } }
+
+/* 3.18.0 Sheet: the offline line above the buttons (brand book, “Feedback and loading”) – wifi-off and the reason,
+   set like a field hint. It sits first in the actions, so it stays visible with the buttons while the sheet scrolls. */
+.pn-sheet-offline { display: flex; align-items: flex-start; gap: var(--space-1); margin: 0; font-size: calc(13px * var(--pn-text-scale)); line-height: calc(18px * var(--pn-text-scale)); color: var(--ink-muted); overflow-wrap: anywhere; hyphens: manual; }
+.pn-sheet-offline svg { width: 14px; height: 14px; flex: none; margin-top: calc((18px * var(--pn-text-scale) - 14px) / 2); }
+
+/* 3.18.0 TextField: a short text before or after the value inside the field, e.g. the currency sign of an amount
+   (“€12.50”, “12,50 €”). Same size as the value, ink-muted like secondary text; a tap on it focuses the input.
+   Only space-1 between the sign and the value, so that it reads as one amount; icons keep the space-2 of the field. */
+.pn-field-affix { flex: none; font-size: calc(16px * var(--pn-text-scale)); line-height: calc(22px * var(--pn-text-scale)); color: var(--ink-muted); white-space: nowrap; cursor: text; user-select: none; }
+.pn-field-affix + input { margin-inline-start: calc(var(--space-1) - var(--space-2)); }
+.pn-field input:has(+ .pn-field-affix) { margin-inline-end: calc(var(--space-1) - var(--space-2)); }

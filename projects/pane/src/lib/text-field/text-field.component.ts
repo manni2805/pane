@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ViewEncapsulation,
+  computed,
   forwardRef,
   input,
 } from '@angular/core';
@@ -15,7 +16,8 @@ import { PnIcon } from '../icon/icon.component';
  * Pane `TextField`: `<pn-text-field label="Name" hint="As on the card" [(value)]="name" />` or with a form
  * control. Renders the native `<input>`; the attributes it needs (`type`, `placeholder`, `autocomplete`,
  * `inputmode` …) are inputs with the native names. The value is always the text of the input.
- * Markup and classes as `TextField` of the reference (pn-field-label, pn-field, pn-field-hint).
+ * Markup and classes as `TextField` of the reference (pn-field-label, pn-field, pn-field-hint). `prefix` and `suffix`
+ * put a short text such as the currency sign into the field (pn-field-affix).
  */
 @Component({
   selector: 'pn-text-field',
@@ -37,6 +39,11 @@ import { PnIcon } from '../icon/icon.component';
           <pn-icon [name]="icon()!" [size]="18" />
         }
       </ng-content>
+      @if (prefix()) {
+        <span class="pn-field-affix" aria-hidden="true" [id]="prefixId()" (click)="focus()">{{
+          prefix()
+        }}</span>
+      }
       <input
         #control
         [attr.id]="controlId()"
@@ -57,10 +64,15 @@ import { PnIcon } from '../icon/icon.component';
         [disabled]="isDisabled()"
         [attr.aria-label]="ariaLabel() || null"
         [attr.aria-invalid]="error() ? 'true' : null"
-        [attr.aria-describedby]="error() || hint() ? hintId() : null"
+        [attr.aria-describedby]="describedBy()"
         (input)="typed()"
         (blur)="onTouched()"
       />
+      @if (suffix()) {
+        <span class="pn-field-affix" aria-hidden="true" [id]="suffixId()" (click)="focus()">{{
+          suffix()
+        }}</span>
+      }
     </div>
     @if (error() || hint()) {
       <div pnFieldHint [id]="hintId()" [hint]="hint()" [error]="error()"></div>
@@ -80,4 +92,25 @@ export class PnTextField extends PnTextControl {
   readonly min = input<number | string>();
   readonly max = input<number | string>();
   readonly step = input<number | string>();
+  /**
+   * Short text before the value inside the field, e.g. `€` for an English amount (“€12.50”). Read out once, as the
+   * start of the description; the value stays the text of the input.
+   */
+  readonly prefix = input<string>();
+  /** Short text after the value inside the field, e.g. `€` for a German amount (“12,50 €”). */
+  readonly suffix = input<string>();
+
+  protected readonly prefixId = computed(() => `${this.controlId()}-prefix`);
+  protected readonly suffixId = computed(() => `${this.controlId()}-suffix`);
+  /** The signs are hidden from reading in sequence and described instead, so they are announced exactly once. */
+  protected readonly describedBy = computed(
+    () =>
+      [
+        this.prefix() && this.prefixId(),
+        this.suffix() && this.suffixId(),
+        (this.error() || this.hint()) && this.hintId(),
+      ]
+        .filter(Boolean)
+        .join(' ') || null,
+  );
 }
