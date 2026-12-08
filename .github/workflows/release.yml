@@ -1,9 +1,10 @@
 name: Release
 
 # Runs when a GitHub release is published for a tag vX.Y.Z on main (release-finish skill).
-# The package job builds the tarball and keeps it as an artifact. The publish job puts that tarball on npm
-# through trusted publishing (OIDC, no stored token, with provenance). It runs only once the repository
-# variable NPM_TRUSTED_PUBLISHING is "true", and only after the owner approves the `npm` environment
+# The package job builds the tarball and keeps it as an artifact. The publish job stages that tarball on
+# npm through trusted publishing (OIDC, no stored token, with provenance). It runs only once the
+# repository variable NPM_TRUSTED_PUBLISHING is "true", and only after the owner approves the `npm`
+# environment. The staged version goes public only after the owner approves it on npmjs.com with 2FA
 # (docs/adr/0012-publish-to-npm.md).
 
 on:
@@ -90,10 +91,12 @@ jobs:
         with:
           name: npm-package
           path: package
-      - name: Publish (a version with a pre-release part goes to the dist-tag "next")
+      # Staged publishing: the trusted publisher on npm may only stage. The version becomes public only
+      # when the owner approves it on npmjs.com with 2FA, so a GitHub account alone cannot publish.
+      - name: Stage for publishing (a version with a pre-release part goes to the dist-tag "next")
         env:
           FILE: ${{ needs.package.outputs.file }}
           TAG: ${{ github.event.release.tag_name }}
         run: |
           case "$TAG" in *-*) dist_tag=next ;; *) dist_tag=latest ;; esac
-          npm publish "package/$FILE" --access public --tag "$dist_tag"
+          npm stage publish "package/$FILE" --access public --tag "$dist_tag" --provenance
