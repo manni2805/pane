@@ -18,6 +18,9 @@ New: three things the brand book already asked for but no component offered, fou
 - `TextField`: `prefix` and `suffix`, a short text inside the field before or after the value (`pn-field-affix`, same size as the value, `ink-muted`, `space-1` from the value), e.g. the currency sign of an amount field. Screen readers hear it once, as part of the description.
 - `Pane.version` is `3.18.0`.
 
+**Fixed**
+- `Sheet`, `Dialog`: on desktop browsers with classic scrollbars a strip as wide as the scrollbar stayed undimmed at the right edge of a presented overlay. The gutter that `scrollbar-gutter: stable` (3.14.1) reserves cannot be painted by a fixed scrim. While the page is locked, the gutter goes to the overlay (`scrollbar-gutter: auto` on `<html>`) and the body is padded by its width, so the page still does not move.
+
 ## 3.17.4 – 3 December 2026
 
 Fixes found while porting the remaining components to Angular.
