@@ -19,11 +19,12 @@ This guide is for the maintainer. It complements the `release-start` and `releas
 3. **Merge and tag:** after the merge, follow the `release-finish` skill. It tags `vX.Y.Z` on `main` and publishes the GitHub release.
 4. **Release workflow:** **Actions → Release**:
    - **Build and pack** checks the tag, runs the checks and keeps the tarball as the artifact `npm-package`.
-   - **Publish to npm** waits for your approval in the `npm` environment, then publishes. It runs only from the second release on; see below.
-5. **Verify:**
+   - **Publish to npm** waits for your approval in the `npm` environment, then stages the version on npm (`npm stage publish`). It runs only from the second release on; see below.
+5. **Approve on npm:** the staged version is not public yet. On npmjs.com, open the package → **Staged versions**, check the version and approve it with two-factor authentication (or run `npm stage list @manni2805/pane` and `npm stage approve <stage-id>` with 2FA).
+6. **Verify:**
    - `npm view @manni2805/pane version` shows the new version.
-   - The npm page shows the provenance statement (from 0.1.1 on).
-6. **Back-merge** `main` into `develop` (`release-finish` skill).
+   - The npm page shows the provenance statement (from 0.2.0 on).
+7. **Back-merge** `main` into `develop` (`release-finish` skill).
 
 ## The first release (0.1.0): publish by hand
 
@@ -44,7 +45,7 @@ npm can only set up trusted publishing for a package that already exists, so 0.1
    ```
 
 4. On npmjs.com, open the package settings:
-   - **Trusted Publisher → GitHub Actions:** organization or user `manni2805`, repository `pane`, workflow `release.yml`, environment `npm`.
+   - **Trusted Publisher → GitHub Actions:** organization or user `manni2805`, repository `pane`, workflow `release.yml`, environment `npm`. Under **Allowed actions** leave **Allow npm publish** and **Allow npm dist-tag** unchecked: the workflow may only stage, and every version needs your approval with 2FA on npm.
    - **Publishing access:** "Require two-factor authentication and disallow tokens".
 5. On GitHub, set the repository variable `NPM_TRUSTED_PUBLISHING` to `true` (**Settings → Secrets and variables → Actions → Variables**). From then on the workflow publishes every release after your approval.
 
