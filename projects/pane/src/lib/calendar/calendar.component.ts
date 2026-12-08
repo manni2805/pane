@@ -52,8 +52,6 @@ const SEEK_DAYS = 370;
   imports: [PnIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  // The reference is a <div>; a custom element is inline by default.
-  styles: 'pn-calendar:where(:not([hidden])) { display: block; }',
   host: { class: 'pn-cal', '(focusin)': 'today.set(now())' },
   template: `<div class="pn-cal-head">
       <div class="pn-cal-title" aria-live="polite" aria-atomic="true">{{ title() }}</div>

@@ -50,7 +50,7 @@ describe('PnChip', () => {
 
   it('keeps its host out of the layout, so that the chip is the item of the row', () => {
     const { button } = setup(ModelHost);
-    expect(button.parentElement?.style.display).toBe('contents');
+    expect(getComputedStyle(button.parentElement!).display).toBe('contents');
   });
 
   it('draws the icon before the label', () => {

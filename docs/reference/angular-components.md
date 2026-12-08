@@ -5,6 +5,7 @@ As of 30 Nov 2026 · based on Pane 3.17.0, `components/index.d.ts` (React). Gene
 ## Rules for the port
 
 - Every component is a standalone component with the prefix `pn-` (e.g. `<pn-list-row>`), `ChangeDetectionStrategy.OnPush`, `ViewEncapsulation.None`: the look comes unchanged from `bundle.css` (classes `pn-…`), so that the React prototype and Angular look the same.
+- No component brings CSS of its own: no `styles` or `styleUrl`, no static `style` attribute in the template and no static `style` on the host, because Angular writes them into the page at runtime and a Content Security Policy with `style-src 'self'` blocks that. Rules the port needs (host elements as blocks, hidden empty slots, icons inside `pn-icon`) go into the last section of `components.css` ([ADR 0013](../adr/0013-no-runtime-component-styles.md)); dynamic values use `[style.…]` bindings.
 - Props become signal inputs (`input()`, `input.required()`); booleans with `booleanAttribute`, numbers with `numberAttribute`.
 - A controlled value with `onChange` (value/checked/open …) becomes `model()`, so that `[(value)]` works. `defaultValue`/`defaultChecked` are dropped.
 - Other `onX` callbacks become `output()`; `onClick` is dropped where the element is a native `<button>`.

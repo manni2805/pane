@@ -60,42 +60,6 @@ const GAP = 16;
     '(click)': 'clicked($event)',
     '(focusout)': 'blurred($event)',
   },
-  // The svg rules repeat `.pn-field-multi > svg:last-child` of components.css, which does not match through pn-icon.
-  // The same goes for the row, whose class sits on pn-checkbox and not on the label. The ring of the focused button is
-  // the one of the field. A disabled field fades like the others, which components.css finds by their native control.
-  styles: `
-    pn-multi-select:where(:not([hidden])) {
-      display: block;
-    }
-    .pn-field-multi > pn-icon:last-child > svg {
-      pointer-events: none;
-      transition: transform 0.2s;
-    }
-    .pn-field-multi.pn-multi-open > pn-icon:last-child > svg {
-      transform: rotate(180deg);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .pn-field-multi > pn-icon:last-child > svg {
-        transition: none;
-      }
-    }
-    [data-reduce-motion] .pn-field-multi > pn-icon:last-child > svg {
-      transition: none;
-    }
-    .pn-multi-row > .pn-check {
-      padding: var(--space-2) 0;
-    }
-    .pn-multi-trigger:focus-visible {
-      outline: none;
-    }
-    .pn-field-multi:has(.pn-multi-trigger:disabled) {
-      opacity: var(--opacity-disabled);
-    }
-    .pn-field-multi:has(.pn-multi-trigger:disabled),
-    .pn-multi-trigger:disabled {
-      cursor: default;
-    }
-  `,
   template: `@if (label()) {
       <span class="pn-field-label" [id]="labelId()">{{ label() }}</span>
     }

@@ -114,6 +114,13 @@ Never skip the hooks (`--no-verify`); fix the finding instead.
 - `e2e/storybook.spec.ts` checks every story of `storybook-static/index.json`: axe (WCAG 2.2 AA) in light and dark, and screenshots in light/dark × `de`/`en` × 390/1440 px with the petrol accent plus the blue, violet and berry accents in light/`de`/390 px. The reference images are in `e2e/__screenshots__/`; a comparison fails when more than 100 pixels differ (less than the 0.1 % of the Storybook plan at every size), with a colour threshold of 0.05 per pixel, so that faint changes such as a disabled state count. Tag a story with `skip-visual` to leave it out.
 - Screenshots are only taken in the pinned image `mcr.microsoft.com/playwright` (Linux, same fonts as CI). Run `pnpm build-storybook`, then `pnpm test:visual` with Docker running. The container installs the locked dependencies into its own volumes (`pane-visual-node-modules`, `pane-visual-pnpm-store`), because the Windows `node_modules` do not work in Linux; the first run takes a few minutes. Without Docker, push the branch and take the actual screenshots from the `visual-report` artifact of the failing CI run.
 - A changed reference image is a visible change: say in the pull request why it changed.
+- `e2e/csp.spec.ts` opens every component story with the policy `style-src 'self'` (no `'unsafe-inline'`, no nonce) and fails on any violation caused by Pane. Storybook's own inline styles and the scaffolding CSS of the stories are told apart and allowed ([ADR-0013](adr/0013-no-runtime-component-styles.md)).
+
+## Component CSS
+
+- All CSS of the components is in `projects/pane/styles/components.css`. A rule that only the Angular port needs (a host that is a block, an empty slot that is hidden) goes into its last section, “Angular components: host elements and parts”, with `:where()` for host selectors.
+- A component must not declare `styles`, `styleUrl` or `styleUrls`, set a static `style` on its host or have a static `style` attribute in its template; `tools/component-styles.spec.mjs` fails otherwise. Bindings such as `[style.display]` are fine.
+- The unit tests load `components.css` into jsdom (`projects/pane/test-setup.ts`), so a spec can check a rule with `getComputedStyle`.
 
 ## Diagrams
 

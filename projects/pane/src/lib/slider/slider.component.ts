@@ -28,7 +28,6 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PnSlider), multi: true }],
-  host: { style: 'display: contents' },
   // The `value` attribute follows the value: a reset button makes the browser go back to it, and server-rendered
   // HTML shows the handle in the right place (the effect below runs only in the browser).
   template: `<input

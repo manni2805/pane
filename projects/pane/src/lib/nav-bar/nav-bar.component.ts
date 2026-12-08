@@ -36,16 +36,6 @@ import { glassClass, type PnMaterial } from '../util/glass';
     '[style.box-shadow]': 'large() ? "none" : null',
     '[attr.title]': 'null', // the input is not a native tooltip
   },
-  // A custom element is inline, and the parts below stay in the DOM without content (React leaves them out).
-  styles: `
-    :where(pn-nav-bar) {
-      display: block;
-    }
-    .pn-nav-sub:empty,
-    .pn-nav-large > .pn-nav-trail:empty {
-      display: none;
-    }
-  `,
   // Each slot exists once, in a template that is placed where the mode needs it. In the title row the bar
   // stays hidden around the leading slot: that is how a leading part that appears later is noticed.
   template: `<ng-template #text>{{ title() }}<ng-content select="[pnTitle]" /></ng-template>

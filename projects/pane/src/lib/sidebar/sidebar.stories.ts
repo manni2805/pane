@@ -57,7 +57,8 @@ export const Overview: Story = {
     styles: [
       `.ov { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-4); color: var(--ink); }
        .ov-tall { height: 560px; }
-       .ov-mark { color: var(--accent); }`,
+       .ov-mark { color: var(--accent); }
+       .ov-plain { height: auto; }`,
     ],
     template: `<div class="ov">
       <div class="ov-tall">
@@ -76,7 +77,7 @@ export const Overview: Story = {
           <span pnFooter>Household</span>
         </pn-sidebar>
       </div>
-      <pn-sidebar [items]="items" value="inbox" material="thick" label="Plain navigation" style="height: auto" />
+      <pn-sidebar [items]="items" value="inbox" material="thick" label="Plain navigation" class="ov-plain" />
     </div>`,
   }),
 };

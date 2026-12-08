@@ -56,8 +56,6 @@ export interface PnTableSort {
   imports: [NgTemplateOutlet, PnIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  // The reference is a <div>; a custom element is inline by default.
-  styles: 'pn-table:where(:not([hidden])) { display: block; }',
   host: {
     class: 'pn-table-wrap',
     '[attr.tabindex]': 'scrolls() ? 0 : null',

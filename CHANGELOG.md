@@ -17,10 +17,18 @@ The package version is independent of the version of the Pane specification it i
 ### Fixed
 
 - `PnSheetComponent`, `PnDialogComponent`: a presented overlay covers the whole width also with classic scrollbars; the scroll lock hands the reserved scrollbar gutter to the scrim and pads the body by its width, so the page does not move.
+- Pane works with a strict Content Security Policy (`style-src 'self'`, no `'unsafe-inline'`, no nonce). Before, the policy blocked the CSS that 27 components brought along and the static style attributes of seven hosts and three templates: cards and fields became inline, empty slots took room, and `pn-icon`, `pn-checkbox`, `pn-chip`, `pn-slider`, `pn-sparkline` and `pn-switch` became boxes in the layout. See [How to use Pane with a strict CSP](docs/how-to/use-with-a-strict-csp.md).
 
 ### Changed
 
 - The package implements the Pane specification 3.18.0 (`PANE_SPEC_VERSION`), which adds the three features above to the component docs and `components.css`.
+- **BREAKING:** components bring no CSS of their own any more ([ADR 0013](docs/adr/0013-no-runtime-component-styles.md)): no `styles` in the components, no static `style` attribute. Their rules (hosts as blocks, hidden empty slots, icons inside `pn-icon`, the TabBar counter for screen readers) are the new last section of `components.css`, after all other rules of the package as before, and with `:where()` for host elements. Nothing changes in `angular.json` if your app loads `tokens.css` and `components.css` of the package, as the installation asks; if you load a copy of `components.css`, replace it with the one of this version.
+  What breaks and how to migrate:
+  - `pn-icon`, `pn-checkbox`, `pn-chip`, `pn-slider`, `pn-sparkline`, `pn-switch` and `ul[pn-chart-legend]` no longer have an inline `style` attribute (`display: contents`, the top margin of the legend); neither has the accent row of `pn-appearance-settings` (`--pn-inset`) nor the Select chevron (`pointer-events: none`). Tests that read `element.style` get an empty string: assert `getComputedStyle(element)` instead, with `components.css` loaded.
+  - CSS of your app that sets `display` on these hosts used to lose against the inline style and now applies. Check such rules, e.g. `.toolbar > * { display: flex }`.
+  - The moved rules used to come after the global CSS of your app; now they come before it, so at equal specificity your rule wins. Raise the specificity of a Pane rule you relied on, or drop your rule.
+  - Component tests must load `components.css` (e.g. in a Vitest setup file), or accept that hosts are inline and empty slots take room without it.
+  - The rules no longer wait for a component to render, so they also apply to plain `pn-` markup; and in the collapsed sidebar rail, a second `pn-icon` (or switch, chip …) in the header or footer is now hidden like any other second element, as the rail rule of `components.css` intends.
 
 ## [0.1.0] - 2026-12-07
 

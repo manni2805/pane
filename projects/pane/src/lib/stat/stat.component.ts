@@ -35,8 +35,6 @@ export type PnStatDeltaTone = 'neutral' | 'success' | 'warning' | 'danger';
   imports: [NgTemplateOutlet, PnAmount, PnBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  // The reference is a <div>; a custom element is inline by default.
-  styles: 'pn-stat:where(:not([hidden])) { display: block; }',
   host: { class: 'pn-card pn-stat' },
   template: `<ng-template #valueSlot><ng-content select="[pnValue]" /></ng-template>
     <ng-template #deltaSlot><ng-content select="[pnDelta]" /></ng-template>
