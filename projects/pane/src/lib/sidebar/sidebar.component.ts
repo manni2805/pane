@@ -52,13 +52,6 @@ export interface PnNavSection {
     '[class]': 'classes()',
     '[attr.aria-label]': 'label() || texts().mainNavigation',
   },
-  // Header and footer stay in the DOM without content (React leaves them out).
-  styles: `
-    .pn-sidebar-head:empty,
-    .pn-sidebar-foot:empty {
-      display: none;
-    }
-  `,
   template: `<ng-template #entry let-it>
       <pn-icon [name]="it.icon" [size]="20" />
       <span class="pn-sidebar-label">{{ it.label }}</span>

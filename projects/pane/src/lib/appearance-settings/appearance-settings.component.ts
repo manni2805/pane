@@ -41,12 +41,11 @@ const ACCENTS: readonly [PnAccent, ...PnAccent[]] = ['petrol', 'blue', 'violet',
   encapsulation: ViewEncapsulation.None,
   // `title` is an input; as an attribute it would also show the native tooltip.
   host: { class: 'pn-appearance', '[attr.title]': 'null' },
-  styles: ':where(pn-appearance-settings:not([hidden])) { display: block; }',
   // The first row is no pn-list-row: the dots wrap onto a line of their own inside it (pn-accent-row).
   template: `<pn-list [header]="header()">
     <ng-content select="[pnHeader]" ngProjectAs="[pnHeader]" />
     <div class="pn-row-item" role="listitem">
-      <div class="pn-row pn-accent-row" style="--pn-inset: 58px">
+      <div class="pn-row pn-accent-row">
         <span class="pn-row-icon"><pn-icon name="settings" [size]="18" /></span>
         <span class="pn-row-text">
           <div class="pn-row-title" [id]="titleId">{{ title() || texts().accentColour }}</div>

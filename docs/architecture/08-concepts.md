@@ -8,6 +8,12 @@
 - Components use CSS variables only – never hard-coded colours, sizes or radii.
 - Glass materials (`glass-thin`, `glass-regular`, `glass-thick`) restrict which text colours may sit on them (brand book, "Glass").
 
+## Content Security Policy
+
+- Pane works with `style-src 'self'` without `'unsafe-inline'` and without a nonce ([how-to](../how-to/use-with-a-strict-csp.md), [ADR-0013](../adr/0013-no-runtime-component-styles.md)).
+- All CSS is in `tokens.css` and `components.css`. A component declares no `styles` or `styleUrl` and no static `style` attribute or host style; dynamic values go through `[style.…]` bindings or `element.style`, which use the CSSOM.
+- `tools/component-styles.spec.mjs` checks the sources; `e2e/csp.spec.ts` opens every component story under the policy.
+
 ## Internationalisation
 
 - `PnI18n` holds the language (`de` | `en`) as a signal and mirrors it to `<html lang>`.
@@ -39,4 +45,5 @@
 
 - Behaviour: Vitest unit tests written first ([ADR-0005](../adr/0005-vitest-as-unit-test-runner.md)).
 - Appearance: Storybook stories, visual regression tests and axe checks in the pinned Playwright image.
+- Content Security Policy: every component story under `style-src 'self'` in the same image.
 - Tokens: generation and contrast are tested.

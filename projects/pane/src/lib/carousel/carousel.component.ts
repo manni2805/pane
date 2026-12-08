@@ -43,8 +43,6 @@ const REST_MS = 120;
   imports: [PnIconButton, PnPageDots],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  // The reference is a <div>; a custom element is inline by default.
-  styles: 'pn-carousel:where(:not([hidden])) { display: block; }',
   host: {
     class: 'pn-carousel',
     '[class.pn-carousel-peek]': 'peek()',

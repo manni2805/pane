@@ -11,16 +11,6 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@a
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'pn-list' },
-  // A component cannot ask whether a slot is filled, so an empty part is hidden instead of left out.
-  styles: `
-    :where(pn-list:not([hidden])) {
-      display: block;
-    }
-    .pn-list-head:empty,
-    .pn-list-foot:empty {
-      display: none;
-    }
-  `,
   template: `<div class="pn-list-head">{{ header() }}<ng-content select="[pnHeader]" /></div>
     <div class="pn-list-body" role="list"><ng-content /></div>
     <div class="pn-list-foot">{{ footer() }}<ng-content select="[pnFooter]" /></div>`,

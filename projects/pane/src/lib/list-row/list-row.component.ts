@@ -28,20 +28,6 @@ import { PnIcon } from '../icon/icon.component';
   encapsulation: ViewEncapsulation.None,
   // `title` is an input; as an attribute it would also show the native tooltip.
   host: { class: 'pn-row-item', role: 'listitem', '[attr.title]': 'null' },
-  // A component cannot ask whether a slot is filled, so an empty part is hidden instead of left out.
-  styles: `
-    :where(pn-list-row:not([hidden])) {
-      display: block;
-    }
-    .pn-row-icon:empty,
-    .pn-row-text > .pn-row-sub:empty,
-    .pn-row-value:empty {
-      display: none;
-    }
-    .pn-row:has(> .pn-row-icon:not(:empty)) {
-      --pn-inset: 58px;
-    }
-  `,
   template: `<ng-template #content>
       <span
         class="pn-row-icon"

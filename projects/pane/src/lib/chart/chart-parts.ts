@@ -20,7 +20,6 @@ import { type PnChartFormat, chartSeriesClass } from './chart-format';
   host: {
     class: 'pn-chart-legend',
     '[class.pn-chart-legend-line]': 'lines()',
-    style: 'margin: var(--space-3) 0 0',
   },
   template: `@for (name of names(); track $index) {
     <li class="pn-chart-legend-item">

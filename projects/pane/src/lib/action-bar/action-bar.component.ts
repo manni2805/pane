@@ -22,12 +22,6 @@ import { glassClass, type PnMaterial } from '../util/glass';
     '[class]': 'classes()',
     '[attr.title]': 'null', // the input is not a native tooltip
   },
-  // The info part stays in the DOM without content (React leaves it out).
-  styles: `
-    .pn-actionbar-info:not(:has(> :not(:empty))) {
-      display: none;
-    }
-  `,
   template: `<div class="pn-actionbar-info">
       <div class="pn-actionbar-sub">{{ subtitle() }}<ng-content select="[pnSubtitle]" /></div>
       <div class="pn-actionbar-title">{{ title() }}<ng-content select="[pnTitle]" /></div>

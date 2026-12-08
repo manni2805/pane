@@ -32,7 +32,6 @@ export type PnPalette = 'standard' | 'soft';
   encapsulation: ViewEncapsulation.None,
   // `title` is an input; as an attribute it would also show the native tooltip.
   host: { class: 'pn-palette', '[attr.title]': 'null' },
-  styles: ':where(pn-palette-switch:not([hidden])) { display: block; }',
   template: `<pn-list [header]="header()">
     <ng-content select="[pnHeader]" ngProjectAs="[pnHeader]" />
     <pn-list-row [title]="name()" icon="eye">

@@ -24,7 +24,7 @@ In `angular.json`, add the styles of the package to your application's `styles`:
 ]
 ```
 
-`tokens.css` defines the CSS variables (light and dark) and loads the Geist fonts that ship with the package.
+`tokens.css` defines the CSS variables (light and dark) and loads the Geist fonts that ship with the package. `components.css` holds the CSS of every component; the components bring none of their own, so Pane also works with a strict Content Security Policy ([how-to](../how-to/use-with-a-strict-csp.md)).
 
 ## 3. Set the language
 

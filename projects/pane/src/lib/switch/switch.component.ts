@@ -24,7 +24,6 @@ import { playOnce } from '../util/play-once';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PnSwitch), multi: true }],
-  host: { style: 'display: contents' },
   template: `<button
     type="button"
     role="switch"

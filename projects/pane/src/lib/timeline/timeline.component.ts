@@ -33,7 +33,6 @@ export interface PnTimelineItem {
   imports: [NgTemplateOutlet, PnIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  styles: 'pn-timeline:where(:not([hidden])) { display: block; }',
   // role="list": some screen readers drop the list semantics once list-style is none.
   template: `<ol class="pn-timeline" role="list" [attr.aria-label]="label() || null">
     @for (item of entries(); track $index) {

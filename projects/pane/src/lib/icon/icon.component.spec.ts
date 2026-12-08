@@ -95,7 +95,7 @@ describe('PnIcon', () => {
   it('only counts the svg in the layout (host is display: contents)', () => {
     const { fixture } = render();
     const host = fixture.nativeElement.querySelector('pn-icon') as HTMLElement;
-    expect(host.style.display).toBe('contents');
+    expect(getComputedStyle(host).display).toBe('contents');
   });
 
   it('draws app icons provided through PN_ICONS, from several providers', () => {

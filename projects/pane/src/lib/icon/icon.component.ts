@@ -33,7 +33,6 @@ const reported = new Set<string>();
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { style: 'display: contents' },
   template: `<svg
     [attr.width]="size()"
     [attr.height]="size()"

@@ -34,11 +34,9 @@ export interface PnSelectOption {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PnSelect), multi: true }],
-  // The reference wraps the field in a <div>; the host takes its place. [hidden] keeps working.
-  styles: 'pn-select:where(:not([hidden])) { display: block; }',
   // `selected` on the placeholder makes it the option a native form reset returns to; the value wins otherwise.
-  // The chevron lies beside the <select> and must not catch the pointer. components.css says so for a direct
-  // svg child; here pn-icon sits in between.
+  // The chevron lies beside the <select> and must not catch the pointer: components.css says so for a direct svg
+  // child, and for pn-icon in its last section (Angular components).
   template: `@if (label()) {
       <label class="pn-field-label" [attr.for]="controlId()">{{ label() }}</label>
     }
@@ -69,7 +67,7 @@ export interface PnSelectOption {
           <option [value]="o.value" [disabled]="!!o.disabled">{{ o.label }}</option>
         }
       </select>
-      <pn-icon name="chevron-down" [size]="18" style="pointer-events: none" />
+      <pn-icon name="chevron-down" [size]="18" />
     </div>
     @if (error() || hint()) {
       <div pnFieldHint [id]="hintId()" [hint]="hint()" [error]="error()"></div>

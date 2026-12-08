@@ -22,7 +22,6 @@ const PAD = 6;
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { style: 'display: contents' },
   template: `<svg
     class="pn-spark"
     [class.pn-spark-muted]="muted()"

@@ -42,12 +42,6 @@ let lastId = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'pn-tabs' },
-  // A custom element is inline.
-  styles: `
-    :where(pn-tabs) {
-      display: block;
-    }
-  `,
   // The panel is created anew for each tab (@for tracks the value), so that it animates in.
   template: `<div class="pn-tabs-list" role="tablist" [attr.aria-label]="label()">
       <span #line class="pn-tabs-ind" aria-hidden="true"></span>

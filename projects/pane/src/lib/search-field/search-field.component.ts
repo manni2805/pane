@@ -28,8 +28,6 @@ import { PnIcon } from '../icon/icon.component';
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PnSearchField), multi: true },
   ],
-  // The reference wraps the field in a <div>; the host takes its place. [hidden] keeps working.
-  styles: 'pn-search-field:where(:not([hidden])) { display: block; }',
   template: `<label class="pn-field pn-field-search" [class.pn-field-glass]="glass()">
     <pn-icon name="search" [size]="18" />
     <input

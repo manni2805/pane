@@ -24,18 +24,6 @@ import {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  // The reference leaves out corners and captions without content. Angular cannot ask a slot whether it is
-  // filled, but CSS can: these boxes contain nothing but comments then.
-  styles: `
-    pn-media-tile:where(:not([hidden])) {
-      display: block;
-    }
-    pn-media-tile .pn-media-slot:empty,
-    pn-media-tile .pn-media-cap > :empty,
-    pn-media-tile .pn-media-cap:not(:has(> :not(:empty))) {
-      display: none;
-    }
-  `,
   // A static title="…" would otherwise also be a native tooltip.
   host: { '[attr.title]': 'null' },
   template: `<figure class="pn-media">

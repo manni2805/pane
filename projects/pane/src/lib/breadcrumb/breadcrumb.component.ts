@@ -34,12 +34,6 @@ export interface PnBreadcrumbItem {
     role: 'navigation',
     '[attr.aria-label]': 'label() || texts().path',
   },
-  // A custom element is inline.
-  styles: `
-    :where(pn-breadcrumb) {
-      display: block;
-    }
-  `,
   template: `<ol class="pn-crumb-list">
     @for (it of levels(); track $index) {
       <li class="pn-crumb-item" [style.flex-shrink]="it.shrink">
