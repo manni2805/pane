@@ -20,6 +20,7 @@ export * from './lib/glass/glass.component';
 export * from './lib/card/card.component';
 export * from './lib/list/list.component';
 export * from './lib/list-row/list-row.component';
+export * from './lib/section-header/section-header.component';
 export * from './lib/empty-state/empty-state.component';
 export * from './lib/banner/banner.component';
 export * from './lib/skeleton/skeleton.component';
