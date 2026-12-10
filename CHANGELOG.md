@@ -8,6 +8,10 @@ The package version is independent of the version of the Pane specification it i
 
 ## [Unreleased]
 
+### Changed
+
+- Development: Node.js 26.13.1 → 26.14.0 (`.nvmrc`, `engines`). The published package is unchanged; contributors switch with `nvm install 26.14.0` and `nvm use 26.14.0`.
+
 ## [0.2.1] - 2026-12-08
 
 The package is the same as 0.2.0, which never reached npm: its release workflow failed before anything was published. Upgrade from 0.1.0 directly to 0.2.1 and follow the migration notes of 0.2.0.
