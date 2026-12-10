@@ -18,6 +18,7 @@ The package version is independent of the version of the Pane specification it i
 
 ### Changed
 
+- The package implements the Pane specification 3.19.0 (`PANE_SPEC_VERSION`), which adds the five features above to the component docs and `components.css`.
 - Development: Node.js 26.13.1 → 26.14.0 (`.nvmrc`, `engines`). The published package is unchanged; contributors switch with `nvm install 26.14.0` and `nvm use 26.14.0`.
 
 ## [0.2.1] - 2026-12-08
