@@ -1250,10 +1250,10 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
 .pn-section-title { flex: 1; min-width: 0; margin: 0; color: var(--ink); overflow-wrap: anywhere; hyphens: manual; }
 .pn-section-head > :not(.pn-section-title) { flex: none; }
 
-/* 3.19.0 ListRow: a disabled row fades like every disabled control and stays readable. The list item itself lets
-   pointer events through, so a click reaches neither the row nor the (click) listener on the list item. */
+/* 3.19.0 ListRow: a disabled row fades like every disabled control and stays readable. The list item takes no pointer
+   events (inherited by the row), so a click reaches neither the row nor a (click) listener on the list item. */
 .pn-row-item-disabled { pointer-events: none; }
-.pn-row-item-disabled > .pn-row { opacity: var(--opacity-disabled); cursor: default; }
+.pn-row-item-disabled > .pn-row { opacity: var(--opacity-disabled); }
 
 /* 3.19.0 Avatar: the square shape for logos of brands, banks and places. Neutral surface-2 with ink, not the accent,
    so that the tile also holds on a selected row; the logo is shown whole. In the icon tile of a list row it fills it. */

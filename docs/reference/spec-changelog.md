@@ -14,7 +14,7 @@ New: five generic building blocks FinTrack asked for instead of building them it
 
 **Added**
 - `SectionHeader` (new component): the header of a section, a real heading (level 2–6, default 2; level 2 in `title-2`, deeper levels in `title-3`) on the left and at most one action on the right – “Show all” (`plain` `sm`, built-in text, screen-reader label “Show all {what}”) or an action of its own such as “Add savings rate” (`tinted` `sm`). Classes `pn-section-head` and `pn-section-title`.
-- `ListRow`: `disabled` – the row fades to `opacity-disabled`, takes no tap, click or focus and is announced as unavailable (`aria-disabled`), e.g. a choice that needs a connection while offline. Class `pn-row-item-disabled` on the list item.
+- `ListRow`: `disabled` – the row fades to `opacity-disabled`, takes no tap, click or focus, and a button row is announced as unavailable (`aria-disabled`), e.g. a choice that needs a connection while offline. Class `pn-row-item-disabled` on the list item.
 - `Button`: `trailingIcon` – an icon after the label (`chevron-down` for a button that opens a choice); it stays visible when the label is cut.
 - `TextField`: `describedBy` – ids of further elements that describe the field (a checklist of password rules), appended after the field's own description.
 - `Avatar`: `shape="square"` for logos of brands, banks and places – `radius-xs`, the picture shown whole, initials in `ink` on `surface-2`, no person icon (class `pn-avatar-square`). Round stays for people.

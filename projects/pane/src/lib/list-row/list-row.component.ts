@@ -19,7 +19,7 @@ import { PnIcon } from '../icon/icon.component';
  * The host is the list item. With `chevron` or a `(click)` listener the row inside it is a native
  * `<button>`, which brings focus, Enter and Space; its click bubbles to the host. Such a row must not
  * contain another control in `pnTrailing`. `disabled` (spec 3.19.0) fades the row and takes away click and focus;
- * it stays readable and is announced as unavailable. Disable controls in `pnTrailing` yourself.
+ * it stays readable, and a button row is announced as unavailable. Disable controls in `pnTrailing` yourself.
  */
 @Component({
   selector: 'pn-list-row',
@@ -82,7 +82,6 @@ import { PnIcon } from '../icon/icon.component';
         class="pn-row"
         [class.pn-row-selected]="selected()"
         [attr.aria-current]="selected() ? 'true' : null"
-        [attr.aria-disabled]="disabled() || null"
       >
         <ng-container [ngTemplateOutlet]="content" />
       </div>
@@ -99,7 +98,7 @@ export class PnListRow implements OnInit {
   readonly chevron = input(false, { transform: booleanAttribute });
   /** For a selection in a list, together with a tick in `pnTrailing`. */
   readonly selected = input(false, { transform: booleanAttribute });
-  /** Unavailable for now, e.g. offline: faded, no click, no focus, `aria-disabled`. */
+  /** Unavailable for now, e.g. offline: faded, no click, no focus; a button row is a disabled button. */
   readonly disabled = input(false, { transform: booleanAttribute });
 
   private readonly listeners = new EventEmitter<MouseEvent>();

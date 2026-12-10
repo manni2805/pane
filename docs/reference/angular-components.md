@@ -57,7 +57,7 @@ Selector: `pn-list-row`
 | Slot | `[pnTrailing]` | `<ng-content select="[pnTrailing]">` |
 | Input | `chevron` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Input | `selected` | `boolean` · `input(false, { transform: booleanAttribute })` |
-| Input | `disabled` | `boolean` · `input(false, { transform: booleanAttribute })`; faded, no click, no focus, `aria-disabled` (3.19.0) |
+| Input | `disabled` | `boolean` · `input(false, { transform: booleanAttribute })`; faded, no click, no focus; a button row is a disabled button with `aria-disabled` (3.19.0) |
 | Event | `(click)` | native click event on the host; when clickable the host gets `role="button"`, `tabindex=0` and Enter/Space |
 
 ### List · used 60× in FinTrack

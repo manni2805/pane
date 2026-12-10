@@ -192,16 +192,16 @@ describe('PnListRow', () => {
   });
 
   describe('disabled', () => {
-    it('fades a static row, keeps it readable and marks it as unavailable', () => {
+    it('fades a static row, keeps it readable and lets no pointer event reach it', () => {
       const { query, update } = render();
       update((h) => h.disabled.set(true));
       const item = query('.plain');
       const row = item.firstElementChild as HTMLElement;
       expect(item.classList).toContain('pn-row-item-disabled');
       expect(getComputedStyle(item).pointerEvents).toBe('none');
-      // The fade (opacity-disabled) sits in the same rule; jsdom does not resolve var(), so the cursor stands in.
-      expect(getComputedStyle(row).cursor).toBe('default');
-      expect(row.getAttribute('aria-disabled')).toBe('true');
+      expect(getComputedStyle(row).pointerEvents).toBe('none');
+      // A generic element has no disabled state in ARIA 1.2; only a button row says it is unavailable.
+      expect(row.hasAttribute('aria-disabled')).toBe(false);
       expect(row.querySelector('.pn-row-title')?.textContent).toBe('Account');
       expect(item.getAttribute('role')).toBe('listitem');
     });
