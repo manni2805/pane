@@ -575,9 +575,9 @@ Selector: `pn-section-header` · not in `index.d.ts`; the API follows `component
 | Kind | Name | Type / note |
 |---|---|---|
 | Input | `title` (required) | `string` |
-| Input | `level` | `PnSectionLevel` (`2 ∣ 3 ∣ 4 ∣ 5 ∣ 6`) · `input(2, { transform: numberAttribute })`; other values are clamped to 2–6 |
+| Input | `level` | `number` · `input(2, { transform: numberAttribute })`; clamped to 2–6 (`PnSectionLevel`) |
 | Input | `showAll` | `string`; what “Show all” shows – shows the built-in button with the label “Show all {what}” |
-| Output | `showAllClick` | `output<void>()` |
+| Output | `showAllClick` | `output<void>()`; React `onShowAll: () => void` |
 | Slot | `[pnAction]` | `<ng-content select="[pnAction]">`; one action of its own, e.g. `<button pnButton pnAction variant="tinted" size="sm">` |
 
 ### Glass
