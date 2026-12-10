@@ -2,7 +2,7 @@
 
 Pill-shaped button in five variants; `filled` is the one primary action of a screen.
 
-**Consumer provides:** label as `children` (verb first, sentence case: “Book appointment”), `variant`, optionally `size`, `icon`, `block` for full width, `loading` (shows a spinner and disables the button).
+**Consumer provides:** label as `children` (verb first, sentence case: “Book appointment”), `variant`, optionally `size`, `icon` or `trailingIcon`, `block` for full width, `loading` (shows a spinner and disables the button).
 
 | Variant | Use |
 |---|---|
@@ -16,3 +16,4 @@ Pill-shaped button in five variants; `filled` is the one primary action of a scr
 - An action for a section (“Add savings rate”) is `tinted` `sm` on the right of the section header – never `filled`, so that the one primary action of the screen stays unambiguous.
 - Press feedback (3.7.0): the button lifts (scale 1.05, `lg`/`block` 1.02) with a light rim and springs back on release; filled and tinted with a sheen, `plain` with a hover background. With reduced motion only darkening.
 - The label stays on one line and is truncated with “…” if needed – keep it short (check the German text, it is usually longer).
+- Trailing icon (3.19.0): `trailingIcon` puts an icon after the label, for a button that opens a choice (`chevron-down`, e.g. the household switcher “Private ⌄”) or leads on. It is decorative, 20px like `icon`, and stays visible when the label is cut with “…”. A button has one icon, either before or after the label.
