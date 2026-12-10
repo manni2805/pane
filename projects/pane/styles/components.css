@@ -1255,6 +1255,12 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
 .pn-row-item-disabled { pointer-events: none; }
 .pn-row-item-disabled > .pn-row { opacity: var(--opacity-disabled); cursor: default; }
 
+/* 3.19.0 Avatar: the square shape for logos of brands, banks and places. Neutral surface-2 with ink, not the accent,
+   so that the tile also holds on a selected row; the logo is shown whole. In the icon tile of a list row it fills it. */
+.pn-avatar-square { border-radius: var(--radius-xs); background: var(--surface-2); color: var(--ink); }
+.pn-avatar-square img { object-fit: contain; }
+.pn-row-icon > .pn-avatar-square { width: 100%; height: 100%; font-size: 13px; }
+
 /* ---------- Angular components: host elements and parts (until 0.1.x the components brought these rules themselves) ----------
    Angular writes component `styles` into <style> elements and static style attributes with setAttribute, both at
    runtime. A Content Security Policy with style-src 'self' and no nonce blocks both, so the rules live here instead.

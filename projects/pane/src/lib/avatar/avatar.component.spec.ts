@@ -1,18 +1,35 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PN_ICON_PATHS } from '../../icons/pane-icons';
+import { PnListRow } from '../list-row/list-row.component';
 import { PnAvatar } from './avatar.component';
 
 @Component({
   imports: [PnAvatar],
-  template: `<pn-avatar [name]="name()" [src]="src()" [initials]="initials()" [size]="size()" />`,
+  template: `<pn-avatar
+    [name]="name()"
+    [src]="src()"
+    [initials]="initials()"
+    [size]="size()"
+    [shape]="shape()"
+  />`,
 })
 class Host {
   readonly name = signal<string | undefined>(undefined);
   readonly src = signal<string | undefined>(undefined);
   readonly initials = signal<string | undefined>(undefined);
   readonly size = signal<'sm' | 'md' | 'lg'>('md');
+  readonly shape = signal<'circle' | 'square'>('circle');
 }
+
+@Component({
+  imports: [PnAvatar, PnListRow],
+  template: `<pn-list-row title="Current account" subtitle="Example Bank">
+    <pn-avatar pnIcon shape="square" initials="EB" />
+  </pn-list-row>`,
+})
+// eslint-disable-next-line @typescript-eslint/no-extraneous-class -- a host component without inputs
+class RowHost {}
 
 function render(init: (h: Host) => void = () => undefined) {
   const fixture = TestBed.createComponent(Host);
@@ -95,5 +112,66 @@ describe('PnAvatar', () => {
     expect(avatar.textContent).toBe('TP');
     update((h) => h.src.set('data:image/gif;base64,BBBB'));
     expect(avatar.querySelector('img')?.getAttribute('src')).toBe('data:image/gif;base64,BBBB');
+  });
+
+  describe('square, for logos', () => {
+    it.each(['sm', 'md', 'lg'] as const)('adds pn-avatar-square in size %s', (size) => {
+      const { avatar } = render((h) => {
+        h.size.set(size);
+        h.shape.set('square');
+        h.name.set('Example Bank');
+      });
+      expect(Array.from(avatar.classList).sort()).toEqual([
+        'pn-avatar',
+        `pn-avatar-${size}`,
+        'pn-avatar-square',
+      ]);
+    });
+
+    it('takes the initials from the name and is an image named after it', () => {
+      const { avatar } = render((h) => {
+        h.shape.set('square');
+        h.name.set('Example Bank');
+      });
+      expect(avatar.textContent).toBe('EB');
+      expect(avatar.getAttribute('role')).toBe('img');
+      expect(avatar.getAttribute('aria-label')).toBe('Example Bank');
+    });
+
+    it('shows the whole logo, not a cut-out', () => {
+      const { avatar } = render((h) => {
+        h.shape.set('square');
+        h.name.set('Example Bank');
+        h.src.set('data:image/gif;base64,AAAA');
+      });
+      expect(getComputedStyle(avatar.querySelector('img')!).objectFit).toBe('contain');
+    });
+
+    it('stays an empty decorative tile without a name: a person icon would be wrong for a logo', () => {
+      const { avatar, update } = render((h) => h.shape.set('square'));
+      expect(avatar.querySelector('svg')).toBeNull();
+      expect(avatar.textContent).toBe('');
+      expect(avatar.getAttribute('aria-hidden')).toBe('true');
+      update((h) => h.initials.set('EB'));
+      expect(avatar.textContent).toBe('EB');
+    });
+
+    it('is round again with the default shape', () => {
+      const { avatar, update } = render((h) => h.shape.set('square'));
+      update((h) => h.shape.set('circle'));
+      expect(avatar.classList).not.toContain('pn-avatar-square');
+      expect(avatar.querySelector('svg path')?.getAttribute('d')).toBe(PN_ICON_PATHS.user);
+    });
+
+    it('fills the icon tile of a list row', () => {
+      const fixture = TestBed.createComponent(RowHost);
+      fixture.detectChanges();
+      const avatar = (fixture.nativeElement as HTMLElement).querySelector(
+        '.pn-row-icon > pn-avatar',
+      ) as HTMLElement;
+      expect(avatar).not.toBeNull();
+      expect(getComputedStyle(avatar).width).toBe('100%');
+      expect(getComputedStyle(avatar).height).toBe('100%');
+    });
   });
 });
