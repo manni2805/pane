@@ -77,6 +77,8 @@ Building blocks: **Tokens → Styles → Components**, with **i18n** and **Icons
 
 - Format `type(scope): subject`; `scope` is the component or area (e.g. `button`, `tokens`, `ci`, `docs`).
 - Every commit has a **body** explaining why and what.
+- **Small, focused commits** (owner decision 2026-12-10): one concern per commit – e.g. one component, one token change, the docs of a feature – with its tests and stories. Aim for at most about **400 changed lines**, not counting the lockfile and generated files (built tokens, visual baselines, rendered SVGs); a larger commit says in its body why it cannot be split. Each commit is green on its own. A pull request may contain many commits; its size is not limited.
+- A work branch that has not been pushed may be re-split locally (`git reset --soft develop`, then commit piece by piece); once pushed, history is never rewritten (rule 1).
 - Breaking changes: `!` after the type/scope and a `BREAKING CHANGE:` footer.
 - Commits written by Claude end with the trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` (after any `BREAKING CHANGE:` footer). The author stays the owner's noreply address (rule 8). Commits made before 2026-12-01 partly lack the trailer; history is not rewritten for it.
 - Enforced by commitlint (body required) in the `commit-msg` hook and in CI.
