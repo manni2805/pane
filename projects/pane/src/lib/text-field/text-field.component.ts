@@ -17,7 +17,8 @@ import { PnIcon } from '../icon/icon.component';
  * control. Renders the native `<input>`; the attributes it needs (`type`, `placeholder`, `autocomplete`,
  * `inputmode` …) are inputs with the native names. The value is always the text of the input.
  * Markup and classes as `TextField` of the reference (pn-field-label, pn-field, pn-field-hint). `prefix` and `suffix`
- * put a short text such as the currency sign into the field (pn-field-affix).
+ * put a short text such as the currency sign into the field (pn-field-affix). `describedBy` adds the ids of
+ * elements of the app to the description of the input.
  */
 @Component({
   selector: 'pn-text-field',
@@ -62,7 +63,7 @@ import { PnIcon } from '../icon/icon.component';
         [disabled]="isDisabled()"
         [attr.aria-label]="ariaLabel() || null"
         [attr.aria-invalid]="error() ? 'true' : null"
-        [attr.aria-describedby]="describedBy()"
+        [attr.aria-describedby]="descriptionIds()"
         (input)="typed()"
         (blur)="onTouched()"
       />
@@ -97,16 +98,22 @@ export class PnTextField extends PnTextControl {
   readonly prefix = input<string>();
   /** Short text after the value inside the field, e.g. `€` for a German amount (“12,50 €”). */
   readonly suffix = input<string>();
+  /**
+   * Ids of further elements that describe the field, separated by spaces, e.g. a checklist of password rules
+   * (spec 3.19.0). They follow the field's own description (prefix, suffix, hint or error) in `aria-describedby`.
+   */
+  readonly describedBy = input<string>();
 
   protected readonly prefixId = computed(() => `${this.controlId()}-prefix`);
   protected readonly suffixId = computed(() => `${this.controlId()}-suffix`);
   /** The signs are hidden from reading in sequence and described instead, so they are announced exactly once. */
-  protected readonly describedBy = computed(
+  protected readonly descriptionIds = computed(
     () =>
       [
         this.prefix() && this.prefixId(),
         this.suffix() && this.suffixId(),
         (this.error() || this.hint()) && this.hintId(),
+        ...(this.describedBy()?.split(/\s+/) ?? []),
       ]
         .filter(Boolean)
         .join(' ') || null,
