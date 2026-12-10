@@ -17,6 +17,7 @@ type Variant = 'filled' | 'glass' | 'tinted' | 'plain' | 'destructive';
     [loading]="loading()"
     [disabled]="disabled()"
     [icon]="icon()"
+    [trailingIcon]="trailingIcon()"
     (click)="clicks = clicks + 1"
   >
     Save
@@ -29,6 +30,7 @@ class Host {
   readonly loading = signal<boolean | string>(false);
   readonly disabled = signal<boolean | string>(false);
   readonly icon = signal<string | undefined>(undefined);
+  readonly trailingIcon = signal<string | undefined>(undefined);
   clicks = 0;
 }
 
@@ -132,6 +134,39 @@ describe('PnButton', () => {
         svg.compareDocumentPosition(button().querySelector('.pn-btn-label') as Element) &
           Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
+    });
+
+    it('shows a decorative 20 px trailing icon after the label, outside it', () => {
+      const { button, update } = render();
+      update((h) => h.trailingIcon.set('chevron-down'));
+      const svgs = button().querySelectorAll('svg');
+      expect(svgs).toHaveLength(1);
+      const svg = svgs[0]!;
+      const label = button().querySelector('.pn-btn-label') as Element;
+      expect(svg.getAttribute('width')).toBe('20');
+      expect(svg.getAttribute('aria-hidden')).toBe('true');
+      expect(svg.querySelector('path')?.getAttribute('d')).toBe(PN_ICON_PATHS['chevron-down']);
+      // Outside the label, so it stays visible when the label is cut with “…”.
+      expect(label.contains(svg)).toBe(false);
+      expect(label.compareDocumentPosition(svg) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      update((h) => h.trailingIcon.set(undefined));
+      expect(button().querySelector('svg')).toBeNull();
+    });
+
+    it('keeps the trailing icon while loading; the spinner replaces only the leading icon', () => {
+      const { button, update } = render();
+      update((h) => {
+        h.icon.set('plus');
+        h.trailingIcon.set('chevron-down');
+        h.loading.set(true);
+      });
+      const label = button().querySelector('.pn-btn-label') as Element;
+      const before = button().querySelector('.pn-spinner');
+      expect(before).not.toBeNull();
+      expect(button().querySelector(`path[d="${PN_ICON_PATHS.plus}"]`)).toBeNull();
+      const after = button().querySelector(`path[d="${PN_ICON_PATHS['chevron-down']}"]`);
+      expect(after).not.toBeNull();
+      expect(label.compareDocumentPosition(after!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
     it('takes a custom svg through the pnIcon slot', () => {
