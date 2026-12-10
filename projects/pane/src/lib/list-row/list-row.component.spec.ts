@@ -13,8 +13,15 @@ import { PnListRow } from './list-row.component';
       [iconColor]="iconColor()"
       [chevron]="chevron()"
       [selected]="selected()"
+      [disabled]="disabled()"
     />
-    <pn-list-row class="clickable" title="Weekly" (click)="clicked($event)" />
+    <pn-list-row
+      class="clickable"
+      title="Weekly"
+      [disabled]="disabled()"
+      (click)="clicked($event)"
+    />
+    <pn-list-row class="off" title="Other household" chevron disabled />
     <pn-list-row class="slots">
       <svg pnIcon class="custom" viewBox="0 0 24 24"><path d="M1 1h2" /></svg>
       <b pnTitle>Rich title</b>
@@ -29,6 +36,7 @@ class Host {
   readonly iconColor = signal<'accent' | 'success' | 'warning' | 'danger' | undefined>(undefined);
   readonly chevron = signal<boolean | string>(false);
   readonly selected = signal<boolean | string>(false);
+  readonly disabled = signal<boolean | string>(false);
   readonly events: Event[] = [];
   clicked(event: MouseEvent): void {
     this.events.push(event);
@@ -181,5 +189,56 @@ describe('PnListRow', () => {
     update((h) => h.chevron.set(true));
     expect(query('.plain > button').classList).toContain('pn-row-selected');
     expect(query('.plain > button').getAttribute('aria-current')).toBe('true');
+  });
+
+  describe('disabled', () => {
+    it('fades a static row, keeps it readable and marks it as unavailable', () => {
+      const { query, update } = render();
+      update((h) => h.disabled.set(true));
+      const item = query('.plain');
+      const row = item.firstElementChild as HTMLElement;
+      expect(item.classList).toContain('pn-row-item-disabled');
+      expect(getComputedStyle(item).pointerEvents).toBe('none');
+      // The fade (opacity-disabled) sits in the same rule; jsdom does not resolve var(), so the cursor stands in.
+      expect(getComputedStyle(row).cursor).toBe('default');
+      expect(row.getAttribute('aria-disabled')).toBe('true');
+      expect(row.querySelector('.pn-row-title')?.textContent).toBe('Account');
+      expect(item.getAttribute('role')).toBe('listitem');
+    });
+
+    it('takes no focus and no click as a button', () => {
+      const { query, update, host } = render();
+      update((h) => h.disabled.set(true));
+      const button = query('.clickable > .pn-row') as HTMLButtonElement;
+      expect(button.tagName).toBe('BUTTON');
+      expect(button.disabled).toBe(true);
+      expect(button.getAttribute('aria-disabled')).toBe('true');
+      button.focus();
+      expect(document.activeElement).not.toBe(button);
+      button.click();
+      expect(host.events).toHaveLength(0);
+    });
+
+    it('accepts disabled as a plain attribute and keeps the chevron', () => {
+      const item = render().query('.off');
+      const button = item.firstElementChild as HTMLButtonElement;
+      expect(item.classList).toContain('pn-row-item-disabled');
+      expect(button.disabled).toBe(true);
+      expect(button.querySelector('.pn-row-chev')).not.toBeNull();
+    });
+
+    it('becomes available again', () => {
+      const { query, update, host } = render();
+      update((h) => h.disabled.set(true));
+      update((h) => h.disabled.set(false));
+      const item = query('.clickable');
+      const button = item.firstElementChild as HTMLButtonElement;
+      expect(item.classList).not.toContain('pn-row-item-disabled');
+      expect(button.disabled).toBe(false);
+      expect(button.hasAttribute('aria-disabled')).toBe(false);
+      expect(query('.plain > .pn-row').hasAttribute('aria-disabled')).toBe(false);
+      button.click();
+      expect(host.events).toHaveLength(1);
+    });
   });
 });

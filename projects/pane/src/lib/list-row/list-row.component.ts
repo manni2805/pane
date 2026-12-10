@@ -18,7 +18,8 @@ import { PnIcon } from '../icon/icon.component';
  * Slots: `pnTitle`, `pnSubtitle`, `pnValue`, `pnIcon` (custom svg) and `pnTrailing`.
  * The host is the list item. With `chevron` or a `(click)` listener the row inside it is a native
  * `<button>`, which brings focus, Enter and Space; its click bubbles to the host. Such a row must not
- * contain another control in `pnTrailing`.
+ * contain another control in `pnTrailing`. `disabled` (spec 3.19.0) fades the row and takes away click and focus;
+ * it stays readable and is announced as unavailable. Disable controls in `pnTrailing` yourself.
  */
 @Component({
   selector: 'pn-list-row',
@@ -27,7 +28,12 @@ import { PnIcon } from '../icon/icon.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   // `title` is an input; as an attribute it would also show the native tooltip.
-  host: { class: 'pn-row-item', role: 'listitem', '[attr.title]': 'null' },
+  host: {
+    class: 'pn-row-item',
+    role: 'listitem',
+    '[attr.title]': 'null',
+    '[class.pn-row-item-disabled]': 'disabled()',
+  },
   template: `<ng-template #content>
       <span
         class="pn-row-icon"
@@ -66,6 +72,8 @@ import { PnIcon } from '../icon/icon.component';
         class="pn-row"
         [class.pn-row-selected]="selected()"
         [attr.aria-current]="selected() ? 'true' : null"
+        [disabled]="disabled()"
+        [attr.aria-disabled]="disabled() || null"
       >
         <ng-container [ngTemplateOutlet]="content" />
       </button>
@@ -74,6 +82,7 @@ import { PnIcon } from '../icon/icon.component';
         class="pn-row"
         [class.pn-row-selected]="selected()"
         [attr.aria-current]="selected() ? 'true' : null"
+        [attr.aria-disabled]="disabled() || null"
       >
         <ng-container [ngTemplateOutlet]="content" />
       </div>
@@ -90,6 +99,8 @@ export class PnListRow implements OnInit {
   readonly chevron = input(false, { transform: booleanAttribute });
   /** For a selection in a list, together with a tick in `pnTrailing`. */
   readonly selected = input(false, { transform: booleanAttribute });
+  /** Unavailable for now, e.g. offline: faded, no click, no focus, `aria-disabled`. */
+  readonly disabled = input(false, { transform: booleanAttribute });
 
   private readonly listeners = new EventEmitter<MouseEvent>();
   /**

@@ -1250,6 +1250,11 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
 .pn-section-title { flex: 1; min-width: 0; margin: 0; color: var(--ink); overflow-wrap: anywhere; hyphens: manual; }
 .pn-section-head > :not(.pn-section-title) { flex: none; }
 
+/* 3.19.0 ListRow: a disabled row fades like every disabled control and stays readable. The list item itself lets
+   pointer events through, so a click reaches neither the row nor the (click) listener on the list item. */
+.pn-row-item-disabled { pointer-events: none; }
+.pn-row-item-disabled > .pn-row { opacity: var(--opacity-disabled); cursor: default; }
+
 /* ---------- Angular components: host elements and parts (until 0.1.x the components brought these rules themselves) ----------
    Angular writes component `styles` into <style> elements and static style attributes with setAttribute, both at
    runtime. A Content Security Policy with style-src 'self' and no nonce blocks both, so the rules live here instead.
