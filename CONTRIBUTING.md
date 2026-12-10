@@ -43,6 +43,7 @@ while loading.
 - `scope` is the component (kebab case) or the area (`tokens`, `styles`, `icons`, `i18n`, `storybook`, `ci`, `deps`, `docs`, `tools`).
 - Breaking changes get `!` after the scope and a `BREAKING CHANGE:` footer. For a design system, renamed or removed tokens, CSS classes, inputs, outputs or slots and changed default values are breaking.
 - commitlint checks every message in a Git hook and in CI.
+- Keep commits **small and focused**: one concern per commit (one component, one token change, the docs of a feature) with its tests and stories, about 400 changed lines at most – the lockfile and generated files do not count. Every commit is green on its own. A pull request may consist of many such commits.
 
 ## Pull requests
 
