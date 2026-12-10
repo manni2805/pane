@@ -8,6 +8,14 @@ The package version is independent of the version of the Pane specification it i
 
 ## [Unreleased]
 
+### Added
+
+- `PnSectionHeader` (`pn-section-header`): the header of a section – a heading of `level` 2–6 (level 2 in `title-2`, deeper levels in `title-3`) and at most one action: the built-in “Show all” (`showAll`, `(showAllClick)`, screen-reader label “Show all {what}” / “Alle anzeigen: {what}”) or an action of its own in the `pnAction` slot. New built-in texts `showAll` and `showAllOf`.
+- `PnListRow`: `disabled` fades the row, takes away click and focus and sets `aria-disabled`, e.g. for choices that need a connection while offline (class `pn-row-item-disabled`).
+- `PnButton`: `trailingIcon` puts a decorative icon after the label, e.g. `chevron-down`; it stays visible when the label is cut.
+- `PnTextField`: `describedBy` appends ids of further describing elements, e.g. a checklist of password rules, after the field's own description.
+- `PnAvatar`: `shape="square"` for logos of brands, banks and places – `radius-xs`, the whole picture, initials on `surface-2`, no person icon (class `pn-avatar-square`); it fills the icon tile of a list row.
+
 ### Changed
 
 - Development: Node.js 26.13.1 → 26.14.0 (`.nvmrc`, `engines`). The published package is unchanged; contributors switch with `nvm install 26.14.0` and `nvm use 26.14.0`.

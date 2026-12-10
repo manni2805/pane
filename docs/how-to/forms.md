@@ -62,6 +62,19 @@ export class AmountField {
 
 The value is the typed text without the sign. Screen readers hear the sign once, as the start of the field's description; put a unit that matters more than the currency into the label as well.
 
+## Further descriptions of a field
+
+A field describes itself with its hint or error (and its prefix or suffix). When something else on the page also explains the field, e.g. a checklist of password rules below it, pass its id with `describedBy`. The field keeps its own description first and appends the ids in their order:
+
+```html
+<pn-text-field label="New password" type="password" hint="Not your e-mail password" describedBy="password-rules" [(value)]="password" />
+<ul id="password-rules">
+  <li>At least 12 characters (met)</li>
+</ul>
+```
+
+Several ids are separated by spaces. The ids must be unique on the page.
+
 ## Rules
 
 - Every control needs a visible label or a `label` input (it becomes the accessible name).
