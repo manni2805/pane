@@ -6,7 +6,7 @@ How to set up and work on the `pane` repository. For the rules of collaboration 
 
 | Tool | Version | Source of truth |
 |---|---|---|
-| Node.js | 26.13.1 (LTS) | `.nvmrc`, `engines.node` in `package.json` |
+| Node.js | 26.14.0 (LTS) | `.nvmrc`, `engines.node` in `package.json` |
 | pnpm | exact version | `packageManager` in `package.json` |
 | Git | current release | – |
 | GitHub CLI (`gh`) | current release | – |
@@ -16,8 +16,8 @@ How to set up and work on the `pane` repository. For the rules of collaboration 
 ### Windows (PowerShell, nvm-windows)
 
 ```powershell
-nvm install 26.13.1
-nvm use 26.13.1
+nvm install 26.14.0
+nvm use 26.14.0
 npm install -g pnpm@<version from packageManager>
 ```
 
