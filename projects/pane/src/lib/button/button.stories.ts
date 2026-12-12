@@ -9,7 +9,7 @@ const meta: Meta<PnButton> = {
     docs: {
       description: {
         component:
-          'Pill-shaped button on the native `<button>`: `<button pnButton variant="tinted">…</button>`. `filled` is the one primary action of a screen; `destructive` is `danger` text on thick glass, never filled red. `loading` shows a spinner and disables the button. Labels start with a verb, in sentence case, on one line.',
+          'Pill-shaped button on the native `<button>`: `<button pnButton variant="tinted">…</button>`. `filled` is the one primary action of a screen; `destructive` is `danger` text on thick glass, never filled red. `loading` shows a spinner and disables the button. `trailingIcon` puts an icon after the label. Labels start with a verb, in sentence case, on one line.',
       },
     },
   },
@@ -40,10 +40,15 @@ export const Playground: Story = {
       options: ['none', ...Object.keys(PN_ICON_PATHS)],
       mapping: { none: undefined },
     },
+    trailingIcon: {
+      control: 'select',
+      options: ['none', ...Object.keys(PN_ICON_PATHS)],
+      mapping: { none: undefined },
+    },
   },
   render: (args) => ({
     props: args,
-    template: `<button pnButton [variant]="variant" [size]="size" [block]="block" [loading]="loading" [disabled]="disabled" [icon]="icon">{{ text }}</button>`,
+    template: `<button pnButton [variant]="variant" [size]="size" [block]="block" [loading]="loading" [disabled]="disabled" [icon]="icon" [trailingIcon]="trailingIcon">{{ text }}</button>`,
   }),
 };
 
@@ -100,6 +105,26 @@ export const SizesAndStates: Story = {
         <span class="ov-label t-caption">lg block – final actions at the bottom</span>
         <button pnButton size="lg" block>Book appointment</button>
         <button pnButton variant="tinted" size="lg" block>Not now</button>
+      </div>
+    </div>`,
+  }),
+};
+
+/** Trailing icon (3.19.0): a chevron for a button that opens a choice, an arrow that leads on; a long label is cut, the icon stays. */
+export const TrailingIcon: Story = {
+  render: () => ({
+    styles: [...styles, `.ov-narrow { display: flex; max-width: 180px; }`],
+    template: `<div class="ov">
+      <div class="ov-row">
+        <span class="ov-label t-caption">opens a choice · leads on</span>
+        <button pnButton variant="plain" size="sm" trailingIcon="chevron-down" aria-haspopup="dialog">Private</button>
+        <button pnButton variant="tinted" trailingIcon="arrow-right">Continue</button>
+      </div>
+      <div class="ov-row">
+        <span class="ov-label t-caption">long label, cut with “…”</span>
+        <div class="ov-narrow">
+          <button pnButton variant="plain" size="sm" trailingIcon="chevron-down" aria-haspopup="dialog">Shared flat of the whole family</button>
+        </div>
       </div>
     </div>`,
   }),

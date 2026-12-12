@@ -8,7 +8,7 @@ const meta: Meta<PnTextField> = {
     docs: {
       description: {
         component:
-          'Single-line field with a visible label: `<pn-text-field label="Name" [(value)]="name" />` or with a form control. The placeholder is only an example. An error replaces the hint and says what to do. `prefix` and `suffix` put a short text such as the currency sign into the field. Sits on `bg` or `surface`, not on glass.',
+          'Single-line field with a visible label: `<pn-text-field label="Name" [(value)]="name" />` or with a form control. The placeholder is only an example. An error replaces the hint and says what to do. `prefix` and `suffix` put a short text such as the currency sign into the field. `describedBy` adds ids of elements of the app to the description. Sits on `bg` or `surface`, not on glass.',
       },
     },
   },
@@ -43,6 +43,26 @@ export const PrefixAndSuffix: StoryObj<PnTextField> = {
       <pn-text-field label="Interest rate in %" suffix="%" value="2.5" inputmode="decimal" />
       <pn-text-field label="Target" prefix="€" placeholder="0.00" inputmode="decimal" error="Enter an amount." />
       <pn-text-field label="Locked amount" suffix="€" value="12,50" disabled />
+    </div>`,
+  }),
+};
+
+/**
+ * Further descriptions (3.19.0): the password field is also described by the checklist of rules below it. The
+ * screen reader hears the hint first, then the rules.
+ */
+export const DescribedBy: StoryObj<PnTextField> = {
+  render: () => ({
+    styles: [
+      `.ov { display: grid; gap: var(--space-2); max-width: 420px; color: var(--ink); }
+       .ov-rules { margin: 0; padding-left: var(--space-5); color: var(--ink-muted); }`,
+    ],
+    template: `<div class="ov">
+      <pn-text-field label="New password" type="password" value="example" hint="Not the password of your e-mail" describedBy="story-rules" />
+      <ul id="story-rules" class="ov-rules t-footnote">
+        <li>At least 12 characters (not met)</li>
+        <li>Not one of the most common passwords (met)</li>
+      </ul>
     </div>`,
   }),
 };

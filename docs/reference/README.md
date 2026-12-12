@@ -4,13 +4,13 @@ Look-up material for Pane. Storybook shows every component live with all variant
 
 | Page | Content |
 |---|---|
-| [Components](components/) | One page per component (61 pages from the specification 3.18.0): what the consumer provides and the rules of use. |
-| [Angular components](angular-components.md) | Inputs, outputs and slots of every Angular component (62), ordered by use in FinTrack. |
+| [Components](components/) | One page per component (62 pages from the specification 3.19.0): what the consumer provides and the rules of use. |
+| [Angular components](angular-components.md) | Inputs, outputs and slots of every Angular component (63), ordered by use in FinTrack. |
 | [Tokens](tokens.md) | All design tokens with light and dark value and usage. |
 | [Icons](icons.md) | The 58 icons, the SVG files and how to add your own. |
 | [Brand assets](brand-assets.md) | Logo, mark and app icons. |
 | [Storybook plan](storybook-plan.md) | Structure of the Storybook and the visual comparison. |
-| [Specification changelog](spec-changelog.md) | History of the Pane specification 1.0.0 – 3.18.0 (the package has its own `CHANGELOG.md`). |
+| [Specification changelog](spec-changelog.md) | History of the Pane specification 1.0.0 – 3.19.0 (the package has its own `CHANGELOG.md`). |
 
 ## Source and changes
 
@@ -22,5 +22,5 @@ The component pages, `angular-components.md`, `storybook-plan.md` and `spec-chan
 
 ## Known gaps of the specification
 
-- `angular-components.md` lists 62 components, the specification has 61 pages: `MultiSelect`, `AvatarGroup` and `Toaster` have no page of their own (they are described with `Select`, `Avatar` and `Toast`); `AppearanceSettings` and `PaletteSwitch` have pages but no types in `index.d.ts` (the API of the port is in `angular-components.md`).
+- `angular-components.md` lists 63 components, the specification has 62 pages: `MultiSelect`, `AvatarGroup` and `Toaster` have no page of their own (they are described with `Select`, `Avatar` and `Toast`); `AppearanceSettings` and `PaletteSwitch` have pages but no types in `index.d.ts` (the API of the port is in `angular-components.md`).
 - In the icon SVG files, `trending-up`, `banknote` and `grid` use `currentColor` instead of `ink` (see [icons](icons.md)).

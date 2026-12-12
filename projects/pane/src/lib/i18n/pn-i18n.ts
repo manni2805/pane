@@ -58,6 +58,10 @@ export interface PnTexts {
   accentBerry: string;
   softerChartColours: string;
   lowerContrast: string;
+  /** SectionHeader: the visible text of “Show all” */
+  showAll: string;
+  /** SectionHeader: the screen-reader label of “Show all”, starting with the visible text */
+  showAllOf: (what: string) => string;
 }
 
 export type PnLang = 'de' | 'en';
@@ -117,6 +121,8 @@ export const PN_TEXTS_DE: PnTexts = {
   accentBerry: 'Beere',
   softerChartColours: 'Weichere Diagramme',
   lowerContrast: 'Schwächerer Kontrast',
+  showAll: 'Alle anzeigen',
+  showAllOf: (what) => `Alle anzeigen: ${what}`,
 };
 
 export const PN_TEXTS_EN: PnTexts = {
@@ -174,6 +180,8 @@ export const PN_TEXTS_EN: PnTexts = {
   accentBerry: 'Berry',
   softerChartColours: 'Softer chart colours',
   lowerContrast: 'Lower contrast',
+  showAll: 'Show all',
+  showAllOf: (what) => `Show all ${what}`,
 };
 
 /** Optional override per language, e.g. `{ provide: PN_TEXTS, useValue: { en: { ...PN_TEXTS_EN, close: 'Done' } } }`. */

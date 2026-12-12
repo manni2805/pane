@@ -41,6 +41,7 @@ Selector: `button[pnButton]` · extends `React.ButtonHTMLAttributes<HTMLButtonEl
 | Input | `block` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Input | `icon` | `IconName`; custom SVG via `<ng-content select="[pnIcon]">` |
 | Input | `loading` | `boolean` · `input(false, { transform: booleanAttribute })` |
+| Input | `trailingIcon` | `IconName`; a decorative icon after the label, e.g. `chevron-down` (3.19.0) |
 
 ### ListRow · used 72× in FinTrack
 
@@ -56,6 +57,7 @@ Selector: `pn-list-row`
 | Slot | `[pnTrailing]` | `<ng-content select="[pnTrailing]">` |
 | Input | `chevron` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Input | `selected` | `boolean` · `input(false, { transform: booleanAttribute })` |
+| Input | `disabled` | `boolean` · `input(false, { transform: booleanAttribute })`; faded, no click, no focus; a button row is a disabled button with `aria-disabled` (3.19.0) |
 | Event | `(click)` | native click event on the host; when clickable the host gets `role="button"`, `tabindex=0` and Enter/Space |
 
 ### List · used 60× in FinTrack
@@ -152,6 +154,7 @@ Selector: `pn-text-field (wraps <input>)` · extends `React.InputHTMLAttributes<
 | Input | `icon` | `IconName`; custom SVG via `<ng-content select="[pnIcon]">` |
 | Input | `prefix` | `string`; short text before the value, e.g. `€` (3.18.0) |
 | Input | `suffix` | `string`; short text after the value, e.g. `€` (3.18.0) |
+| Input | `describedBy` | `string`; ids of further describing elements, separated by spaces, appended to `aria-describedby` (3.19.0) |
 
 ### Select · used 16× in FinTrack
 
@@ -303,6 +306,7 @@ Selector: `pn-avatar`
 | Input | `src` | `string` |
 | Input | `initials` | `string` |
 | Input | `size` | `'sm' ∣ 'md' ∣ 'lg'` |
+| Input | `shape` | `'circle' ∣ 'square'`, default `'circle'`; `square` for logos (3.19.0) |
 
 ### NavBar · used 4× in FinTrack
 
@@ -563,6 +567,18 @@ Selector: `pn-app-shell`
 | Input | `bleed` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Input | `label` | `string` |
 | Content | `<ng-content>` | main content |
+
+### SectionHeader · new in 3.19.0
+
+Selector: `pn-section-header` · not in `index.d.ts`; the API follows `components/SectionHeader.md`
+
+| Kind | Name | Type / note |
+|---|---|---|
+| Input | `title` (required) | `string` |
+| Input | `level` | `number` · `input(2, { transform: numberAttribute })`; clamped to 2–6 (`PnSectionLevel`) |
+| Input | `showAll` | `string`; what “Show all” shows – shows the built-in button with the label “Show all {what}” |
+| Output | `showAllClick` | `output<void>()`; React `onShowAll: () => void` |
+| Slot | `[pnAction]` | `<ng-content select="[pnAction]">`; one action of its own, e.g. `<button pnButton pnAction variant="tinted" size="sm">` |
 
 ### Glass
 

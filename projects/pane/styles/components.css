@@ -1243,6 +1243,24 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
 .pn-field-affix + input { margin-inline-start: calc(var(--space-1) - var(--space-2)); }
 .pn-field input:has(+ .pn-field-affix) { margin-inline-end: calc(var(--space-1) - var(--space-2)); }
 
+/* 3.19.0 SectionHeader: a heading on the left (title-2 for level 2, title-3 below, set by the t- classes) and at most
+   one action on the right. The title wraps and is never cut; the action keeps its width. */
+.pn-section-head { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-2); }
+.pn-section-head[hidden] { display: none; }
+.pn-section-title { flex: 1; min-width: 0; margin: 0; color: var(--ink); overflow-wrap: anywhere; hyphens: manual; }
+.pn-section-head > :not(.pn-section-title) { flex: none; }
+
+/* 3.19.0 ListRow: a disabled row fades like every disabled control and stays readable. The list item takes no pointer
+   events (inherited by the row), so a click reaches neither the row nor a (click) listener on the list item. */
+.pn-row-item-disabled { pointer-events: none; }
+.pn-row-item-disabled > .pn-row { opacity: var(--opacity-disabled); }
+
+/* 3.19.0 Avatar: the square shape for logos of brands, banks and places. Neutral surface-2 with ink, not the accent,
+   so that the tile also holds on a selected row; the logo is shown whole. In the icon tile of a list row it fills it. */
+.pn-avatar-square { border-radius: var(--radius-xs); background: var(--surface-2); color: var(--ink); }
+.pn-avatar-square img { object-fit: contain; }
+.pn-row-icon > .pn-avatar-square { width: 100%; height: 100%; font-size: 13px; }
+
 /* ---------- Angular components: host elements and parts (until 0.1.x the components brought these rules themselves) ----------
    Angular writes component `styles` into <style> elements and static style attributes with setAttribute, both at
    runtime. A Content Security Policy with style-src 'self' and no nonce blocks both, so the rules live here instead.
