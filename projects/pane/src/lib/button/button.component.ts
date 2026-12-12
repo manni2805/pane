@@ -6,9 +6,9 @@ import {
   computed,
   input,
 } from '@angular/core';
-import type { IconName } from '../../icons/pane-icons';
-import { PnIcon } from '../icon/icon.component';
-import { PnSpinner } from '../spinner/spinner.component';
+import type { IconName } from '@manni2805/pane/core';
+import { PnIcon } from '@manni2805/pane/icon';
+import { PnSpinner } from '@manni2805/pane/spinner';
 
 /**
  * Pane `Button` as an attribute component on the native `<button>`:

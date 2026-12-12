@@ -8,9 +8,9 @@ import {
   type AfterContentChecked,
   type TemplateRef,
 } from '@angular/core';
-import { PnAmount } from '../amount/amount.component';
-import { PnBadge } from '../badge/badge.component';
-import { projected } from '../util/projected';
+import { PnAmount } from '@manni2805/pane/amount';
+import { PnBadge } from '@manni2805/pane/badge';
+import { projected } from '@manni2805/pane/internal/util';
 
 export type PnStatDeltaTone = 'neutral' | 'success' | 'warning' | 'danger';
 

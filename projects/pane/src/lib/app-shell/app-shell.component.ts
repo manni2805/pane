@@ -7,8 +7,8 @@ import {
   input,
   model,
 } from '@angular/core';
-import { PnSidebar, type PnNavItem, type PnNavSection } from '../sidebar/sidebar.component';
-import { PnTabBar } from '../tab-bar/tab-bar.component';
+import { PnSidebar, type PnNavItem, type PnNavSection } from '@manni2805/pane/sidebar';
+import { PnTabBar } from '@manni2805/pane/tab-bar';
 import type { PnMaterial } from '@manni2805/pane/core';
 
 /**

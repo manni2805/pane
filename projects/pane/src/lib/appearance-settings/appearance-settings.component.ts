@@ -10,15 +10,15 @@ import {
   model,
   viewChildren,
 } from '@angular/core';
-import { fieldId } from '../field/field-id';
-import { PnI18n } from '../i18n/pn-i18n';
-import { PnIcon } from '../icon/icon.component';
-import { PnListRow } from '../list-row/list-row.component';
-import { PnList } from '../list/list.component';
-import { PnPaletteDots } from '../palette-switch/palette-dots.component';
-import type { PnPalette } from '../palette-switch/palette-switch.component';
-import { PnSwitch } from '../switch/switch.component';
-import { rootSetting } from '../util/root-setting';
+import { fieldId } from '@manni2805/pane/internal/field';
+import { PnI18n } from '@manni2805/pane/core';
+import { PnIcon } from '@manni2805/pane/icon';
+import { PnListRow } from '@manni2805/pane/list-row';
+import { PnList } from '@manni2805/pane/list';
+import { ɵPnPaletteDots as PnPaletteDots } from '@manni2805/pane/palette-switch';
+import type { PnPalette } from '@manni2805/pane/palette-switch';
+import { PnSwitch } from '@manni2805/pane/switch';
+import { rootSetting } from '@manni2805/pane/internal/util';
 
 /** Accents of the design system; petrol is the default. */
 export type PnAccent = 'petrol' | 'blue' | 'violet' | 'berry';

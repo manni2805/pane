@@ -13,14 +13,16 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { PnI18n } from '../i18n/pn-i18n';
-import { PnIconButton } from '../icon-button/icon-button.component';
-import { PnHideEmpty } from '../overlay/hide-empty.directive';
-import { PnLayer } from '../overlay/layer.component';
-import { PnModal } from '../overlay/modal.directive';
-import { openAttribute } from '../overlay/open-attribute';
-import { presence } from '../overlay/presence';
-import { glassClass } from '../util/glass';
+import { PnI18n } from '@manni2805/pane/core';
+import { PnIconButton } from '@manni2805/pane/icon-button';
+import {
+  PnHideEmpty,
+  PnLayer,
+  PnModal,
+  openAttribute,
+  presence,
+} from '@manni2805/pane/internal/overlay';
+import { glassClass } from '@manni2805/pane/internal/util';
 
 let nextId = 0;
 

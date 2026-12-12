@@ -17,14 +17,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
-import type { IconName } from '../../icons/pane-icons';
-import { PnButton } from '../button/button.component';
-import { PnCheckbox } from '../checkbox/checkbox.component';
-import { PnFieldHint } from '../field/field-hint.component';
-import { fieldId } from '../field/field-id';
-import { PnI18n } from '../i18n/pn-i18n';
-import { PnIcon } from '../icon/icon.component';
-import type { PnSelectOption } from '../select/select.component';
+import type { IconName } from '@manni2805/pane/core';
+import { PnButton } from '@manni2805/pane/button';
+import { PnCheckbox } from '@manni2805/pane/checkbox';
+import { PnFieldHint, fieldId } from '@manni2805/pane/internal/field';
+import { PnI18n } from '@manni2805/pane/core';
+import { PnIcon } from '@manni2805/pane/icon';
+import type { PnSelectOption } from '@manni2805/pane/select';
 
 /** Greatest height of the list, as in components.css. */
 const LIST_MAX = 260;
