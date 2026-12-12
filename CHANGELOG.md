@@ -19,6 +19,7 @@ The package version is independent of the version of the Pane specification it i
 ### Changed
 
 - The package implements the Pane specification 3.19.0 (`PANE_SPEC_VERSION`), which adds the five features above to the component docs and `components.css`.
+- The package is split into secondary entry points ([ADR-0014](docs/adr/0014-secondary-entry-points.md)): one per component, named after it in kebab-case (`@manni2805/pane/button`, `@manni2805/pane/list-row`, …), and `@manni2805/pane/core` for the version, icon paths, i18n and shared types. Each is a module file of its own, so an app bundler puts the components a lazy page uses into that page's chunk instead of the initial one (FinTrack: 46 kB less Pane in `main`, initial bundle 534 → 497 kB). `@manni2805/pane` re-exports all of them with the same names as before, so existing imports keep working; importing from the entry points directly is optional and loads the same code. Entry points below `@manni2805/pane/internal/` and names starting with `ɵ` are not API.
 - Development: Node.js 26.13.1 → 26.14.0 (`.nvmrc`, `engines`). The published package is unchanged; contributors switch with `nvm install 26.14.0` and `nvm use 26.14.0`.
 
 ## [0.2.1] - 2026-12-08

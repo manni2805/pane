@@ -52,6 +52,8 @@ export class App {}
 
 Run the app: you see a petrol button with Pane's type and radius.
 
+`PnButton` can also be imported from its own entry point, `@manni2805/pane/button`. Either way your app loads only the Pane components a page uses ([import paths](../reference/angular-components.md#import-paths)).
+
 ## 5. Switch to English
 
 ```ts

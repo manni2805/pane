@@ -51,9 +51,12 @@ Some commands are introduced step by step during the initial setup; if a script 
 
 ```
 projects/pane/            the library
-  src/lib/<component>/    one folder per component: *.component.ts, *.spec.ts, *.stories.ts
-  src/lib/i18n/           PnI18n service and built-in texts (PN_TEXTS_DE / EN)
-  src/icons/              icon paths and the IconName type
+  src/lib/<component>/    one folder and entry point per component (@manni2805/pane/<component>):
+                          index.ts, *.component.ts, *.spec.ts, *.stories.ts
+  src/lib/core/           entry point @manni2805/pane/core: version, icons, i18n, shared types
+  src/lib/i18n/           PnI18n service and built-in texts (PN_TEXTS_DE / EN), part of core
+  src/icons/              icon paths and the IconName type, part of core
+  src/public-api.ts       primary entry @manni2805/pane: re-exports every public entry point
   styles/                 tokens.json (source), tokens.css (generated), components.css
   fonts/                  Geist variable fonts (OFL)
 assets/icons, assets/brand  SVG files for design tools and native projects
