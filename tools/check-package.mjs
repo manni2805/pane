@@ -100,6 +100,8 @@ export function checkPackage({ source, built, files }) {
     for (const specifier of importsOf(files[file])) {
       if (specifier.startsWith('.'))
         problems.push(`${file} imports "${specifier}"; use the package specifier`);
+      else if (specifier === source.name)
+        problems.push(`${file} imports the primary entry "${specifier}", which re-exports it`);
       else if (specifier.startsWith(`${source.name}/`)) {
         const subpath = `./${specifier.slice(source.name.length + 1)}`;
         if (!subpaths.has(subpath))

@@ -44,9 +44,11 @@ export default tseslint.config(
     },
   },
   {
-    // Every folder below projects/pane/src/lib is an entry point (ADR-0014). Library sources import
-    // other entry points by package specifier: a relative path into another folder would make the
-    // build move the shared module into an extra chunk file. Specs and stories are not packaged.
+    // The folders below projects/pane/src/lib are entry points (ADR-0014; i18n belongs to core, the
+    // shared parts are published as internal/*). Library sources import other entry points by
+    // package specifier: a relative path into another folder would make the build move the shared
+    // module into an extra chunk file, and the primary entry would close a cycle. Specs and stories
+    // are not packaged.
     files: ['projects/pane/src/**/*.ts'],
     ignores: ['**/*.spec.ts', '**/*.stories.ts', 'projects/pane/src/lib/core/index.ts'],
     rules: {
@@ -58,6 +60,11 @@ export default tseslint.config(
               regex: '(^|/)\\.\\./',
               message:
                 'Import another entry point by its package specifier, e.g. @manni2805/pane/icon (ADR-0014).',
+            },
+            {
+              regex: '^@manni2805/pane$',
+              message:
+                'The primary entry re-exports every entry point; import the entry point itself, e.g. @manni2805/pane/core (ADR-0014).',
             },
           ],
         },

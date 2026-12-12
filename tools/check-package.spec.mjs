@@ -173,18 +173,40 @@ describe('checkPackage', () => {
     const dist = built((d) => {
       d.files['fesm2022/manni2805-pane.mjs'] = [
         '// a comment',
-        'import { PnSlidePick as ɵPnSlidePick } from "@manni2805/pane/internal/slide";',
+        'import { glassClass as ɵglassClass } from "@manni2805/pane/internal/util";',
         'export * from "@manni2805/pane/core";',
         'export {',
         '  PnButton',
         '} from "@manni2805/pane/button";',
-        'export { ɵPnSlidePick };',
+        'export { ɵglassClass };',
         '',
       ].join('\n');
       return d;
     });
+    expect(check(dist)).toEqual([]);
+  });
+
+  it('rejects imports of an entry point the package does not export from the primary entry', () => {
+    const dist = built((d) => {
+      d.files['fesm2022/manni2805-pane.mjs'] += '\nexport * from "@manni2805/pane/internal/slide";';
+      return d;
+    });
     expect(check(dist)).toEqual([
       'fesm2022/manni2805-pane.mjs imports "@manni2805/pane/internal/slide", which is not an entry point',
+    ]);
+  });
+
+  it('rejects imports of the primary entry by the other entry points: a cycle', () => {
+    const dist = built((d) => {
+      d.files['fesm2022/manni2805-pane-button.mjs'] =
+        'import { PnI18n } from "@manni2805/pane";\nclass PnButton {}\nexport { PnButton };';
+      d.files['types/manni2805-pane-button.d.ts'] =
+        "import { PnI18n } from '@manni2805/pane';\nexport declare class PnButton {}";
+      return d;
+    });
+    expect(check(dist)).toEqual([
+      'fesm2022/manni2805-pane-button.mjs imports the primary entry "@manni2805/pane", which re-exports it',
+      'types/manni2805-pane-button.d.ts imports the primary entry "@manni2805/pane", which re-exports it',
     ]);
   });
 });
