@@ -8,8 +8,8 @@ import {
   input,
   numberAttribute,
 } from '@angular/core';
-import { PnI18n } from '../i18n/pn-i18n';
-import { glassClass } from '../util/glass';
+import { PnI18n } from '@manni2805/pane/core';
+import { glassClass } from '@manni2805/pane/internal/util';
 
 /**
  * Pane `PageDots`, the page indicator of an image sequence: `<pn-page-dots [count]="4" [current]="page()" />`.

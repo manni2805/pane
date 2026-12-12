@@ -17,13 +17,10 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import type { IconName } from '../../icons/pane-icons';
-import { PnIcon } from '../icon/icon.component';
-import { PnLayer } from '../overlay/layer.component';
-import { PnModal } from '../overlay/modal.directive';
-import { openAttribute } from '../overlay/open-attribute';
-import { presence } from '../overlay/presence';
-import { glassClass } from '../util/glass';
+import type { IconName } from '@manni2805/pane/core';
+import { PnIcon } from '@manni2805/pane/icon';
+import { PnLayer, PnModal, openAttribute, presence } from '@manni2805/pane/internal/overlay';
+import { glassClass } from '@manni2805/pane/internal/util';
 import { PnMenuHold } from './menu-hold';
 
 export interface PnMenuItem {

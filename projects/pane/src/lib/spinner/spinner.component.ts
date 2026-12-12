@@ -7,7 +7,7 @@ import {
   input,
   numberAttribute,
 } from '@angular/core';
-import { PnI18n } from '../i18n/pn-i18n';
+import { PnI18n } from '@manni2805/pane/core';
 
 /** Pane `Spinner` (markup as in components/bundle.js). The default label follows the language (`PnI18n`). */
 @Component({

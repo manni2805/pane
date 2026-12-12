@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
-import { numberOr } from '../util/number-or';
+import { numberOr } from '@manni2805/pane/internal/util';
 
 /**
  * Pane `StatGroup`, a row of two to four `<pn-stat>` with the most important number first. Tiles grow with

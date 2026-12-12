@@ -9,9 +9,9 @@ import {
   inject,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { PnTextControl } from '../field/field-control';
-import { PnI18n } from '../i18n/pn-i18n';
-import { PnIcon } from '../icon/icon.component';
+import { PnTextControl } from '@manni2805/pane/internal/field';
+import { PnI18n } from '@manni2805/pane/core';
+import { PnIcon } from '@manni2805/pane/icon';
 
 /**
  * Pane `SearchField`: `<pn-search-field placeholder="Search bookings" [(value)]="query" />` or with a form

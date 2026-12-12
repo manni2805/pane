@@ -10,7 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { playOnce } from '../util/play-once';
+import { playOnce } from '@manni2805/pane/internal/util';
 
 /**
  * Pane `Switch` for settings that take effect immediately: `<pn-switch label="Notifications" [(checked)]="on" />`

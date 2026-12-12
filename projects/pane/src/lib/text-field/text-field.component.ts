@@ -7,10 +7,9 @@ import {
   input,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import type { IconName } from '../../icons/pane-icons';
-import { PnTextControl } from '../field/field-control';
-import { PnFieldHint } from '../field/field-hint.component';
-import { PnIcon } from '../icon/icon.component';
+import type { IconName } from '@manni2805/pane/core';
+import { PnTextControl, PnFieldHint } from '@manni2805/pane/internal/field';
+import { PnIcon } from '@manni2805/pane/icon';
 
 /**
  * Pane `TextField`: `<pn-text-field label="Name" hint="As on the card" [(value)]="name" />` or with a form

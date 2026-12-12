@@ -7,10 +7,13 @@ import {
   input,
 } from '@angular/core';
 import type { PnChartFormat, PnChartSurface } from '@manni2805/pane/core';
-import { chartFormat, chartSeriesClass } from '../chart/chart-format';
-import { chartNumber } from '../chart/chart-marks';
-import { chartShares } from '../chart/chart-shares';
-import { PnI18n } from '../i18n/pn-i18n';
+import {
+  chartFormat,
+  chartSeriesClass,
+  chartNumber,
+  chartShares,
+} from '@manni2805/pane/internal/chart';
+import { PnI18n } from '@manni2805/pane/core';
 
 export interface PnShareBarPart {
   label: string;

@@ -9,10 +9,9 @@ import {
   model,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import type { IconName } from '../../icons/pane-icons';
-import { PnFieldControl } from '../field/field-control';
-import { PnFieldHint } from '../field/field-hint.component';
-import { PnIcon } from '../icon/icon.component';
+import type { IconName } from '@manni2805/pane/core';
+import { PnFieldControl, PnFieldHint } from '@manni2805/pane/internal/field';
+import { PnIcon } from '@manni2805/pane/icon';
 
 export interface PnSelectOption {
   value: string;
