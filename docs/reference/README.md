@@ -4,13 +4,13 @@ Look-up material for Pane. Storybook shows every component live with all variant
 
 | Page | Content |
 |---|---|
-| [Components](components/) | One page per component (62 pages from the specification 3.19.0): what the consumer provides and the rules of use. |
+| [Components](components/) | One page per component (62 pages from the specification 3.20.0): what the consumer provides and the rules of use. |
 | [Angular components](angular-components.md) | Inputs, outputs and slots of every Angular component (63), ordered by use in FinTrack. |
 | [Tokens](tokens.md) | All design tokens with light and dark value and usage. |
 | [Icons](icons.md) | The 58 icons, the SVG files and how to add your own. |
 | [Brand assets](brand-assets.md) | Logo, mark and app icons. |
 | [Storybook plan](storybook-plan.md) | Structure of the Storybook and the visual comparison. |
-| [Specification changelog](spec-changelog.md) | History of the Pane specification 1.0.0 – 3.19.0 (the package has its own `CHANGELOG.md`). |
+| [Specification changelog](spec-changelog.md) | History of the Pane specification 1.0.0 – 3.20.0 (the package has its own `CHANGELOG.md`). |
 
 ## Source and changes
 

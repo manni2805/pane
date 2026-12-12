@@ -8,6 +8,14 @@ Pane has a version number following the pattern major.minor.patch. In code it is
 
 Every app notes which version it is on and upgrades deliberately. Every change to the system gets an entry here, newest first.
 
+## 3.20.0 – 12 December 2026
+
+A narrow exception to an existing rule, found in FinTrack's re-login dialog. Existing tokens, classes and properties keep working.
+
+**Changed**
+- `Dialog`: still not for forms – except signing in again after the session expired during an input. That dialog holds a short form (the known e-mail and the password) in a native `<form>`, Enter submits, “Sign in” is the `primary` action and the safe action names the consequence (“Discard input”); it may ignore Escape, since closing would lose the input. All other input stays in a `Sheet`.
+- `Pane.version` is `3.20.0`.
+
 ## 3.19.0 – 10 December 2026
 
 New: five generic building blocks FinTrack asked for instead of building them itself. Existing tokens, classes and properties keep working.
