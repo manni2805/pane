@@ -57,6 +57,7 @@ The exported names and kinds of `@manni2805/pane` were compared with the TypeScr
 - Bad: a new component needs three more lines: `index.ts` in its folder, a key in `exports` and a line in `public-api.ts` (the `new-component-tdd` skill lists them).
 - Bad: the package has about 70 module files instead of one, and the tarball grows from 398 kB to 446 kB (source maps, one header per file); the code an app loads does not grow.
 - Bad: the internal entry points are visible in `exports`; only the documentation and the `internal/` path mark them as not public.
+- Bad: the type declarations of the primary entry re-export the other entry points by subpath (`export * from "@manni2805/pane/core"`), and the per-folder `package.json` files the builder writes for older tools are not published (`.npmignore`). An app has to resolve types through `exports`, that is `moduleResolution` `bundler`, `node16` or `nodenext`; Angular 22 projects use `bundler`. With the old `node` (node10) resolution the single `.d.ts` of 0.2.x worked, the split one does not.
 - Removing the re-exports from the primary entry would be a breaking change; it is not planned.
 
 ## More information

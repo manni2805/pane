@@ -30,7 +30,7 @@ import { PnI18n } from '@manni2805/pane/core';
 
 | Entry point | Exports |
 |---|---|
-| `@manni2805/pane` | everything below |
+| `@manni2805/pane` | every public entry point below – not `internal/*` and no `ɵ` names (except `ɵPnSlidePick`, as before) |
 | `@manni2805/pane/core` | `PANE_SPEC_VERSION`, `PN_ICON_PATHS`, `IconName`, `PnI18n`, `PN_TEXTS`, `PN_TEXTS_DE`, `PN_TEXTS_EN`, `PnTexts`, `PnLang`, `PnMaterial`, `PnChartFormat`, `PnChartSurface` |
 | `@manni2805/pane/<component>` | the component and its types, services and tokens, e.g. `@manni2805/pane/icon` (`PnIcon`, `PN_ICONS`), `@manni2805/pane/sheet` (`PnSheet`, `PnSheetComponent`, `PnSheetOffline`, `PnSheetRef`, `PN_SHEET_DATA`), `@manni2805/pane/toast` (`PnToast`, `PnToastComponent`), `@manni2805/pane/appearance-settings` |
 | `@manni2805/pane/internal/*` | building blocks the components share; **not API**, may change in any release – do not import them |
