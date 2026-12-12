@@ -6,8 +6,7 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { PN_ICON_PATHS } from '../../icons/pane-icons';
-import { PnI18n } from '../i18n/pn-i18n';
+import { PN_ICON_PATHS, PnI18n } from '@manni2805/pane/core';
 
 export interface PnBreadcrumbItem {
   label: string;

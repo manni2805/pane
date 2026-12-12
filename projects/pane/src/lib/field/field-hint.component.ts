@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
-import { PnIcon } from '../icon/icon.component';
+import { PnIcon } from '@manni2805/pane/icon';
 
 /** Internal: the line below a field. An error replaces the hint and gets the warning icon. */
 @Component({

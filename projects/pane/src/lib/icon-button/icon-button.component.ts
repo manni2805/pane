@@ -7,12 +7,10 @@ import {
   inject,
   input,
 } from '@angular/core';
-import type { IconName } from '../../icons/pane-icons';
-import { PnI18n } from '../i18n/pn-i18n';
-import { PnIcon } from '../icon/icon.component';
-import { countText } from '../util/count-text';
-import type { PnMaterial } from '@manni2805/pane/core';
-import { glassClass } from '../util/glass';
+import type { IconName, PnMaterial } from '@manni2805/pane/core';
+import { PnI18n } from '@manni2805/pane/core';
+import { PnIcon } from '@manni2805/pane/icon';
+import { countText, glassClass } from '@manni2805/pane/internal/util';
 
 /**
  * Pane `IconButton` on the native `<button>`: `<button pnIconButton icon="bell" label="Notifications" [badge]="3"></button>`.

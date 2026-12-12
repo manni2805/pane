@@ -12,8 +12,8 @@ import {
   signal,
   type OnInit,
 } from '@angular/core';
-import { PnI18n } from '../i18n/pn-i18n';
-import { PnIcon } from '../icon/icon.component';
+import { PnI18n } from '@manni2805/pane/core';
+import { PnIcon } from '@manni2805/pane/icon';
 import {
   addDays,
   addMonths,

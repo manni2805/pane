@@ -10,8 +10,8 @@ import {
   type OnInit,
 } from '@angular/core';
 import { outputFromObservable } from '@angular/core/rxjs-interop';
-import type { IconName } from '../../icons/pane-icons';
-import { PnIcon } from '../icon/icon.component';
+import type { IconName } from '@manni2805/pane/core';
+import { PnIcon } from '@manni2805/pane/icon';
 
 /**
  * Pane `ListRow` inside a `pn-list`: `<pn-list-row title="Account" icon="user" chevron (click)="open()" />`.

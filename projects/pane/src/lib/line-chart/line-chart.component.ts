@@ -10,20 +10,29 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { chartFit, chartFrame, chartThin, chartTicks, chartWhole } from '../chart/chart-axis';
-import { chartBox } from '../chart/chart-box';
-import type { PnChartFormat, PnChartSurface } from '@manni2805/pane/core';
-import { chartFormat, chartSeriesClass, chartSize } from '../chart/chart-format';
-import { chartLinePath, chartNumber, chartRound } from '../chart/chart-marks';
 import {
+  chartFit,
+  chartFrame,
+  chartThin,
+  chartTicks,
+  chartWhole,
+  chartBox,
+  chartFormat,
+  chartSeriesClass,
+  chartSize,
+  chartLinePath,
+  chartNumber,
+  chartRound,
   type ChartTipRow,
   PnChartLegend,
   PnChartTable,
   PnChartTip,
   placeChartTip,
-} from '../chart/chart-parts';
-import { ChartReadout, PnChartPlot } from '../chart/chart-readout';
-import { PnI18n } from '../i18n/pn-i18n';
+  ChartReadout,
+  PnChartPlot,
+} from '@manni2805/pane/internal/chart';
+import type { PnChartFormat, PnChartSurface } from '@manni2805/pane/core';
+import { PnI18n } from '@manni2805/pane/core';
 
 export interface PnLineChartSeries {
   name: string;

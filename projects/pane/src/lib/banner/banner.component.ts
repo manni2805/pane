@@ -13,9 +13,9 @@ import {
   type OnInit,
 } from '@angular/core';
 import { outputFromObservable } from '@angular/core/rxjs-interop';
-import type { IconName } from '../../icons/pane-icons';
-import { PnI18n } from '../i18n/pn-i18n';
-import { PnIcon } from '../icon/icon.component';
+import type { IconName } from '@manni2805/pane/core';
+import { PnI18n } from '@manni2805/pane/core';
+import { PnIcon } from '@manni2805/pane/icon';
 
 export interface PnBannerAction {
   label: string;

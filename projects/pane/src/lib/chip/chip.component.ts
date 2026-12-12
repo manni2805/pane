@@ -8,10 +8,9 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import type { IconName } from '../../icons/pane-icons';
-import { PnIcon } from '../icon/icon.component';
-import { glassClass } from '../util/glass';
-import { playOnce } from '../util/play-once';
+import type { IconName } from '@manni2805/pane/core';
+import { PnIcon } from '@manni2805/pane/icon';
+import { glassClass, playOnce } from '@manni2805/pane/internal/util';
 
 /**
  * Pane `Chip`, a toggleable filter of thin glass: `<pn-chip icon="heart" [(selected)]="on">Favourites</pn-chip>` and as

@@ -6,7 +6,7 @@ import {
   input,
 } from '@angular/core';
 import type { PnMaterial } from '@manni2805/pane/core';
-import { glassClass } from '../util/glass';
+import { glassClass } from '@manni2805/pane/internal/util';
 
 /**
  * Pane `ActionBar`: glass bar at the bottom edge with the one action that completes the screen,
