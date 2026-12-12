@@ -17,6 +17,7 @@ Every decision that is not obvious from the code is recorded here as an ADR in t
 | [0011](0011-storybook-and-playwright-visual-tests.md) | Storybook with webpack, visual and axe tests with our own Playwright suite | accepted |
 | [0012](0012-publish-to-npm.md) | Publish to npm through trusted publishing, the first release by hand | accepted |
 | [0013](0013-no-runtime-component-styles.md) | Component CSS lives in components.css, no styles at runtime | accepted |
+| [0014](0014-secondary-entry-points.md) | Secondary entry points, one per component | accepted |
 
 ## Writing a new ADR
 
