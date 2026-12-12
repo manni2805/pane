@@ -44,6 +44,27 @@ export default tseslint.config(
     },
   },
   {
+    // Every folder below projects/pane/src/lib is an entry point (ADR-0014). Library sources import
+    // other entry points by package specifier: a relative path into another folder would make the
+    // build move the shared module into an extra chunk file. Specs and stories are not packaged.
+    files: ['projects/pane/src/**/*.ts'],
+    ignores: ['**/*.spec.ts', '**/*.stories.ts', 'projects/pane/src/lib/core/index.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '(^|/)\\.\\./',
+              message:
+                'Import another entry point by its package specifier, e.g. @manni2805/pane/icon (ADR-0014).',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['**/*.spec.ts', '**/*.stories.ts'],
     rules: {
       '@typescript-eslint/no-non-null-assertion': 'off',
