@@ -12,13 +12,8 @@ import {
 } from '@angular/core';
 import { chartFit, chartFrame, chartThin, chartTicks, chartWhole } from '../chart/chart-axis';
 import { chartBox } from '../chart/chart-box';
-import {
-  type PnChartFormat,
-  type PnChartSurface,
-  chartFormat,
-  chartSeriesClass,
-  chartSize,
-} from '../chart/chart-format';
+import type { PnChartFormat, PnChartSurface } from '@manni2805/pane/core';
+import { chartFormat, chartSeriesClass, chartSize } from '../chart/chart-format';
 import { chartLinePath, chartNumber, chartRound } from '../chart/chart-marks';
 import {
   type ChartTipRow,

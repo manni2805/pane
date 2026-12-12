@@ -1,13 +1,10 @@
 // Public API of the `@manni2805/pane` package. Everything an app may use is exported here;
 // the remaining components follow docs/reference/angular-components.md.
-export * from './lib/version';
-export * from './icons/pane-icons';
-export * from './lib/i18n/pn-i18n';
+export * from '@manni2805/pane/core';
 export * from './lib/icon/icon.component';
 export * from './lib/spinner/spinner.component';
 export * from './lib/button/button.component';
 export * from './lib/segmented/segmented.component';
-export type { PnMaterial } from './lib/util/glass';
 export * from './lib/icon-button/icon-button.component';
 export * from './lib/icon-group/icon-group.component';
 export * from './lib/badge/badge.component';
@@ -54,7 +51,6 @@ export * from './lib/sparkline/sparkline.component';
 export * from './lib/bar-chart/bar-chart.component';
 export * from './lib/line-chart/line-chart.component';
 export * from './lib/share-bar/share-bar.component';
-export type { PnChartFormat, PnChartSurface } from './lib/chart/chart-format';
 export * from './lib/nav-bar/nav-bar.component';
 export * from './lib/tab-bar/tab-bar.component';
 export * from './lib/sidebar/sidebar.component';
@@ -75,4 +71,4 @@ export * from './lib/carousel/carousel.component';
 export * from './lib/palette-switch/palette-switch.component';
 export * from './lib/appearance-settings/appearance-settings.component';
 // Internal host directive of PnSegmented; exported only so that tools can resolve it. Not part of the API.
-export { PnSlidePick as ɵPnSlidePick } from './lib/slide/slide-pick.directive';
+export { PnSlidePick as ɵPnSlidePick } from '@manni2805/pane/internal/slide';

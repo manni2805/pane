@@ -33,6 +33,11 @@
   ],
   "exports": {
     ".": "./src/public-api.ts",
+    "./core": "./src/lib/core/index.ts",
+    "./internal/chart": "./src/lib/chart/index.ts",
+    "./internal/overlay": "./src/lib/overlay/index.ts",
+    "./internal/slide": "./src/lib/slide/index.ts",
+    "./internal/util": "./src/lib/util/index.ts",
     "./styles/*": "./styles/*",
     "./fonts/*": "./fonts/*"
   }

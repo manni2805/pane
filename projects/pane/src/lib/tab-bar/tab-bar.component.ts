@@ -13,7 +13,8 @@ import { PnI18n } from '../i18n/pn-i18n';
 import { PnIcon } from '../icon/icon.component';
 import { PnSlidePick } from '../slide/slide-pick.directive';
 import { countText } from '../util/count-text';
-import { glassClass, type PnMaterial } from '../util/glass';
+import type { PnMaterial } from '@manni2805/pane/core';
+import { glassClass } from '../util/glass';
 
 export interface PnTabItem {
   value: string;

@@ -11,7 +11,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { glassClass, type PnMaterial } from '../util/glass';
+import type { PnMaterial } from '@manni2805/pane/core';
+import { glassClass } from '../util/glass';
 
 /**
  * Pane `NavBar`: glass header of a screen,

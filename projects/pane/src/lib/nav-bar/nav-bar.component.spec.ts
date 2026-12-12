@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import type { PnMaterial } from '../util/glass';
+import type { PnMaterial } from '@manni2805/pane/core';
 import { PnNavBar } from './nav-bar.component';
 
 @Component({

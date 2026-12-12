@@ -6,7 +6,8 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { type PnChartSurface, chartSize } from '../chart/chart-format';
+import type { PnChartSurface } from '@manni2805/pane/core';
+import { chartSize } from '../chart/chart-format';
 import { chartLinePath, chartNumber, chartRound } from '../chart/chart-marks';
 
 /** Room for the end dot and its ring. */

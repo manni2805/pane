@@ -6,12 +6,8 @@ import {
   inject,
   input,
 } from '@angular/core';
-import {
-  type PnChartFormat,
-  type PnChartSurface,
-  chartFormat,
-  chartSeriesClass,
-} from '../chart/chart-format';
+import type { PnChartFormat, PnChartSurface } from '@manni2805/pane/core';
+import { chartFormat, chartSeriesClass } from '../chart/chart-format';
 import { chartNumber } from '../chart/chart-marks';
 import { chartShares } from '../chart/chart-shares';
 import { PnI18n } from '../i18n/pn-i18n';
