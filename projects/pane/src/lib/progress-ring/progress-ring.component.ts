@@ -14,8 +14,7 @@ import {
   type AfterContentChecked,
   type TemplateRef,
 } from '@angular/core';
-import { numberOr } from '../util/number-or';
-import { projected } from '../util/projected';
+import { numberOr, projected } from '@manni2805/pane/internal/util';
 
 /**
  * Pane `ProgressRing` for a single goal, as a full circle or with `shape="half"` as a half ring:

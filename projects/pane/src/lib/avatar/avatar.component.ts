@@ -8,7 +8,7 @@ import {
   input,
   linkedSignal,
 } from '@angular/core';
-import { PnIcon } from '../icon/icon.component';
+import { PnIcon } from '@manni2805/pane/icon';
 
 /** Internal: the group around an avatar, which hides the avatars beyond `max`. */
 export interface PnAvatarParent {

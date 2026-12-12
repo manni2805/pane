@@ -6,7 +6,8 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { glassClass, type PnMaterial } from '../util/glass';
+import type { PnMaterial } from '@manni2805/pane/core';
+import { glassClass } from '@manni2805/pane/internal/util';
 
 /**
  * Pane `Glass`: the surface of everything that floats above the content, never of the content itself.

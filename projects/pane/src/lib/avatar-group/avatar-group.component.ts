@@ -9,8 +9,12 @@ import {
   input,
   numberAttribute,
 } from '@angular/core';
-import { PN_AVATAR_PARENT, PnAvatar, type PnAvatarParent } from '../avatar/avatar.component';
-import { PnI18n } from '../i18n/pn-i18n';
+import {
+  ɵPN_AVATAR_PARENT as PN_AVATAR_PARENT,
+  PnAvatar,
+  type ɵPnAvatarParent as PnAvatarParent,
+} from '@manni2805/pane/avatar';
+import { PnI18n } from '@manni2805/pane/core';
 
 /**
  * Pane `AvatarGroup`: overlapping avatars as direct children; those beyond `max` are summed up as “+3”.

@@ -6,7 +6,7 @@ import {
   input,
   numberAttribute,
 } from '@angular/core';
-import { numberOr } from '../util/number-or';
+import { numberOr } from '@manni2805/pane/internal/util';
 
 /** A missing or unusable value means “not measurable”; `0` is a value. */
 function optionalNumber(value: unknown): number | undefined {

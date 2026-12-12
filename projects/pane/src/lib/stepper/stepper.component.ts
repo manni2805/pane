@@ -13,8 +13,8 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { PnI18n } from '../i18n/pn-i18n';
-import { PnIcon } from '../icon/icon.component';
+import { PnI18n } from '@manni2805/pane/core';
+import { PnIcon } from '@manni2805/pane/icon';
 
 /**
  * Pane `Stepper` for small, exact quantities: `<pn-stepper label="Tickets" [(value)]="n" [max]="8" />` and as a form

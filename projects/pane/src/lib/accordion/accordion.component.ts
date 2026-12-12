@@ -8,8 +8,8 @@ import {
   model,
   type TemplateRef,
 } from '@angular/core';
-import { PnIcon } from '../icon/icon.component';
-import { asTemplate } from '../util/template-ref';
+import { PnIcon } from '@manni2805/pane/icon';
+import { asTemplate } from '@manni2805/pane/internal/util';
 
 export interface PnAccordionItem {
   title: string | TemplateRef<unknown>;

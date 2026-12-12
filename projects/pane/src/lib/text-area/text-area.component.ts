@@ -7,8 +7,7 @@ import {
   numberAttribute,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { PnTextControl } from '../field/field-control';
-import { PnFieldHint } from '../field/field-hint.component';
+import { PnTextControl, PnFieldHint } from '@manni2805/pane/internal/field';
 
 /**
  * Pane `TextArea`: `<pn-text-area label="Note" hint="At most 280 characters." [(value)]="note" />` or with a

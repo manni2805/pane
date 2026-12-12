@@ -8,8 +8,8 @@ import {
   numberAttribute,
   output,
 } from '@angular/core';
-import { PnButton } from '../button/button.component';
-import { PnI18n } from '../i18n/pn-i18n';
+import { PnButton } from '@manni2805/pane/button';
+import { PnI18n } from '@manni2805/pane/core';
 
 /** Heading levels of a section; level 1 is the title of the screen in the `NavBar`. */
 export type PnSectionLevel = 2 | 3 | 4 | 5 | 6;

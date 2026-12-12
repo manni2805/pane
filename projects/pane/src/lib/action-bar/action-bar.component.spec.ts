@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PnButton } from '../button/button.component';
-import type { PnMaterial } from '../util/glass';
+import type { PnMaterial } from '@manni2805/pane/core';
 import { PnActionBar } from './action-bar.component';
 
 @Component({

@@ -17,6 +17,26 @@ As of 30 Nov 2026 · based on Pane 3.17.0, `components/index.d.ts` (React). Gene
 - Language: Pane ≥ 3.17.0 reads `<html lang>` for number/date formats and its built-in texts (e.g. “Reset”, “Close”, “and n more”). In Angular these built-in texts come from a `PN_TEXTS` injection token with German and English defaults; apps may override them.
 - Same tests as in the prototype: visual comparison per component in Storybook (see `storybook-plan.md`).
 
+## Import paths
+
+Every component has an entry point of its own, named after its folder in `projects/pane/src/lib/` ([ADR-0014](../adr/0014-secondary-entry-points.md)). The primary entry `@manni2805/pane` re-exports all public entry points, so both imports below work and load the same code: bundlers take only the entry points whose exports a chunk uses, also through the primary entry.
+
+```ts
+import { PnButton, PnI18n } from '@manni2805/pane';
+// or
+import { PnButton } from '@manni2805/pane/button';
+import { PnI18n } from '@manni2805/pane/core';
+```
+
+| Entry point | Exports |
+|---|---|
+| `@manni2805/pane` | every public entry point below – not `internal/*` and no `ɵ` names (except `ɵPnSlidePick`, as before) |
+| `@manni2805/pane/core` | `PANE_SPEC_VERSION`, `PN_ICON_PATHS`, `IconName`, `PnI18n`, `PN_TEXTS`, `PN_TEXTS_DE`, `PN_TEXTS_EN`, `PnTexts`, `PnLang`, `PnMaterial`, `PnChartFormat`, `PnChartSurface` |
+| `@manni2805/pane/<component>` | the component and its types, services and tokens, e.g. `@manni2805/pane/icon` (`PnIcon`, `PN_ICONS`), `@manni2805/pane/sheet` (`PnSheet`, `PnSheetComponent`, `PnSheetOffline`, `PnSheetRef`, `PN_SHEET_DATA`), `@manni2805/pane/toast` (`PnToast`, `PnToastComponent`), `@manni2805/pane/appearance-settings` |
+| `@manni2805/pane/internal/*` | building blocks the components share; **not API**, may change in any release – do not import them |
+
+The folder name is the kebab-case name of the component: `list-row`, `multi-select`, `app-shell`, `palette-switch`. Names starting with `ɵ` are not API either.
+
 ## Order for FinTrack
 
 By usage in the prototype (number of calls in `app.js`). Stage 1 covers all FinTrack pages.

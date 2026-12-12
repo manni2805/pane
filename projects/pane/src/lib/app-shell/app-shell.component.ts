@@ -7,9 +7,9 @@ import {
   input,
   model,
 } from '@angular/core';
-import { PnSidebar, type PnNavItem, type PnNavSection } from '../sidebar/sidebar.component';
-import { PnTabBar } from '../tab-bar/tab-bar.component';
-import type { PnMaterial } from '../util/glass';
+import { PnSidebar, type PnNavItem, type PnNavSection } from '@manni2805/pane/sidebar';
+import { PnTabBar } from '@manni2805/pane/tab-bar';
+import type { PnMaterial } from '@manni2805/pane/core';
 
 /**
  * Pane `AppShell`: the frame of an app, once and outermost,

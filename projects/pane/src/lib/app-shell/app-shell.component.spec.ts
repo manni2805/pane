@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PnI18n } from '../i18n/pn-i18n';
 import type { PnNavItem, PnNavSection } from '../sidebar/sidebar.component';
-import type { PnMaterial } from '../util/glass';
+import type { PnMaterial } from '@manni2805/pane/core';
 import { PnAppShell } from './app-shell.component';
 
 const item = (value: string, more: Partial<PnNavItem> = {}): PnNavItem => ({

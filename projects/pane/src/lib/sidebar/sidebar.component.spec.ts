@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PN_ICON_PATHS } from '../../icons/pane-icons';
 import { PnI18n } from '../i18n/pn-i18n';
-import type { PnMaterial } from '../util/glass';
+import type { PnMaterial } from '@manni2805/pane/core';
 import { PnSidebar, type PnNavItem, type PnNavSection } from './sidebar.component';
 
 const HOME: PnNavItem = { value: 'home', label: 'Home', icon: 'home' };

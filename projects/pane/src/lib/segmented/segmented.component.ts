@@ -12,7 +12,7 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { PnSlidePick } from '../slide/slide-pick.directive';
+import { PnSlidePick } from '@manni2805/pane/internal/slide';
 
 export interface PnSegmentedOption {
   value: string;

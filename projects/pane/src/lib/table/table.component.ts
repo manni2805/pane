@@ -14,9 +14,9 @@ import {
   type OutputRefSubscription,
   type TemplateRef,
 } from '@angular/core';
-import { PnI18n } from '../i18n/pn-i18n';
-import { PnIcon } from '../icon/icon.component';
-import { asTemplate } from '../util/template-ref';
+import { PnI18n } from '@manni2805/pane/core';
+import { PnIcon } from '@manni2805/pane/icon';
+import { asTemplate } from '@manni2805/pane/internal/util';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- `any` as in the specification: a bare PnTableColumn fits every row
 export interface PnTableColumn<T = any> {

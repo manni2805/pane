@@ -9,8 +9,8 @@ import {
   type AfterContentChecked,
   type TemplateRef,
 } from '@angular/core';
-import { PnI18n } from '../i18n/pn-i18n';
-import { projected } from '../util/projected';
+import { PnI18n } from '@manni2805/pane/core';
+import { projected } from '@manni2805/pane/internal/util';
 
 /** Whole part, then the two decimals with everything behind them (the currency). */
 const CENTS = { ',': /^(.*\d)(,\d{2}\D*)$/, '.': /^(.*\d)(\.\d{2}\D*)$/ };

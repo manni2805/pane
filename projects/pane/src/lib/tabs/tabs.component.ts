@@ -12,8 +12,8 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
-import type { IconName } from '../../icons/pane-icons';
-import { PnIcon } from '../icon/icon.component';
+import type { IconName } from '@manni2805/pane/core';
+import { PnIcon } from '@manni2805/pane/icon';
 
 export interface PnTabsItem {
   value: string;
