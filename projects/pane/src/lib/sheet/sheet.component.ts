@@ -23,6 +23,7 @@ import {
   presence,
 } from '@manni2805/pane/internal/overlay';
 import { glassClass } from '@manni2805/pane/internal/util';
+import { PnSheetReserve } from './sheet-reserve.directive';
 
 let nextId = 0;
 
@@ -30,13 +31,13 @@ let nextId = 0;
  * Pane `Sheet`: `<pn-sheet title="Edit booking" [open]="open()" (closed)="open.set(false)">…</pn-sheet>`.
  * With `open` it presents itself on the body with scrim, motion and scroll lock; without `open` it renders in place.
  * `closed` asks to close (close button, Escape, tap outside, swipe); the app sets `open` to false.
- * Buttons at the bottom edge go into the `pnActions` slot. Content is created also while the sheet is closed;
+ * Buttons at the bottom edge go into the `pnActions` slot; the sheet keeps a focused field above them. Content is created also while the sheet is closed;
  * put it into `@if` or use `PnSheet.open()` when that costs too much.
  */
 @Component({
   selector: 'pn-sheet',
   standalone: true,
-  imports: [NgTemplateOutlet, PnHideEmpty, PnIconButton, PnLayer, PnModal],
+  imports: [NgTemplateOutlet, PnHideEmpty, PnIconButton, PnLayer, PnModal, PnSheetReserve],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   // A static `title` would otherwise stay on the host as a native tooltip.
@@ -44,6 +45,7 @@ let nextId = 0;
   template: `<ng-template #content>
       <div
         #panel
+        pnSheetReserve
         tabindex="-1"
         role="dialog"
         aria-modal="true"

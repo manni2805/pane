@@ -465,7 +465,7 @@ button.pn-row:active { background: var(--surface-2); }
 .pn-layer-in .pn-layer-scrim { opacity: 1; }
 /* 3.7.0: the sheet springs up from below (overshoots a little; the 48px under the screen edge keep the glass closed), is pulled down like glass
    (stretches along the pull, --pn-stretch) and springs back when let go. Leaving stays a quick ease. */
-.pn-layer .pn-sheet { max-height: 90%; overflow-y: auto; overscroll-behavior: contain; margin-bottom: -48px; padding-bottom: calc(var(--space-6) + 48px + env(safe-area-inset-bottom, 0px)); transform-origin: 50% 0; transform: translateY(100%) scale(1, 1); transition: transform var(--pn-dur-sheet) var(--pn-ease); }
+.pn-layer .pn-sheet { max-height: 90%; overflow-y: auto; overscroll-behavior: contain; --pn-sheet-below: calc(48px + env(safe-area-inset-bottom, 0px)); margin-bottom: -48px; padding-bottom: calc(var(--space-6) + var(--pn-sheet-below)); transform-origin: 50% 0; transform: translateY(100%) scale(1, 1); transition: transform var(--pn-dur-sheet) var(--pn-ease); }
 .pn-layer-in .pn-sheet { transform: translateY(var(--pn-drag, 0px)) scale(calc(1 - var(--pn-stretch, 0) * .45), calc(1 + var(--pn-stretch, 0))); transition: transform .6s var(--pn-spring-soft); }
 .pn-layer-in .pn-sheet .pn-sheet-grab { transition: width .3s var(--pn-spring), background-color .2s; }
 .pn-sheet.pn-dragging { transition: none; }
@@ -599,7 +599,7 @@ button.pn-row:active { background: var(--surface-2); }
 /* ---------- Desktop: a presented Sheet is a centred window, no swipe ---------- */
 @media (min-width: 840px) {
   .pn-layer-sheet { align-items: center; padding: var(--space-6); }
-  .pn-layer .pn-sheet { max-height: 100%; margin-bottom: 0; padding-top: var(--space-5); padding-bottom: var(--space-6); border-radius: var(--radius-xl); border-bottom: 1px solid var(--glass-edge); opacity: 0; transform: scale(.96); transition: opacity var(--pn-dur-state), transform var(--pn-dur-state) var(--pn-ease); }
+  .pn-layer .pn-sheet { --pn-sheet-below: 0px; max-height: 100%; margin-bottom: 0; padding-top: var(--space-5); padding-bottom: var(--space-6); border-radius: var(--radius-xl); border-bottom: 1px solid var(--glass-edge); opacity: 0; transform: scale(.96); transition: opacity var(--pn-dur-state), transform var(--pn-dur-state) var(--pn-ease); }
   .pn-layer-in .pn-sheet { opacity: 1; transform: none; }
   .pn-layer .pn-sheet-grabzone { display: none; }
 }
@@ -974,7 +974,7 @@ button.pn-row:active { background: var(--surface-2); }
   .pn-banner-leaving { animation: none; }
   .pn-chip:active { transform: none; box-shadow: var(--shadow-glass); }
   .pn-chip-pop { animation: none; }
-  .pn-layer .pn-sheet { margin-bottom: 0; padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px)); transform: none; opacity: 0; transition: opacity var(--pn-dur-state); }
+  .pn-layer .pn-sheet { --pn-sheet-below: env(safe-area-inset-bottom, 0px); margin-bottom: 0; padding-bottom: calc(var(--space-6) + var(--pn-sheet-below)); transform: none; opacity: 0; transition: opacity var(--pn-dur-state); }
   .pn-layer-in .pn-sheet { transform: none; transition: opacity var(--pn-dur-state); }
   .pn-layer-in .pn-sheet { opacity: 1; }
   .pn-layer .pn-dialog, .pn-menu-pos, .pn-toaster .pn-toast { transform: none; }
@@ -1001,7 +1001,7 @@ button.pn-row:active { background: var(--surface-2); }
 [data-reduce-motion] .pn-banner-leaving { animation: none; }
 [data-reduce-motion] .pn-chip:active { transform: none; box-shadow: var(--shadow-glass); }
 [data-reduce-motion] .pn-chip-pop { animation: none; }
-[data-reduce-motion] .pn-layer .pn-sheet { margin-bottom: 0; padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px)); transform: none; opacity: 0; transition: opacity var(--pn-dur-state); }
+[data-reduce-motion] .pn-layer .pn-sheet { --pn-sheet-below: env(safe-area-inset-bottom, 0px); margin-bottom: 0; padding-bottom: calc(var(--space-6) + var(--pn-sheet-below)); transform: none; opacity: 0; transition: opacity var(--pn-dur-state); }
 [data-reduce-motion] .pn-layer-in .pn-sheet { transform: none; transition: opacity var(--pn-dur-state); }
 [data-reduce-motion] .pn-layer-in .pn-sheet { opacity: 1; }
 [data-reduce-motion] .pn-layer .pn-dialog, [data-reduce-motion] .pn-menu-pos, [data-reduce-motion] .pn-toaster .pn-toast { transform: none; }
@@ -1237,6 +1237,14 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
 .pn-sheet-offline svg { width: 14px; height: 14px; flex: none; margin-top: calc((18px * var(--pn-text-scale) - 14px) / 2); }
 
 /* 3.18.0 TextField: a short text before or after the value inside the field, e.g. the currency sign of an amount
+/* 3.22.0: the buttons lie over the content, so the browser scrolls what gets the focus to above them (WCAG 2.4.11).
+   --pn-sheet-reserve is their measured height, --pn-sheet-below the part of a presented sheet under the screen edge.
+   A focused button down there is visible already and needs no scrolling. The margins add the label above a field and
+   two lines of hint or error below it. */
+.pn-sheet { scroll-padding-bottom: calc(var(--pn-sheet-reserve, 0px) + var(--pn-sheet-below, 0px)); }
+.pn-sheet:has(.pn-sheet-actions:focus-within) { scroll-padding-bottom: var(--pn-sheet-below, 0px); }
+:where(.pn-sheet :is(a, button, input, select, textarea, summary, [tabindex])) { scroll-margin-block: var(--space-4); }
+:where(.pn-sheet .pn-field :is(button, input, select, textarea)) { scroll-margin-block: calc(36px * var(--pn-text-scale) + var(--space-5)); }
    (“€12.50”, “12,50 €”). Same size as the value, ink-muted like secondary text; a tap on it focuses the input.
    Only space-1 between the sign and the value, so that it reads as one amount; icons keep the space-2 of the field. */
 .pn-field-affix { flex: none; font-size: calc(16px * var(--pn-text-scale)); line-height: calc(22px * var(--pn-text-scale)); color: var(--ink-muted); white-space: nowrap; cursor: text; user-select: none; }
