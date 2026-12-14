@@ -25,7 +25,8 @@ export class PnSheetReserve {
 
   /**
    * Safari scrolls a focused element without regard to `scroll-padding`, but honours it in `scrollIntoView()`. Not for
-   * a pressed button (no `:focus-visible`): it must not move between press and release, or the click is lost.
+   * a pressed button (no `:focus-visible`): it must not move between press and release, or the click is lost. A text
+   * field matches on a press too; it takes the focus on the press, so nothing is lost when it moves.
    */
   protected focused(event: FocusEvent): void {
     const target = event.target as HTMLElement;

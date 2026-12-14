@@ -117,7 +117,7 @@ describe('PnButton', () => {
   });
 
   describe('content', () => {
-    it('puts the label into pn-btn-label, which keeps it on one line', () => {
+    it('puts the label into pn-btn-label, which cuts it or wraps it in a block button', () => {
       const { button } = render();
       expect(button().querySelector('.pn-btn-label')?.textContent?.trim()).toBe('Save');
     });

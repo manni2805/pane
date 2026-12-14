@@ -128,3 +128,31 @@ for (const { name, id } of variants) {
     });
   }
 }
+
+test('the focus a sheet takes when it opens does not move the page', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(
+    '/iframe.html?id=components-sheet--playground&viewMode=story&globals=a11y.manual:!true',
+  );
+  const open = page.getByRole('button', { name: 'Open', exact: true });
+  await open.waitFor();
+  const position = () =>
+    page.evaluate(() => [
+      window.scrollY,
+      window.visualViewport!.offsetTop,
+      document.querySelector('.pn-layer-in')?.scrollTop ?? 0,
+    ]);
+  await page.evaluate(() => {
+    document.body.style.paddingBlock = '300px 2000px';
+    window.scrollTo(0, 200);
+  });
+  // By keyboard, so that the control focused in the sheet matches :focus-visible while the sheet is still below.
+  await open.focus();
+  const before = await position();
+  await page.keyboard.press('Enter');
+  await page.locator('.pn-layer-in .pn-sheet').waitFor();
+  expect(
+    await page.evaluate(() => document.activeElement!.matches('.pn-sheet :focus-visible')),
+  ).toBe(true);
+  expect(await position()).toEqual(before);
+});
