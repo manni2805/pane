@@ -18,68 +18,67 @@ describe('PnFieldAlert', () => {
     document.body.innerHTML = '';
   });
 
-  async function setup() {
+  function setup() {
     const fixture = TestBed.createComponent(Host);
-    fixture.autoDetectChanges();
     document.body.appendChild(fixture.nativeElement);
-    await fixture.whenStable();
+    fixture.detectChanges(); // whenStable() would wait for the timers faked above
     const find = <T extends HTMLElement>(selector: string) =>
       fixture.nativeElement.querySelector(selector) as T;
-    const show = async (error: string | undefined) => {
+    const show = (error: string | undefined) => {
       fixture.componentInstance.error.set(error);
-      await fixture.whenStable();
+      fixture.detectChanges();
     };
     const spoken = () => find('[role=alert]').textContent;
     return { fixture, input: find('input'), button: find('button'), show, spoken };
   }
 
-  it('is an empty live region from the start, for screen readers only', async () => {
-    const { fixture, spoken } = await setup();
+  it('is an empty live region from the start, for screen readers only', () => {
+    const { fixture, spoken } = setup();
     expect(spoken()).toBe('');
     expect(fixture.nativeElement.querySelector('[role=alert]').className).toBe('pn-field-alert');
   });
 
-  it('announces an error that appears while the control has the focus', async () => {
-    const { input, show, spoken } = await setup();
+  it('announces an error that appears while the control has the focus', () => {
+    const { input, show, spoken } = setup();
     input.focus();
-    await show('This code is wrong.');
+    show('This code is wrong.');
     expect(spoken()).toBe('This code is wrong.');
-    await show('This code has expired.');
+    show('This code has expired.');
     expect(spoken()).toBe('This code has expired.');
-    await show(undefined);
+    show(undefined);
     expect(spoken()).toBe('');
   });
 
-  it('stays silent without the focus, also when the user gets there later', async () => {
-    const { input, button, show, spoken } = await setup();
+  it('stays silent without the focus, also when the user gets there later', () => {
+    const { input, button, show, spoken } = setup();
     button.focus();
-    await show('This code is wrong.');
+    show('This code is wrong.');
     expect(spoken()).toBe('');
     input.focus(); // the field reads its error now, as its description
-    await show('This code is wrong.');
+    show('This code is wrong.');
     expect(spoken()).toBe('');
   });
 
-  it('leaves the text only for a moment, so that nobody finds the error twice', async () => {
-    const { fixture, input, show, spoken } = await setup();
+  it('leaves the text only for a moment, so that nobody finds the error twice', () => {
+    const { fixture, input, show, spoken } = setup();
     input.focus();
-    await show('This code is wrong.');
+    show('This code is wrong.');
     vi.advanceTimersByTime(7000);
-    await fixture.whenStable();
+    fixture.detectChanges();
     expect(spoken()).toBe('');
-    await show(undefined);
-    await show('This code is wrong.');
+    show(undefined);
+    show('This code is wrong.');
     expect(spoken()).toBe('This code is wrong.');
   });
 
-  it('gives a new error its full time', async () => {
-    const { fixture, input, show, spoken } = await setup();
+  it('gives a new error its full time', () => {
+    const { fixture, input, show, spoken } = setup();
     input.focus();
-    await show('This code is wrong.');
+    show('This code is wrong.');
     vi.advanceTimersByTime(6000);
-    await show('This code has expired.');
+    show('This code has expired.');
     vi.advanceTimersByTime(6000);
-    await fixture.whenStable();
+    fixture.detectChanges();
     expect(spoken()).toBe('This code has expired.');
   });
 });
