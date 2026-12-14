@@ -230,7 +230,7 @@ importers:
         version: 22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/compiler@22.3.0)(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))
       '@axe-core/playwright':
         specifier: 4.14.1
-        version: 4.14.1(playwright-core@1.65.1)
+        version: 4.14.1(playwright-core@1.65.2)
       '@commitlint/cli':
         specifier: 21.3.0
         version: 21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3)
@@ -241,8 +241,8 @@ importers:
         specifier: 10.0.1
         version: 10.0.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
       '@playwright/test':
-        specifier: 1.65.1
-        version: 1.65.1
+        specifier: 1.65.2
+        version: 1.65.2
       '@storybook/addon-a11y':
         specifier: 10.6.9
         version: 10.6.9(storybook@10.6.9(@types/react@19.3.2)(prettier@3.10.1)(react@19.3.1))
@@ -260,7 +260,7 @@ importers:
         version: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
       geist:
         specifier: 1.9.2
-        version: 1.9.2(next@16.4.6(@babel/core@8.1.0)(@playwright/test@1.65.1)(@types/node@26.6.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))
+        version: 1.9.2(next@16.4.6(@babel/core@8.1.0)(@playwright/test@1.65.2)(@types/node@26.6.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))
       jsdom:
         specifier: 31.0.1
         version: 31.0.1(@noble/hashes@1.8.0)
@@ -306,6 +306,7 @@ packages:
   '@angular-devkit/build-angular@22.3.0':
     resolution: {integrity: sha512-cx5Ew8DvzQzSflYbJB4IAn1OLsyeDW7k89k2ux6g7n6HdEpU7DqVdF8hfLbA5TaHmtxEQalOk01l5Vk4y9AHlw==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0, npm: ^6.11.0 || ^7.5.6 || >=8.0.0, yarn: '>= 1.13.0'}
+    deprecated: Angular's Webpack support is deprecated. Use the esbuild and Vite-based "@angular/build" package instead.
     peerDependencies:
       '@angular/compiler-cli': ^22.0.0
       '@angular/core': ^22.0.0
@@ -2201,6 +2202,7 @@ packages:
   '@ngtools/webpack@22.3.0':
     resolution: {integrity: sha512-heXwMJ03ztjUNzOePhdYWEeCdFG+8fQtOrC8Vdx0Q6zbfl6dkHWgooRepytGi85LyCw/8SWEQc3+miQkZ3+Owg==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0, npm: ^6.11.0 || ^7.5.6 || >=8.0.0, yarn: '>= 1.13.0'}
+    deprecated: Angular's Webpack support is deprecated. Use the esbuild and Vite-based "@angular/build" package instead.
     peerDependencies:
       '@angular/compiler-cli': ^22.0.0
       typescript: '>=6.0 <6.1'
@@ -2710,8 +2712,8 @@ packages:
     resolution: {integrity: sha512-C2Xj8FZ0uHWeCXXqX5B4/gVFQmtSkiuOolzAgutjTfseNOHT3pUjljDZsTSxXFGgio54bCzVFqmEOUrIVk8RDA==}
     engines: {node: '>=20.0.0'}
 
-  '@playwright/test@1.65.1':
-    resolution: {integrity: sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==}
+  '@playwright/test@1.65.2':
+    resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -3989,6 +3991,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -5050,6 +5053,7 @@ packages:
   ng-packagr@22.3.0:
     resolution: {integrity: sha512-hua3iDuY2UCzwQBS7Hdrh7zGi0hS+eoMdnHLTyu6ad7lftZwvRGhJcYPMUJYVKPjppk4pih16AzhemcevQ+pdw==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
+    deprecated: This package is deprecated. Use the Angular CLI library builder (@angular/build:library) instead.
     hasBin: true
     peerDependencies:
       '@angular/compiler-cli': ^22.0.0 || ^22.3.0-next || ^22.4.0-next
@@ -5233,13 +5237,13 @@ packages:
     resolution: {integrity: sha512-V9kOzaItwDgqlryhXysQsAXUEKi5O7kqWUaP3dXI7MLvkPqWWMb4wVb1QAtmEDCKI+XIAINsZoNKMFF7sZb1eg==}
     engines: {node: '>=16.0.0'}
 
-  playwright-core@1.65.1:
-    resolution: {integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==}
+  playwright-core@1.65.2:
+    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.65.1:
-    resolution: {integrity: sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==}
+  playwright@1.65.2:
+    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -6766,10 +6770,10 @@ snapshots:
       '@angular/core': 22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)
       tslib: 2.9.1
 
-  '@axe-core/playwright@4.14.1(playwright-core@1.65.1)':
+  '@axe-core/playwright@4.14.1(playwright-core@1.65.2)':
     dependencies:
       axe-core: 4.14.1
-      playwright-core: 1.65.1
+      playwright-core: 1.65.2
 
   '@babel/code-frame@7.29.7':
     dependencies:
@@ -8745,9 +8749,9 @@ snapshots:
       tslib: 2.9.1
       tsyringe: 4.10.0
 
-  '@playwright/test@1.65.1':
+  '@playwright/test@1.65.2':
     dependencies:
-      playwright: 1.65.1
+      playwright: 1.65.2
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
     optional: true
@@ -10290,9 +10294,9 @@ snapshots:
 
   function-bind@1.1.2: {}
 
-  geist@1.9.2(next@16.4.6(@babel/core@8.1.0)(@playwright/test@1.65.1)(@types/node@26.6.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2)):
+  geist@1.9.2(next@16.4.6(@babel/core@8.1.0)(@playwright/test@1.65.2)(@types/node@26.6.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2)):
     dependencies:
-      next: 16.4.6(@babel/core@8.1.0)(@playwright/test@1.65.1)(@types/node@26.6.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2)
+      next: 16.4.6(@babel/core@8.1.0)(@playwright/test@1.65.2)(@types/node@26.6.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2)
 
   gensync@1.0.0-beta.2: {}
 
@@ -10993,7 +10997,7 @@ snapshots:
     dependencies:
       content-type: 2.1.0
 
-  next@16.4.6(@babel/core@8.1.0)(@playwright/test@1.65.1)(@types/node@26.6.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2):
+  next@16.4.6(@babel/core@8.1.0)(@playwright/test@1.65.2)(@types/node@26.6.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2):
     dependencies:
       '@next/env': 16.4.6
       '@swc/helpers': 0.5.23
@@ -11012,7 +11016,7 @@ snapshots:
       '@next/swc-linux-x64-musl': 16.4.6
       '@next/swc-win32-arm64-msvc': 16.4.6
       '@next/swc-win32-x64-msvc': 16.4.6
-      '@playwright/test': 1.65.1
+      '@playwright/test': 1.65.2
       sass: 1.108.2
       sharp: 0.35.5(@types/node@26.6.10)
     transitivePeerDependencies:
@@ -11304,11 +11308,11 @@ snapshots:
       pvutils: 1.2.0
       tslib: 2.9.1
 
-  playwright-core@1.65.1: {}
+  playwright-core@1.65.2: {}
 
-  playwright@1.65.1:
+  playwright@1.65.2:
     dependencies:
-      playwright-core: 1.65.1
+      playwright-core: 1.65.2
 
   postcss-loader@8.2.1(postcss@8.5.32)(typescript@6.0.3)(webpack@5.112.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32)(sharp@0.35.5(@types/node@26.6.10))):
     dependencies:
