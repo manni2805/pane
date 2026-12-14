@@ -1258,6 +1258,9 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
 .pn-field-affix + input { margin-inline-start: calc(var(--space-1) - var(--space-2)); }
 .pn-field input:has(+ .pn-field-affix) { margin-inline-end: calc(var(--space-1) - var(--space-2)); }
 
+/* 3.22.0: an error that appears while a field has the focus is announced from here, for screen readers only. */
+.pn-field-alert { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* 3.19.0 SectionHeader: a heading on the left (title-2 for level 2, title-3 below, set by the t- classes) and at most
    one action on the right. The title wraps and is never cut; the action keeps its width. */
 .pn-section-head { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-2); }
