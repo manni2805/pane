@@ -1,10 +1,5 @@
 import { type Signal, computed, inject, numberAttribute } from '@angular/core';
-import { PnI18n } from '../i18n/pn-i18n';
-
-export type PnChartFormat = (value: number) => string;
-
-/** What the chart sits on: the gaps between fills and the ring around dots wear this colour. */
-export type PnChartSurface = 'surface' | 'bg';
+import { PnI18n, type PnChartFormat } from '@manni2805/pane/core';
 
 /** The consumer's `format`, otherwise numbers in the language of the page (`de-DE` / `en-GB`). */
 export function chartFormat(format: Signal<PnChartFormat | undefined>): Signal<PnChartFormat> {

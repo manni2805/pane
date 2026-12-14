@@ -17,6 +17,26 @@ As of 30 Nov 2026 · based on Pane 3.17.0, `components/index.d.ts` (React). Gene
 - Language: Pane ≥ 3.17.0 reads `<html lang>` for number/date formats and its built-in texts (e.g. “Reset”, “Close”, “and n more”). In Angular these built-in texts come from a `PN_TEXTS` injection token with German and English defaults; apps may override them.
 - Same tests as in the prototype: visual comparison per component in Storybook (see `storybook-plan.md`).
 
+## Import paths
+
+Every component has an entry point of its own, named after its folder in `projects/pane/src/lib/` ([ADR-0014](../adr/0014-secondary-entry-points.md)). The primary entry `@manni2805/pane` re-exports all public entry points, so both imports below work and load the same code: bundlers take only the entry points whose exports a chunk uses, also through the primary entry.
+
+```ts
+import { PnButton, PnI18n } from '@manni2805/pane';
+// or
+import { PnButton } from '@manni2805/pane/button';
+import { PnI18n } from '@manni2805/pane/core';
+```
+
+| Entry point | Exports |
+|---|---|
+| `@manni2805/pane` | every public entry point below – not `internal/*` and no `ɵ` names (except `ɵPnSlidePick`, as before) |
+| `@manni2805/pane/core` | `PANE_SPEC_VERSION`, `PN_ICON_PATHS`, `IconName`, `PnI18n`, `PN_TEXTS`, `PN_TEXTS_DE`, `PN_TEXTS_EN`, `PnTexts`, `PnLang`, `PnMaterial`, `PnChartFormat`, `PnChartSurface` |
+| `@manni2805/pane/<component>` | the component and its types, services and tokens, e.g. `@manni2805/pane/icon` (`PnIcon`, `PN_ICONS`), `@manni2805/pane/sheet` (`PnSheet`, `PnSheetComponent`, `PnSheetOffline`, `PnSheetRef`, `PN_SHEET_DATA`), `@manni2805/pane/toast` (`PnToast`, `PnToastComponent`), `@manni2805/pane/appearance-settings` |
+| `@manni2805/pane/internal/*` | building blocks the components share; **not API**, may change in any release – do not import them |
+
+The folder name is the kebab-case name of the component: `list-row`, `multi-select`, `app-shell`, `palette-switch`. Names starting with `ɵ` are not API either.
+
 ## Order for FinTrack
 
 By usage in the prototype (number of calls in `app.js`). Stage 1 covers all FinTrack pages.
@@ -38,9 +58,10 @@ Selector: `button[pnButton]` · extends `React.ButtonHTMLAttributes<HTMLButtonEl
 |---|---|---|
 | Input | `variant` | `'filled' ∣ 'glass' ∣ 'tinted' ∣ 'plain' ∣ 'destructive'` |
 | Input | `size` | `'sm' ∣ 'md' ∣ 'lg'` |
-| Input | `block` | `boolean` · `input(false, { transform: booleanAttribute })` |
+| Input | `block` | `boolean` · `input(false, { transform: booleanAttribute })`; full width, a long label wraps to at most two lines (3.22.0) |
 | Input | `icon` | `IconName`; custom SVG via `<ng-content select="[pnIcon]">` |
 | Input | `loading` | `boolean` · `input(false, { transform: booleanAttribute })` |
+| Input | `trailingIcon` | `IconName`; a decorative icon after the label, e.g. `chevron-down` (3.19.0) |
 
 ### ListRow · used 72× in FinTrack
 
@@ -56,6 +77,7 @@ Selector: `pn-list-row`
 | Slot | `[pnTrailing]` | `<ng-content select="[pnTrailing]">` |
 | Input | `chevron` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Input | `selected` | `boolean` · `input(false, { transform: booleanAttribute })` |
+| Input | `disabled` | `boolean` · `input(false, { transform: booleanAttribute })`; faded, no click, no focus; a button row is a disabled button with `aria-disabled` (3.19.0) |
 | Event | `(click)` | native click event on the host; when clickable the host gets `role="button"`, `tabindex=0` and Enter/Space |
 
 ### List · used 60× in FinTrack
@@ -106,7 +128,7 @@ Selector: `pn-sheet`
 | Input | `open` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Input | `autoFocus` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Content | `<ng-content>` | main content |
-| Slot | `[pnActions]` | `<ng-content select="[pnActions]">` |
+| Slot | `[pnActions]` | `<ng-content select="[pnActions]">`; a presented sheet keeps the focused control above these buttons, also above a `pn-sheet-actions` element in the content (3.22.0) |
 | Component | `PnSheetOffline` | `p[pnSheetOffline]`, `div[pnSheetOffline]`: the offline line (3.18.0), first in `[pnActions]` or in a `pn-sheet-actions` element |
 
 ### Banner · used 28× in FinTrack
@@ -152,6 +174,7 @@ Selector: `pn-text-field (wraps <input>)` · extends `React.InputHTMLAttributes<
 | Input | `icon` | `IconName`; custom SVG via `<ng-content select="[pnIcon]">` |
 | Input | `prefix` | `string`; short text before the value, e.g. `€` (3.18.0) |
 | Input | `suffix` | `string`; short text after the value, e.g. `€` (3.18.0) |
+| Input | `describedBy` | `string`; ids of further describing elements, separated by spaces, appended to `aria-describedby` (3.19.0) |
 
 ### Select · used 16× in FinTrack
 
@@ -303,6 +326,7 @@ Selector: `pn-avatar`
 | Input | `src` | `string` |
 | Input | `initials` | `string` |
 | Input | `size` | `'sm' ∣ 'md' ∣ 'lg'` |
+| Input | `shape` | `'circle' ∣ 'square'`, default `'circle'`; `square` for logos (3.19.0) |
 
 ### NavBar · used 4× in FinTrack
 
@@ -563,6 +587,35 @@ Selector: `pn-app-shell`
 | Input | `bleed` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Input | `label` | `string` |
 | Content | `<ng-content>` | main content |
+
+### SectionHeader · new in 3.19.0
+
+Selector: `pn-section-header` · not in `index.d.ts`; the API follows `components/SectionHeader.md`
+
+| Kind | Name | Type / note |
+|---|---|---|
+| Input | `title` (required) | `string` |
+| Input | `level` | `number` · `input(2, { transform: numberAttribute })`; clamped to 2–6 (`PnSectionLevel`) |
+| Input | `showAll` | `string`; what “Show all” shows – shows the built-in button with the label “Show all {what}” |
+| Output | `showAllClick` | `output<void>()`; React `onShowAll: () => void` |
+| Slot | `[pnAction]` | `<ng-content select="[pnAction]">`; one action of its own, e.g. `<button pnButton pnAction variant="tinted" size="sm">` |
+
+### CodeField · new in 3.22.0
+
+Selector: `pn-code-field` (wraps a `pn-text-field`) · not in `index.d.ts`; the API follows `components/CodeField.md`
+
+| Kind | Name | Type / note |
+|---|---|---|
+| Model | `value` | `string` · `model('')`; only digits from the user, at most `length`: a digit too many is refused, a pasted complete code replaces everything; leading zeros stay; bound to forms via `ControlValueAccessor` |
+| Input | `label` (required) | `string` |
+| Input | `length` | `number` · default 6; number of digits of a complete code |
+| Input | `hint` | `string` |
+| Input | `error` | `string`; announced when it appears while the field has the focus |
+| Input | `disabled`, `required` | `boolean` · `input(false, { transform: booleanAttribute })` |
+| Input | `id`, `name`, `aria-label`, `enterkeyhint` | as on the native input |
+| Input | `autocomplete` | `string`; `one-time-code` unless set |
+| Output | `completed` | `output<string>()`; React `onCompleted: (code: string) => void`; the code when the user enters its last digit |
+| Method | `focus()` | moves the focus to the native input |
 
 ### Glass
 

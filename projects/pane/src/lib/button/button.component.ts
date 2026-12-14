@@ -6,9 +6,9 @@ import {
   computed,
   input,
 } from '@angular/core';
-import type { IconName } from '../../icons/pane-icons';
-import { PnIcon } from '../icon/icon.component';
-import { PnSpinner } from '../spinner/spinner.component';
+import type { IconName } from '@manni2805/pane/core';
+import { PnIcon } from '@manni2805/pane/icon';
+import { PnSpinner } from '@manni2805/pane/spinner';
 
 /**
  * Pane `Button` as an attribute component on the native `<button>`:
@@ -17,7 +17,10 @@ import { PnSpinner } from '../spinner/spinner.component';
  * pn-btn-sm/-lg, pn-btn-block). `loading` disables the button and shows the spinner instead of the icon
  * (also instead of a custom `pnIcon` svg). Disabling moves focus away from the button in some browsers;
  * keep the focus where the user expects it when a long action finishes.
- * The button is `type="button"` unless the template sets `type="submit"`.
+ * The button is `type="button"` unless the template sets `type="submit"`. `trailingIcon` (spec 3.19.0) puts a
+ * decorative icon after the label, e.g. `chevron-down` for a button that opens a choice; it stays visible when the
+ * label is cut and also while loading. The label stays on one line and is cut with “…”; with `block` it wraps to two
+ * lines first (spec 3.22.0).
  */
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector -- attribute component on a native <button> (API of the specification)
@@ -42,7 +45,10 @@ import { PnSpinner } from '../spinner/spinner.component';
       }
       <ng-content select="[pnIcon]" />
     }
-    <span class="pn-btn-label"><ng-content /></span>`,
+    <span class="pn-btn-label"><ng-content /></span>
+    @if (trailingIcon()) {
+      <pn-icon [name]="trailingIcon()!" [size]="20" />
+    }`,
 })
 export class PnButton {
   readonly variant = input<'filled' | 'glass' | 'tinted' | 'plain' | 'destructive'>('filled');
@@ -52,6 +58,8 @@ export class PnButton {
   readonly disabled = input(false, { transform: booleanAttribute });
   /** A built-in `IconName` or an app icon from `PN_ICONS` (as `PnIcon.name`). */
   readonly icon = input<IconName | (string & {})>();
+  /** An icon after the label, e.g. `chevron-down`; a built-in `IconName` or an app icon from `PN_ICONS`. */
+  readonly trailingIcon = input<IconName | (string & {})>();
   readonly type = input<'button' | 'submit' | 'reset'>('button');
 
   protected readonly classes = computed(() => {

@@ -8,11 +8,11 @@ import {
   input,
   model,
 } from '@angular/core';
-import { PnI18n } from '../i18n/pn-i18n';
-import { PnListRow } from '../list-row/list-row.component';
-import { PnList } from '../list/list.component';
-import { PnSwitch } from '../switch/switch.component';
-import { rootSetting } from '../util/root-setting';
+import { PnI18n } from '@manni2805/pane/core';
+import { PnListRow } from '@manni2805/pane/list-row';
+import { PnList } from '@manni2805/pane/list';
+import { PnSwitch } from '@manni2805/pane/switch';
+import { rootSetting } from '@manni2805/pane/internal/util';
 import { PnPaletteDots } from './palette-dots.component';
 
 /** Data colours of the charts: high contrast (default) or calmer ones that the user turns on. */

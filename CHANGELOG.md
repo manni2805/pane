@@ -8,6 +8,25 @@ The package version is independent of the version of the Pane specification it i
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
+### Added
+
+- `PnCodeField` (`pn-code-field`, `@manni2805/pane/code-field`): the field for one-time codes – one native input that lets only digits through (also from a pasted “123 456”; full-width, Arabic and Persian digits count), holds `length` of them (default 6; a digit too many is refused, a pasted complete code replaces everything), keeps leading zeros, reports the complete code with `(completed)` and announces an error that appears while it has the focus. `model()`, `ControlValueAccessor` and `focus()` as the other fields; classes `pn-code-field` and `pn-field-alert`.
+- `PnSectionHeader` (`pn-section-header`): the header of a section – a heading of `level` 2–6 (level 2 in `title-2`, deeper levels in `title-3`) and at most one action: the built-in “Show all” (`showAll`, `(showAllClick)`, screen-reader label “Show all {what}” / “Alle anzeigen: {what}”) or an action of its own in the `pnAction` slot. New built-in texts `showAll` and `showAllOf`.
+- `PnListRow`: `disabled` fades the row, takes away click and focus (a button row becomes a disabled button with `aria-disabled`), e.g. for choices that need a connection while offline (class `pn-row-item-disabled`).
+- `PnButton`: `trailingIcon` puts a decorative icon after the label, e.g. `chevron-down`; it stays visible when the label is cut.
+- `PnTextField`: `describedBy` appends ids of further describing elements, e.g. a checklist of password rules, after the field's own description.
+- `PnAvatar`: `shape="square"` for logos of brands, banks and places – `radius-xs`, the whole picture, initials on `surface-2`, no person icon (class `pn-avatar-square`); it fills the icon tile of a list row.
+
+### Changed
+
+- The package implements the Pane specification 3.22.0 (`PANE_SPEC_VERSION`): 3.19.0 adds five of the features above to the component docs and `components.css`; 3.20.0 lets a `Dialog` hold the short form for signing in again after the session expired during an input (all other input stays in a `Sheet`); 3.21.0 adds the one-time code as its second step; 3.22.0 adds `PnCodeField` and the two changes below.
+- `PnButton`: the label of a `block` button wraps to at most two lines before it is cut with “…”, and the button grows with it; with large text or at 320px the primary action stays readable. A label that fits on one line and every button without `block` look as before. Remove CSS of your own that lets these labels wrap.
+- `PnSheetComponent`: a presented sheet measures the buttons at its bottom edge (`[pnActions]` or an element of the class `pn-sheet-actions`) and scrolls a control that gets the focus above them, a field with its label and two lines of hint or error (WCAG 2.4.11). Remove `scroll-margin` or `scroll-padding` of your own that made up for the buttons.
+- The package is split into secondary entry points ([ADR-0014](docs/adr/0014-secondary-entry-points.md)): one per component, named after it in kebab-case (`@manni2805/pane/button`, `@manni2805/pane/list-row`, …), and `@manni2805/pane/core` for the version, icon paths, i18n and shared types. Each is a module file of its own, so an app bundler puts the components a lazy page uses into that page's chunk instead of the initial one (FinTrack: 46 kB less Pane in `main`, initial bundle 534 → 497 kB). `@manni2805/pane` re-exports all of them with the same names as before, so existing imports keep working; importing from the entry points directly is optional and loads the same code. Entry points below `@manni2805/pane/internal/` and names starting with `ɵ` are not API.
+- Development: Node.js 26.13.1 → 26.14.0 (`.nvmrc`, `engines`). The published package is unchanged; contributors switch with `nvm install 26.14.0` and `nvm use 26.14.0`.
+
 ## [0.2.1] - 2026-12-08
 
 The package is the same as 0.2.0, which never reached npm: its release workflow failed before anything was published. Upgrade from 0.1.0 directly to 0.2.1 and follow the migration notes of 0.2.0.
@@ -117,7 +136,8 @@ The package is the same as 0.2.0, which never reached npm: its release workflow 
 
 - Development dependencies: overrides in `pnpm-workspace.yaml` lift `webpack-dev-middleware` to 7.4.6 (GHSA-g84c-rxfj-3j2c), `minimatch` to 11.0.10 (GHSA-c859-jr93-m5j4, GHSA-3924-r96c-gp9w), `http-proxy-middleware` to 4.2.2 (GHSA-hvp5-3mrg-q5hg) and `terser` to 5.51.4 (GHSA-6jpm-p5cq-9q44); the lockfile lifts `cross-spawn` to 7.1.2 (Dependabot). The published package is not affected.
 
-[Unreleased]: https://github.com/manni2805/pane/compare/v0.2.1...develop
+[Unreleased]: https://github.com/manni2805/pane/compare/v0.3.0...develop
+[0.3.0]: https://github.com/manni2805/pane/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/manni2805/pane/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/manni2805/pane/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/manni2805/pane/releases/tag/v0.1.0

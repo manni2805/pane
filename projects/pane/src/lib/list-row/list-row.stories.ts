@@ -11,7 +11,7 @@ const meta: Meta<PnListRow> = {
     docs: {
       description: {
         component:
-          'Row in a `pn-list`: `<pn-list-row title="Account" icon="user" chevron (click)="open()" />`. With `chevron` or a `(click)` listener the row is a native button. Slots: `pnTitle`, `pnSubtitle`, `pnValue`, `pnIcon`, `pnTrailing`.',
+          'Row in a `pn-list`: `<pn-list-row title="Account" icon="user" chevron (click)="open()" />`. With `chevron` or a `(click)` listener the row is a native button. Slots: `pnTitle`, `pnSubtitle`, `pnValue`, `pnIcon`, `pnTrailing`. `disabled` fades the row and takes away click and focus.',
       },
     },
   },
@@ -49,6 +49,22 @@ export const Overview: Story = {
           <pn-icon pnTrailing name="check" size="20" />
         </pn-list-row>
         <pn-list-row title="Monthly" subtitle="On the first day" (click)="(0)" />
+      </pn-list>
+    </div>`,
+  }),
+};
+
+/** Disabled rows (3.19.0), e.g. choices that need a connection while offline: faded, no click, no focus. */
+export const Disabled: Story = {
+  render: () => ({
+    styles: [`.ov { max-width: 420px; color: var(--ink); }`],
+    template: `<div class="ov">
+      <pn-list header="Households">
+        <pn-list-row title="Private" subtitle="Only for you" selected (click)="(0)">
+          <pn-icon pnTrailing name="check" size="20" />
+        </pn-list-row>
+        <pn-list-row title="Shared flat" subtitle="3 members · Manager" disabled (click)="(0)" />
+        <pn-list-row title="Family" subtitle="4 members" icon="home" chevron disabled />
       </pn-list>
     </div>`,
   }),

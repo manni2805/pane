@@ -1,5 +1,4 @@
-/** Glass material of the specification; `regular` is the default of bars and surfaces. */
-export type PnMaterial = 'thin' | 'regular' | 'thick';
+import type { PnMaterial } from '@manni2805/pane/core';
 
 /** The glass classes of components.css for a material. */
 export function glassClass(material?: PnMaterial): string {

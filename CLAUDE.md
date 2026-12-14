@@ -6,7 +6,7 @@ This file is read by Claude Code at the start of every session. It is binding. T
 
 - **Pane** is the shared design system of a collection of self-hostable, open-source everyday apps. The first consumer is **FinTrack**.
 - This repository is the **Angular library** `@manni2805/pane`: tokens, global styles, icons, i18n (`de` / `en`) and standalone components with the `pn` prefix.
-- The **specification** is Pane 3.18.0: `docs/explanation/brand-book.md`, `docs/reference/components/*.md` (61 pages), `docs/reference/angular-components.md`, `docs/reference/storybook-plan.md`. The docs are the source of truth; code follows them.
+- The **specification** is Pane 3.22.0: `docs/explanation/brand-book.md`, `docs/reference/components/*.md` (63 pages), `docs/reference/angular-components.md`, `docs/reference/storybook-plan.md`. The docs are the source of truth; code follows them.
 - The package version (starting at `0.1.0`) is independent of the specification version (see `docs/adr/`).
 - License: Apache-2.0. Exception: the Geist fonts (OFL-1.1, `LICENSES/`). Bank logos never go into this repository.
 
@@ -38,6 +38,7 @@ Development happens on Windows (PowerShell, nvm4w) and in CI on Linux. **Every s
 | `pnpm test`                                       | unit tests (library and tooling)                             |
 | `pnpm build`                                      | build the library into `dist/pane`                           |
 | `pnpm check:pinning`                              | fail on version ranges or unpinned actions/images/tools      |
+| `pnpm check:package`                              | after a build: one module file per entry point, all exported |
 | `pnpm release:verify vX.Y.Z`                      | check tag, versions, changelog and package metadata          |
 | `pnpm tokens:build` / `pnpm tokens:check`         | generate `tokens.css` from `tokens.json` / fail on drift     |
 | `pnpm storybook` / `pnpm build-storybook`         | Storybook dev server / static build                          |
@@ -50,9 +51,12 @@ Some commands are introduced step by step during the initial setup; if a script 
 
 ```
 projects/pane/            the library
-  src/lib/<component>/    one folder per component: *.component.ts, *.spec.ts, *.stories.ts
-  src/lib/i18n/           PnI18n service and built-in texts (PN_TEXTS_DE / EN)
-  src/icons/              icon paths and the IconName type
+  src/lib/<component>/    one folder and entry point per component (@manni2805/pane/<component>):
+                          index.ts, *.component.ts, *.spec.ts, *.stories.ts
+  src/lib/core/           entry point @manni2805/pane/core: version, icons, i18n, shared types
+  src/lib/i18n/           PnI18n service and built-in texts (PN_TEXTS_DE / EN), part of core
+  src/icons/              icon paths and the IconName type, part of core
+  src/public-api.ts       primary entry @manni2805/pane: re-exports every public entry point
   styles/                 tokens.json (source), tokens.css (generated), components.css
   fonts/                  Geist variable fonts (OFL)
 assets/icons, assets/brand  SVG files for design tools and native projects
@@ -77,6 +81,8 @@ Building blocks: **Tokens → Styles → Components**, with **i18n** and **Icons
 
 - Format `type(scope): subject`; `scope` is the component or area (e.g. `button`, `tokens`, `ci`, `docs`).
 - Every commit has a **body** explaining why and what.
+- **Small, focused commits** (owner decision 2026-12-10): one concern per commit – e.g. one component, one token change, the docs of a feature – with its tests and stories. Aim for at most about **400 changed lines**, not counting the lockfile and generated files (built tokens, visual baselines, rendered SVGs); a larger commit says in its body why it cannot be split. Each commit is green on its own. A pull request may contain many commits; its size is not limited.
+- A work branch that has not been pushed may be re-split locally (`git reset --soft develop`, then commit piece by piece); once pushed, history is never rewritten (rule 1).
 - Breaking changes: `!` after the type/scope and a `BREAKING CHANGE:` footer.
 - Commits written by Claude end with the trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` (after any `BREAKING CHANGE:` footer). The author stays the owner's noreply address (rule 8). Commits made before 2026-12-01 partly lack the trailer; history is not rewritten for it.
 - Enforced by commitlint (body required) in the `commit-msg` hook and in CI.

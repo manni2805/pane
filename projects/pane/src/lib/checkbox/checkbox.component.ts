@@ -12,7 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { PnIcon } from '../icon/icon.component';
+import { PnIcon } from '@manni2805/pane/icon';
 
 /**
  * Pane `Checkbox`: `<pn-checkbox [(checked)]="news">Receive newsletter</pn-checkbox>` and as a form field.

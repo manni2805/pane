@@ -8,10 +8,10 @@ import {
   input,
   type TemplateRef,
 } from '@angular/core';
-import type { IconName } from '../../icons/pane-icons';
-import { PnI18n } from '../i18n/pn-i18n';
-import { PnIcon } from '../icon/icon.component';
-import { asTemplate } from '../util/template-ref';
+import type { IconName } from '@manni2805/pane/core';
+import { PnI18n } from '@manni2805/pane/core';
+import { PnIcon } from '@manni2805/pane/icon';
+import { asTemplate } from '@manni2805/pane/internal/util';
 
 export interface PnTimelineItem {
   title: string;

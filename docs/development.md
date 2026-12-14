@@ -6,7 +6,7 @@ How to set up and work on the `pane` repository. For the rules of collaboration 
 
 | Tool | Version | Source of truth |
 |---|---|---|
-| Node.js | 26.13.1 (LTS) | `.nvmrc`, `engines.node` in `package.json` |
+| Node.js | 26.14.0 (LTS) | `.nvmrc`, `engines.node` in `package.json` |
 | pnpm | exact version | `packageManager` in `package.json` |
 | Git | current release | – |
 | GitHub CLI (`gh`) | current release | – |
@@ -16,8 +16,8 @@ How to set up and work on the `pane` repository. For the rules of collaboration 
 ### Windows (PowerShell, nvm-windows)
 
 ```powershell
-nvm install 26.13.1
-nvm use 26.13.1
+nvm install 26.14.0
+nvm use 26.14.0
 npm install -g pnpm@<version from packageManager>
 ```
 
@@ -39,6 +39,7 @@ Use any Node version manager that reads `.nvmrc`, then install pnpm with npm as 
 | `pnpm test` | all unit tests: `test:lib` (library, Vitest through `ng test`) and `test:tools` (Node scripts in `tools/`) |
 | `pnpm build` | build the library into `dist/pane` |
 | `pnpm check:pinning` | verify that every version is pinned (`tools/check-pinning.mjs`) |
+| `pnpm check:package` | after `pnpm build`: check that `dist/pane` has one module file per entry point and lists them all in `exports` (`tools/check-package.mjs`, [ADR-0014](adr/0014-secondary-entry-points.md)) |
 | `pnpm release:verify vX.Y.Z` | check that tag, versions, changelog and package metadata are ready for a release (`tools/verify-release.mjs`) |
 | `pnpm lint:commits` | check the commits of the current branch against `origin/develop` with commitlint |
 | `pnpm tokens:build` | generate `projects/pane/styles/tokens.css` from `tokens.json` |

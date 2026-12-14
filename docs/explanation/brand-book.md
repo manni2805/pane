@@ -70,7 +70,7 @@ A glass element is always the sum of five tokens – never just a semi-transpare
 ## Typography
 
 - Typeface: Geist and Geist Mono, shipped with the system as variable fonts (`fonts/`, SIL Open Font License, text in `licenses/`) – no fetching from Google Fonts. System font as the fallback; native apps may use SF Pro / Roboto Flex with the same scale. Amounts and key figures (`numeral`) are set in Geist, not Geist Mono: weight 650, tabular figures (`font-variant-numeric: tabular-nums`), tight letter spacing. Geist Mono stays in the system for code.
-- One `large-title` per screen, at the top in the `NavBar`. Below it sections in `title-2`/`title-3`. Actions of a tab root sit on the right at the height of the large title; two icons as an `IconGroup` in a glass capsule. If any screen of the app has two actions, a single icon (notifications) also sits in an `IconGroup`: within one app all headers have the same shape.
+- One `large-title` per screen, at the top in the `NavBar`. Below it sections in `title-2`/`title-3` (`SectionHeader`, 3.19.0). Actions of a tab root sit on the right at the height of the large title; two icons as an `IconGroup` in a glass capsule. If any screen of the app has two actions, a single icon (notifications) also sits in an `IconGroup`: within one app all headers have the same shape.
 - Header on sub-pages: the compact bar (`NavBar mode="inline"`) with Back (icon button), centred title and actions; at the very top without a bar surface, the glass surface fades in after about 24px of scrolling. `NavBar floating` (three floating glass chips) remains as a variant. Tab roots keep the large title; on scroll the compact bar appears with title and actions. The page title is always a level-1 heading (3.15.0). Header actions are icons with a `Tooltip`, not text buttons.
 - Body text and list rows in `body`, subtitles in `subhead`, help texts in `footnote`. `caption` (11px) only for tab labels and badges.
 - Support Dynamic Type / text size settings: sizes scale, line heights proportionally. The components multiply every font size and line height by `--pn-text-scale` (default 1); the app sets the value from the system setting.
@@ -148,6 +148,7 @@ The Pane mark stands for the system itself and is the default for apps that don�
 ## Long texts
 
 - Buttons, dialog actions, tabs, chips, segments and badges stay on one line and are truncated with “…”; two dialog actions that don’t fit side by side stack. Choose labels so that they fit at 320px width – tab labels at most about 10 characters (check the German text).
+- Only a `block` button wraps, to at most two lines (3.22.0): it has the line to itself, and a cut primary action no longer says what it does. Short labels still come first; wrapping is the safety net for 320px, large text and longer languages.
 - The title of a `ListRow` stays on one line and is truncated with “…”; the subtitle wraps, at most two lines. Dialogs, toasts, banners and empty states wrap.
 - No automatic hyphenation (since 2.6.0): words are never split in the middle, not even in narrow columns. If a long word doesn’t fit, it breaks only as a last resort. A German name like “Weihnachtsgeschenke” therefore stays on one line with “…”, not on two.
 - The value on the right of a `ListRow` takes at most 45 % of the width; long values belong in the subtitle.

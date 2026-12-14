@@ -8,6 +8,46 @@ Pane has a version number following the pattern major.minor.patch. In code it is
 
 Every app notes which version it is on and upgrades deliberately. Every change to the system gets an entry here, newest first.
 
+## 3.22.0 – 14 December 2026
+
+New: a field for one-time codes, and two improvements for narrow screens, found while FinTrack built its two-factor screens. Existing tokens, classes and properties keep working.
+
+**Added**
+- `CodeField` (new component): the field for one-time codes – one native input that keeps digits only (also from a pasted “123 456”), holds `length` of them (default 6; a digit too many is refused, a pasted complete code replaces everything), shows them in tabular figures with `space-1` between them, reports the complete code (`onCompleted`) and announces an error that appears while it has the focus. Classes `pn-code-field` and `pn-field-alert`.
+
+**Changed**
+- `Button`: the label of a `block` button wraps to at most two lines, about equally long and centred, before it is cut with “…”. All other buttons, dialog actions, tabs, chips, segments and badges stay on one line; a label that fits on one line looks as before.
+- `Sheet`: a presented sheet reserves the real height of its actions, so that a field or button that gets the focus is never hidden behind them (WCAG 2.4.11) – a field with its label and two lines of hint or error.
+- `Pane.version` is `3.22.0`.
+
+## 3.21.0 – 14 December 2026
+
+Extends the exception of 3.20.0 to accounts with a second factor. Existing tokens, classes and properties keep working.
+
+**Changed**
+- `Dialog`: signing in again may have a second step for the one-time code. The code field replaces e-mail and password in the same dialog; title, safe action and rules stay, focus moves to the code field, and a `plain` button may switch the field to a recovery code. All other input stays in a `Sheet`.
+- `Pane.version` is `3.21.0`.
+
+## 3.20.0 – 12 December 2026
+
+A narrow exception to an existing rule, found in FinTrack's re-login dialog. Existing tokens, classes and properties keep working.
+
+**Changed**
+- `Dialog`: still not for forms – except signing in again after the session expired during an input. That dialog holds a short form (the known e-mail and the password) in a native `<form>`, Enter submits, “Sign in” is the `primary` action and the safe action names the consequence (“Discard input”); it may ignore Escape, since closing would lose the input. All other input stays in a `Sheet`.
+- `Pane.version` is `3.20.0`.
+
+## 3.19.0 – 10 December 2026
+
+New: five generic building blocks FinTrack asked for instead of building them itself. Existing tokens, classes and properties keep working.
+
+**Added**
+- `SectionHeader` (new component): the header of a section, a real heading (level 2–6, default 2; level 2 in `title-2`, deeper levels in `title-3`) on the left and at most one action on the right – “Show all” (`plain` `sm`, built-in text, screen-reader label “Show all {what}”) or an action of its own such as “Add savings rate” (`tinted` `sm`). Classes `pn-section-head` and `pn-section-title`.
+- `ListRow`: `disabled` – the row fades to `opacity-disabled`, takes no tap, click or focus, and a button row is announced as unavailable (`aria-disabled`), e.g. a choice that needs a connection while offline. Class `pn-row-item-disabled` on the list item.
+- `Button`: `trailingIcon` – an icon after the label (`chevron-down` for a button that opens a choice); it stays visible when the label is cut.
+- `TextField`: `describedBy` – ids of further elements that describe the field (a checklist of password rules), appended after the field's own description.
+- `Avatar`: `shape="square"` for logos of brands, banks and places – `radius-xs`, the picture shown whole, initials in `ink` on `surface-2`, no person icon (class `pn-avatar-square`). Round stays for people.
+- `Pane.version` is `3.19.0`.
+
 ## 3.18.0 – 7 December 2026
 
 New: three things the brand book already asked for but no component offered, found while comparing the FinTrack specification with the Angular library. Existing tokens, classes and properties keep working.

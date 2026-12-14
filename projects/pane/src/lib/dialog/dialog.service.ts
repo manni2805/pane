@@ -8,8 +8,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { PnI18n } from '../i18n/pn-i18n';
-import { PN_LEAVE_MS } from '../overlay/presence';
+import { PnI18n } from '@manni2805/pane/core';
+import { PN_LEAVE_MS } from '@manni2805/pane/internal/overlay';
 import { PnDialogComponent, type PnDialogAction } from './dialog.component';
 
 export interface PnConfirmOptions {

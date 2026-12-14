@@ -35,7 +35,9 @@ Run `pnpm test` and keep the failing output: it is shown to the owner as evidenc
 - Standalone component, `ChangeDetectionStrategy.OnPush`, signal inputs (`input()`, `input.required()`), `output()`, `model()`, `computed()`.
 - Selector prefix `pn` (`pn-…` element or `[pn…]` attribute on native elements such as `<button>`), following the existing examples (`PnButton`, `PnSegmented`, `PnIcon`, `PnSpinner`).
 - Texts from `PnI18n`, never hard-coded; icons via `PnIcon`.
-- Export it from `projects/pane/src/public-api.ts`.
+- Make the folder an entry point (ADR-0014): `index.ts` in the folder exporting the public names, the key `"./<kebab-name>": "./src/lib/<kebab-name>/index.ts"` in `exports` of `projects/pane/package.json`, and `export * from '@manni2805/pane/<kebab-name>';` in `projects/pane/src/public-api.ts`.
+- Import other entry points by package specifier (`@manni2805/pane/core`, `@manni2805/pane/icon`, `@manni2805/pane/internal/…`), never by relative path; specs and stories may import relatively.
+- Run `pnpm build` and `pnpm check:package` (one module file per entry point).
 - Run `pnpm test`, `pnpm lint` and `pnpm build` until green.
 
 ## 4. Refactor

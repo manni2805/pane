@@ -74,6 +74,28 @@ class AffixHost {
   readonly hint = signal<string | undefined>('Balance afterwards: €1,080.00');
 }
 
+@Component({
+  imports: [PnTextField],
+  template: `<pn-text-field
+      label="Password"
+      type="password"
+      [prefix]="prefix()"
+      [hint]="hint()"
+      [error]="error()"
+      [describedBy]="describedBy()"
+    />
+    <ul id="rules">
+      <li>At least 12 characters</li>
+    </ul>
+    <p id="tip">Use a passphrase.</p>`,
+})
+class DescribedHost {
+  readonly prefix = signal<string | undefined>(undefined);
+  readonly hint = signal<string | undefined>(undefined);
+  readonly error = signal<string | undefined>(undefined);
+  readonly describedBy = signal<string | undefined>('rules');
+}
+
 async function setup<T>(type: new () => T) {
   const fixture = TestBed.createComponent(type);
   fixture.autoDetectChanges();
@@ -190,6 +212,51 @@ describe('PnTextField', () => {
       expect(input.getAttribute('aria-label')).toBeNull();
       expect(field.querySelector('label')?.textContent).toBe('Amount');
     });
+
+    it('is also described by elements of the app, e.g. a checklist of password rules', async () => {
+      const { input } = await setup(DescribedHost);
+      expect(input.getAttribute('aria-describedby')).toBe('rules');
+      expect(document.getElementById('rules')?.textContent).toBe('At least 12 characters');
+    });
+
+    it('keeps its own description first and appends the ids of the app in their order', async () => {
+      const { fixture, input, host } = await setup(DescribedHost);
+      host.prefix.set('~');
+      host.hint.set('Not your e-mail password');
+      host.describedBy.set('rules tip');
+      await fixture.whenStable();
+      const described = () =>
+        (input.getAttribute('aria-describedby') ?? '')
+          .split(' ')
+          .map((id) => document.getElementById(id)?.textContent?.trim());
+      expect(described()).toEqual([
+        '~',
+        'Not your e-mail password',
+        'At least 12 characters',
+        'Use a passphrase.',
+      ]);
+      host.error.set('Choose a longer password.');
+      await fixture.whenStable();
+      expect(described()).toEqual([
+        '~',
+        'Choose a longer password.',
+        'At least 12 characters',
+        'Use a passphrase.',
+      ]);
+    });
+
+    it.each([undefined, '', '   '])(
+      'adds nothing for the ids %j and tidies the spaces of a list',
+      async (ids) => {
+        const { fixture, input, host } = await setup(DescribedHost);
+        host.describedBy.set(ids);
+        await fixture.whenStable();
+        expect(input.hasAttribute('aria-describedby')).toBe(false);
+        host.describedBy.set('  rules   tip ');
+        await fixture.whenStable();
+        expect(input.getAttribute('aria-describedby')).toBe('rules tip');
+      },
+    );
 
     it('moves the focus into the input when the prefix or suffix is clicked', async () => {
       const { field, input } = await setup(AffixHost);

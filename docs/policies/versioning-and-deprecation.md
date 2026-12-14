@@ -14,7 +14,7 @@ For a design system, the public API is more than TypeScript. A change is **break
 | Behaviour | Keyboard interaction, focus handling or ARIA roles change in a way assistive technology users notice. |
 | i18n | A built-in text key in `PnTexts` is renamed or removed; formats change for a language. |
 | Icons | An icon name is removed or renamed; `IconName` gets narrower. |
-| Exports | Anything exported from `public-api.ts` is removed or renamed. |
+| Exports | Anything exported from `@manni2805/pane` (`public-api.ts`) or from a public entry point (`@manni2805/pane/core`, `@manni2805/pane/<component>`) is removed or renamed, or moves to another entry point; a public entry point is removed or renamed. Entry points below `@manni2805/pane/internal/` and names starting with `ɵ` are not API ([ADR-0014](../adr/0014-secondary-entry-points.md)). |
 | Requirements | The supported Angular major, Node version for building, or browser support is reduced. |
 
 **Not breaking** (minor): new components, inputs, tokens, icons, texts, classes; new optional behaviour. **Patch**: fixes that restore documented behaviour, visual fixes that match the specification.

@@ -8,12 +8,14 @@ import {
   input,
   output,
 } from '@angular/core';
-import { PnHideEmpty } from '../overlay/hide-empty.directive';
-import { PnLayer } from '../overlay/layer.component';
-import { PnModal } from '../overlay/modal.directive';
-import { openAttribute } from '../overlay/open-attribute';
-import { presence } from '../overlay/presence';
-import { glassClass } from '../util/glass';
+import {
+  PnHideEmpty,
+  PnLayer,
+  PnModal,
+  openAttribute,
+  presence,
+} from '@manni2805/pane/internal/overlay';
+import { glassClass } from '@manni2805/pane/internal/util';
 
 export interface PnDialogAction {
   label: string;

@@ -9,7 +9,7 @@ Rules: CLAUDE.md rules 2, 3, 6, 8 and 9.
 
 1. **Check the branch.** Never commit on `main` or `develop`. `git branch --show-current`.
 2. **Check the state is green.** Run the checks that exist for the touched area: `pnpm lint`, `pnpm test`, `pnpm build`, and if relevant `pnpm check:pinning`, `pnpm tokens:check`, `pnpm docs:diagrams:check`.
-3. **Stage deliberately.** Stage only files that belong to this change. Never stage `.env*`, keys, `.claude/settings.local.json` or build output. Show `git diff --cached --stat`.
+3. **Stage deliberately.** One concern per commit (rule 2): if the staged change mixes concerns or exceeds about 400 changed lines without the lockfile and generated files, split it – `git restore --staged` and stage piece by piece; only an indivisible change may be larger, and its body says why. Stage only files that belong to this change. Never stage `.env*`, keys, `.claude/settings.local.json` or build output. Show `git diff --cached --stat`.
 4. **Write the message** in English to a file in the scratchpad:
    ```
    type(scope): imperative subject, lower case, no full stop, max 72 chars

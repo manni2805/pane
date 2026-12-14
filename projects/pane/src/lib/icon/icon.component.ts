@@ -10,7 +10,7 @@ import {
   isDevMode,
   numberAttribute,
 } from '@angular/core';
-import { PN_ICON_PATHS, type IconName } from '../../icons/pane-icons';
+import { PN_ICON_PATHS, type IconName } from '@manni2805/pane/core';
 
 /** Additional icons of an app (e.g. FinTrack: target, plane, car …). Can be provided several times (`multi: true`). */
 export const PN_ICONS = new InjectionToken<Record<string, string>[]>('PN_ICONS');

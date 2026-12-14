@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
-import { PnIcon } from '../icon/icon.component';
+import { PnIcon } from '@manni2805/pane/icon';
 
 /**
  * Pane `Sheet` offline line (spec 3.16.0): when the app cannot save, a line with `wifi-off` and the reason sits

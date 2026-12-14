@@ -8,7 +8,7 @@ Pane is the design system of a collection of self-hostable, open-source everyday
 - built-in texts in German and English;
 - accessible standalone components, from buttons, fields and dialogs to charts, tables and an app shell.
 
-> **Status:** pre-release (`0.x`). The API can still change between minor versions: pin the exact version and read the [changelog](https://github.com/manni2805/pane/blob/main/CHANGELOG.md) before you update. The package implements the Pane specification 3.18.0 (`PANE_SPEC_VERSION`).
+> **Status:** pre-release (`0.x`). The API can still change between minor versions: pin the exact version and read the [changelog](https://github.com/manni2805/pane/blob/main/CHANGELOG.md) before you update. The package implements the Pane specification 3.22.0 (`PANE_SPEC_VERSION`).
 
 ## Requirements
 
@@ -47,6 +47,8 @@ import { PnButton } from '@manni2805/pane';
 })
 export class App {}
 ```
+
+Every component also has an entry point of its own, named after it in kebab-case: `@manni2805/pane/button`, `@manni2805/pane/list-row`, `@manni2805/pane/core` (i18n, icon paths, shared types). Both import styles load only the components a chunk of your app uses. Entry points below `@manni2805/pane/internal/` are not API.
 
 Set the language with `<html lang="de">` or `PnI18n.setLang('en')`. Set the theme with `data-theme="dark"` on `<html>`.
 
