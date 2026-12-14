@@ -9,8 +9,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { fieldId } from '../field/field-id';
-import { PnIcon } from '../icon/icon.component';
+import { fieldId } from '@manni2805/pane/internal/field';
+import { PnIcon } from '@manni2805/pane/icon';
 
 /** Whether a slot shows something. Its text counts, so an empty bound element is no hint or error. */
 function filled(slot: HTMLElement): boolean {

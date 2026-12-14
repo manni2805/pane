@@ -14,7 +14,9 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "paths": {
-      "@manni2805/pane": ["./dist/pane"]
+      "@manni2805/pane": ["./dist/pane"],
+      "@manni2805/pane/internal/*": ["./projects/pane/src/lib/*/index.ts"],
+      "@manni2805/pane/*": ["./projects/pane/src/lib/*/index.ts"]
     },
     "target": "ES2022",
     "module": "preserve"

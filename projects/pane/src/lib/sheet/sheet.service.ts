@@ -12,7 +12,7 @@ import {
   signal,
   type Type,
 } from '@angular/core';
-import { PN_LEAVE_MS } from '../overlay/presence';
+import { PN_LEAVE_MS } from '@manni2805/pane/internal/overlay';
 import { PnSheetComponent } from './sheet.component';
 
 /** The `data` of `PnSheet.open()`, for the opened component: `inject(PN_SHEET_DATA) as Booking`. */

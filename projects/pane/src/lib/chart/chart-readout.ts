@@ -9,7 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { PnI18n } from '../i18n/pn-i18n';
+import { PnI18n } from '@manni2805/pane/core';
 
 /** The one active category of a chart, for pointer, touch and arrow keys. */
 export class ChartReadout {

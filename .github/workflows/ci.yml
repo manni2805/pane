@@ -89,6 +89,8 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: pnpm build
+      - name: One module file per entry point, all listed in exports
+        run: pnpm check:package
 
   tokens:
     name: Tokens up to date

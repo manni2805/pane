@@ -7,10 +7,13 @@ import {
   input,
   linkedSignal,
 } from '@angular/core';
-import { presence } from '../overlay/presence';
-import { PnToBody } from '../overlay/to-body.directive';
-import { PnToastComponent, type PnToastAction } from '../toast/toast.component';
-import { PnToast, type PnToastEntry } from '../toast/toast.service';
+import { presence, PnToBody } from '@manni2805/pane/internal/overlay';
+import {
+  PnToastComponent,
+  type PnToastAction,
+  PnToast,
+  type PnToastEntry,
+} from '@manni2805/pane/toast';
 
 /**
  * Pane `Toaster`: put one `<pn-toaster />` into the app, `PnToast.show()` shows its toasts here. Above a TabBar set

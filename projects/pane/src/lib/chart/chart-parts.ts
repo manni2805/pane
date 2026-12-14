@@ -6,8 +6,9 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { PnI18n } from '../i18n/pn-i18n';
-import { type PnChartFormat, chartSeriesClass } from './chart-format';
+import { PnI18n } from '@manni2805/pane/core';
+import type { PnChartFormat } from '@manni2805/pane/core';
+import { chartSeriesClass } from './chart-format';
 
 /**
  * Internal: legend of a chart, always there from two series on; `lines` mirrors the mark of a LineChart.

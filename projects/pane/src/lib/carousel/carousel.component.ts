@@ -14,9 +14,9 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { PnI18n } from '../i18n/pn-i18n';
-import { PnIconButton } from '../icon-button/icon-button.component';
-import { PnPageDots } from '../page-dots/page-dots.component';
+import { PnI18n } from '@manni2805/pane/core';
+import { PnIconButton } from '@manni2805/pane/icon-button';
+import { PnPageDots } from '@manni2805/pane/page-dots';
 
 /** Elements with a meaning of their own: they become slides, but keep their role and name. */
 const OWN_MEANING = 'img, picture, video, a, button, [role], [aria-hidden="true"]';

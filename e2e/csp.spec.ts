@@ -112,8 +112,14 @@ test.describe('strict CSP (style-src self)', () => {
       document.head.append(style);
       document.body.setAttribute('style', 'color: red');
     });
+    // Storybook may still add its own violations (the a11y vision filter) after `before` was read.
     await expect
-      .poll(async () => (await violations(page)).slice(before).map((v) => v.directive))
+      .poll(async () =>
+        (await violations(page))
+          .slice(before)
+          .filter((v) => v.source !== 'storybook')
+          .map((v) => v.directive),
+      )
       .toEqual(['style-src-elem', 'style-src-attr']);
     expect(await page.evaluate(() => getComputedStyle(document.body).color)).not.toBe(
       'rgb(255, 0, 0)',
