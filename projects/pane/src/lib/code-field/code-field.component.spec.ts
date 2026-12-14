@@ -13,7 +13,7 @@ import { PnCodeField } from './code-field.component';
       [error]="error()"
       [disabled]="disabled()"
       [(value)]="value"
-      (completed)="completed.push($event)"
+      (completed)="onCompleted($event)"
     />
     <pn-code-field id="sms" name="sms" label="Code" enterkeyhint="go" required />`,
 })
@@ -24,6 +24,9 @@ class Host {
   readonly disabled = signal(false);
   readonly value = signal('');
   readonly completed: string[] = [];
+  onCompleted(code: string): void {
+    this.completed.push(code);
+  }
 }
 
 @Component({
@@ -241,6 +244,21 @@ describe('PnCodeField', () => {
       expect(host.completed).toEqual(['123456', '123459', '654321']);
     });
 
+    it('lets the app empty the field at once, also after pasting into an empty one', async () => {
+      const { input, enter, host } = await setup(Host);
+      host.onCompleted = () => host.value.set('');
+      await enter('123456');
+      expect([input.value, host.value()]).toEqual(['', '']);
+    });
+
+    it('drops the last digit when one is inserted into a complete code', async () => {
+      const { enter, select, host } = await setup(Host);
+      await enter('123456');
+      select(2);
+      await enter('9');
+      expect(host.completed).toEqual(['123456', '129345']);
+    });
+
     it('does not report a code set by the app', async () => {
       const { fixture, host } = await setup(Host);
       host.value.set('123456');
@@ -272,6 +290,14 @@ describe('PnCodeField', () => {
       expect(input.value).toBe('');
       await enter('1');
       expect(host.control.value).toBe('1');
+    });
+
+    it('keeps a number from an untyped control as text', async () => {
+      const { fixture, host } = await setup(FormHost);
+      host.control.setValue(123456 as unknown as string);
+      await fixture.whenStable();
+      const field = fixture.debugElement.children[0]!.componentInstance as PnCodeField;
+      expect(field.value()).toBe('123456');
     });
 
     it('becomes touched on blur and follows the disabled state', async () => {

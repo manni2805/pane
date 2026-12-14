@@ -2,7 +2,9 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  Injector,
   ViewEncapsulation,
+  afterNextRender,
   forwardRef,
   inject,
   input,
@@ -71,6 +73,7 @@ export class PnCodeField extends PnFieldControl {
   readonly completed = output<string>();
 
   private readonly field = viewChild(PnTextField);
+  private readonly injector = inject(Injector);
 
   constructor() {
     super();
@@ -86,10 +89,10 @@ export class PnCodeField extends PnFieldControl {
     this.field()?.focus(options);
   }
 
-  writeValue(value: string | null): void {
-    this.value.set(value ?? '');
-    // Also when the binding sees no change, e.g. emptied by the app in the moment the code was complete.
-    this.field()?.writeValue(value);
+  writeValue(value: unknown): void {
+    const code = value == null ? '' : String(value);
+    this.value.set(code);
+    this.field()?.writeValue(code); // the input has it at once, as in the other fields
   }
 
   /** Leaves only digits, at most `length`, and the caret behind the same digit. */
@@ -117,6 +120,8 @@ export class PnCodeField extends PnFieldControl {
     if (code === this.value()) return;
     this.value.set(code);
     this.onChange(code);
-    if (code.length === this.length()) this.completed.emit(code);
+    if (code.length !== this.length()) return;
+    // After the render: an app that empties the field at once would otherwise set the value the bindings still have.
+    afterNextRender(() => this.completed.emit(code), { injector: this.injector });
   }
 }
