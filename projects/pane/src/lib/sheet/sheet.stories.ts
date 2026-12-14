@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { PnButton } from '../button/button.component';
+import { PnTextField } from '../text-field/text-field.component';
 import { PnSheetOffline } from './sheet-offline.component';
 import { PnSheetComponent } from './sheet.component';
 import { PN_SHEET_DATA, PnSheet, PnSheetRef } from './sheet.service';
@@ -130,5 +131,73 @@ export const Playground: Story = {
         <p class="t-body">Swipe the grabber, tap outside or press Escape.</p>
         <button pnActions pnButton size="lg" block (click)="open = false">Save</button>
       </pn-sheet>`,
+  }),
+};
+
+@Component({
+  selector: 'pn-story-long-form',
+  imports: [PnButton, PnSheetComponent, PnSheetOffline, PnTextField],
+  styles: `
+    .form {
+      display: grid;
+      gap: var(--space-4);
+    }
+  `,
+  template: `<pn-sheet title="Edit booking" open [autoFocus]="false">
+    <div class="form">
+      @for (field of fields; track field) {
+        <pn-text-field
+          [label]="'Field ' + field"
+          [hint]="field % 2 ? text : undefined"
+          [error]="field % 2 ? undefined : text"
+        />
+      }
+      <button pnButton variant="tinted" (click)="offline.set(!offline())">Connection</button>
+      <pn-text-field label="Last field" [hint]="text" />
+    </div>
+    @if (!inContent() && offline()) {
+      <p pnActions pnSheetOffline>Saving needs a connection. Your input stays.</p>
+    }
+    @if (!inContent()) {
+      <button pnActions pnButton size="lg" block>Save</button>
+    }
+    @if (!inContent()) {
+      <button pnActions pnButton variant="plain" size="lg" block>Cancel</button>
+    }
+    @if (inContent()) {
+      <div class="pn-sheet-actions">
+        @if (offline()) {
+          <p pnSheetOffline>Saving needs a connection. Your input stays.</p>
+        }
+        <button pnButton size="lg" block>Save</button>
+        <button pnButton variant="plain" size="lg" block>Cancel</button>
+      </div>
+    }
+  </pn-sheet>`,
+})
+class LongForm {
+  readonly inContent = input(false);
+  protected readonly offline = signal(false);
+  protected readonly fields = [1, 2, 3, 4, 5, 6, 7, 8];
+  protected readonly text = 'Two lines on a phone: the text says what to enter here and why.';
+}
+
+/**
+ * A form that is longer than the screen, with the buttons in `pnActions`: the focused field stays above them with its
+ * label and its hint or error. “Connection” puts the offline line above the buttons. For e2e/sheet-focus.spec.ts,
+ * not part of the screenshot suite.
+ */
+export const LongFormWithActions: Story = {
+  tags: ['skip-visual'],
+  decorators: [moduleMetadata({ imports: [LongForm] })],
+  render: () => ({ template: `<p class="t-body">Household</p><pn-story-long-form />` }),
+};
+
+/** The same form with the buttons in an element of the class `pn-sheet-actions` at the end of the content. */
+export const LongFormWithActionsInContent: Story = {
+  tags: ['skip-visual'],
+  decorators: [moduleMetadata({ imports: [LongForm] })],
+  render: () => ({
+    template: `<p class="t-body">Household</p><pn-story-long-form [inContent]="true" />`,
   }),
 };
