@@ -58,7 +58,7 @@ Selector: `button[pnButton]` · extends `React.ButtonHTMLAttributes<HTMLButtonEl
 |---|---|---|
 | Input | `variant` | `'filled' ∣ 'glass' ∣ 'tinted' ∣ 'plain' ∣ 'destructive'` |
 | Input | `size` | `'sm' ∣ 'md' ∣ 'lg'` |
-| Input | `block` | `boolean` · `input(false, { transform: booleanAttribute })` |
+| Input | `block` | `boolean` · `input(false, { transform: booleanAttribute })`; full width, a long label wraps to at most two lines (3.22.0) |
 | Input | `icon` | `IconName`; custom SVG via `<ng-content select="[pnIcon]">` |
 | Input | `loading` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Input | `trailingIcon` | `IconName`; a decorative icon after the label, e.g. `chevron-down` (3.19.0) |
@@ -128,7 +128,7 @@ Selector: `pn-sheet`
 | Input | `open` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Input | `autoFocus` | `boolean` · `input(false, { transform: booleanAttribute })` |
 | Content | `<ng-content>` | main content |
-| Slot | `[pnActions]` | `<ng-content select="[pnActions]">` |
+| Slot | `[pnActions]` | `<ng-content select="[pnActions]">`; a presented sheet keeps the focused control above these buttons, also above a `pn-sheet-actions` element in the content (3.22.0) |
 | Component | `PnSheetOffline` | `p[pnSheetOffline]`, `div[pnSheetOffline]`: the offline line (3.18.0), first in `[pnActions]` or in a `pn-sheet-actions` element |
 
 ### Banner · used 28× in FinTrack
@@ -599,6 +599,23 @@ Selector: `pn-section-header` · not in `index.d.ts`; the API follows `component
 | Input | `showAll` | `string`; what “Show all” shows – shows the built-in button with the label “Show all {what}” |
 | Output | `showAllClick` | `output<void>()`; React `onShowAll: () => void` |
 | Slot | `[pnAction]` | `<ng-content select="[pnAction]">`; one action of its own, e.g. `<button pnButton pnAction variant="tinted" size="sm">` |
+
+### CodeField · new in 3.22.0
+
+Selector: `pn-code-field` (wraps a `pn-text-field`) · not in `index.d.ts`; the API follows `components/CodeField.md`
+
+| Kind | Name | Type / note |
+|---|---|---|
+| Model | `value` | `string` · `model('')`; only digits from the user, at most `length`: a digit too many is refused, a pasted complete code replaces everything; leading zeros stay; bound to forms via `ControlValueAccessor` |
+| Input | `label` (required) | `string` |
+| Input | `length` | `number` · default 6; number of digits of a complete code |
+| Input | `hint` | `string` |
+| Input | `error` | `string`; announced when it appears while the field has the focus |
+| Input | `disabled`, `required` | `boolean` · `input(false, { transform: booleanAttribute })` |
+| Input | `id`, `name`, `aria-label`, `enterkeyhint` | as on the native input |
+| Input | `autocomplete` | `string`; `one-time-code` unless set |
+| Output | `completed` | `output<string>()`; React `onCompleted: (code: string) => void`; the code when the user enters its last digit |
+| Method | `focus()` | moves the focus to the native input |
 
 ### Glass
 

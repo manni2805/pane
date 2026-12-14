@@ -82,6 +82,13 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .pn-btn-plain { background: transparent; color: var(--accent); padding: 0 var(--space-3); }
 .pn-btn-destructive { color: var(--danger); }
 .pn-btn svg, .pn-icbtn svg { width: 20px; height: 20px; flex: none; }
+/* 3.22.0: a block button has the line to itself, so its label wraps to two lines before it is cut. The padding above and
+   below is only what one line and the border of glass leave free in the height of the control, so nothing changes for a
+   label that fits. The corners stay those of one line – a taller pill would come too close to the text. */
+.pn-btn-block { --pn-btn-control: var(--size-control-md); --pn-btn-line: calc(22px * var(--pn-text-scale)); padding-block: max(0px, min(var(--space-2), (var(--pn-btn-control) - var(--pn-btn-line) - 2px) / 2)); border-radius: calc(max(var(--pn-btn-control), var(--pn-btn-line)) / 2); }
+.pn-btn-block.pn-btn-sm { --pn-btn-control: var(--size-control-sm); }
+.pn-btn-block.pn-btn-lg { --pn-btn-control: var(--size-control-lg); }
+.pn-btn-block > .pn-btn-label { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; text-wrap: balance; text-align: center; overflow-wrap: anywhere; hyphens: manual; }
 
 /* ---------- IconButton ---------- */
 .pn-icbtn {
@@ -465,7 +472,7 @@ button.pn-row:active { background: var(--surface-2); }
 .pn-layer-in .pn-layer-scrim { opacity: 1; }
 /* 3.7.0: the sheet springs up from below (overshoots a little; the 48px under the screen edge keep the glass closed), is pulled down like glass
    (stretches along the pull, --pn-stretch) and springs back when let go. Leaving stays a quick ease. */
-.pn-layer .pn-sheet { max-height: 90%; overflow-y: auto; overscroll-behavior: contain; margin-bottom: -48px; padding-bottom: calc(var(--space-6) + 48px + env(safe-area-inset-bottom, 0px)); transform-origin: 50% 0; transform: translateY(100%) scale(1, 1); transition: transform var(--pn-dur-sheet) var(--pn-ease); }
+.pn-layer .pn-sheet { max-height: 90%; overflow-y: auto; overscroll-behavior: contain; --pn-sheet-below: calc(48px + env(safe-area-inset-bottom, 0px)); margin-bottom: -48px; padding-bottom: calc(var(--space-6) + var(--pn-sheet-below)); transform-origin: 50% 0; transform: translateY(100%) scale(1, 1); transition: transform var(--pn-dur-sheet) var(--pn-ease); }
 .pn-layer-in .pn-sheet { transform: translateY(var(--pn-drag, 0px)) scale(calc(1 - var(--pn-stretch, 0) * .45), calc(1 + var(--pn-stretch, 0))); transition: transform .6s var(--pn-spring-soft); }
 .pn-layer-in .pn-sheet .pn-sheet-grab { transition: width .3s var(--pn-spring), background-color .2s; }
 .pn-sheet.pn-dragging { transition: none; }
@@ -599,7 +606,7 @@ button.pn-row:active { background: var(--surface-2); }
 /* ---------- Desktop: a presented Sheet is a centred window, no swipe ---------- */
 @media (min-width: 840px) {
   .pn-layer-sheet { align-items: center; padding: var(--space-6); }
-  .pn-layer .pn-sheet { max-height: 100%; margin-bottom: 0; padding-top: var(--space-5); padding-bottom: var(--space-6); border-radius: var(--radius-xl); border-bottom: 1px solid var(--glass-edge); opacity: 0; transform: scale(.96); transition: opacity var(--pn-dur-state), transform var(--pn-dur-state) var(--pn-ease); }
+  .pn-layer .pn-sheet { --pn-sheet-below: 0px; max-height: 100%; margin-bottom: 0; padding-top: var(--space-5); padding-bottom: var(--space-6); border-radius: var(--radius-xl); border-bottom: 1px solid var(--glass-edge); opacity: 0; transform: scale(.96); transition: opacity var(--pn-dur-state), transform var(--pn-dur-state) var(--pn-ease); }
   .pn-layer-in .pn-sheet { opacity: 1; transform: none; }
   .pn-layer .pn-sheet-grabzone { display: none; }
 }
@@ -974,7 +981,7 @@ button.pn-row:active { background: var(--surface-2); }
   .pn-banner-leaving { animation: none; }
   .pn-chip:active { transform: none; box-shadow: var(--shadow-glass); }
   .pn-chip-pop { animation: none; }
-  .pn-layer .pn-sheet { margin-bottom: 0; padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px)); transform: none; opacity: 0; transition: opacity var(--pn-dur-state); }
+  .pn-layer .pn-sheet { --pn-sheet-below: env(safe-area-inset-bottom, 0px); margin-bottom: 0; padding-bottom: calc(var(--space-6) + var(--pn-sheet-below)); transform: none; opacity: 0; transition: opacity var(--pn-dur-state); }
   .pn-layer-in .pn-sheet { transform: none; transition: opacity var(--pn-dur-state); }
   .pn-layer-in .pn-sheet { opacity: 1; }
   .pn-layer .pn-dialog, .pn-menu-pos, .pn-toaster .pn-toast { transform: none; }
@@ -1001,7 +1008,7 @@ button.pn-row:active { background: var(--surface-2); }
 [data-reduce-motion] .pn-banner-leaving { animation: none; }
 [data-reduce-motion] .pn-chip:active { transform: none; box-shadow: var(--shadow-glass); }
 [data-reduce-motion] .pn-chip-pop { animation: none; }
-[data-reduce-motion] .pn-layer .pn-sheet { margin-bottom: 0; padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px)); transform: none; opacity: 0; transition: opacity var(--pn-dur-state); }
+[data-reduce-motion] .pn-layer .pn-sheet { --pn-sheet-below: env(safe-area-inset-bottom, 0px); margin-bottom: 0; padding-bottom: calc(var(--space-6) + var(--pn-sheet-below)); transform: none; opacity: 0; transition: opacity var(--pn-dur-state); }
 [data-reduce-motion] .pn-layer-in .pn-sheet { transform: none; transition: opacity var(--pn-dur-state); }
 [data-reduce-motion] .pn-layer-in .pn-sheet { opacity: 1; }
 [data-reduce-motion] .pn-layer .pn-dialog, [data-reduce-motion] .pn-menu-pos, [data-reduce-motion] .pn-toaster .pn-toast { transform: none; }
@@ -1230,6 +1237,14 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
 .pn-sheet .pn-sheet-actions { position: sticky; bottom: calc(-1 * var(--space-6) - 1px); z-index: 1; margin: var(--space-6) calc(-1 * var(--space-5)) 0; padding: var(--space-3) var(--space-5) var(--space-6); }
 @container scroll-state(scrollable: bottom) { .pn-sheet .pn-sheet-actions { background: var(--glass-thick); -webkit-backdrop-filter: blur(var(--blur-thick)) saturate(var(--saturate-glass)); backdrop-filter: blur(var(--blur-thick)) saturate(var(--saturate-glass)); box-shadow: 0 -1px 0 var(--separator); } }
 @supports not (container-type: scroll-state) { .pn-sheet .pn-sheet-actions { background: var(--glass-thick); } }
+/* 3.22.0: the buttons lie over the content, so the browser scrolls what gets the focus to above them (WCAG 2.4.11).
+   --pn-sheet-reserve is their measured height, --pn-sheet-below the part of a presented sheet under the screen edge.
+   A focused button down there is visible already and needs no scrolling. The margins add the label above a field and
+   two lines of hint or error below it. */
+.pn-sheet { scroll-padding-bottom: calc(var(--pn-sheet-reserve, 0px) + var(--pn-sheet-below, 0px)); }
+.pn-sheet:has(.pn-sheet-actions:focus-within) { scroll-padding-bottom: var(--pn-sheet-below, 0px); }
+:where(.pn-sheet :is(a, button, input, select, textarea, summary, [tabindex])) { scroll-margin-block: var(--space-4); }
+:where(.pn-sheet .pn-field :is(button, input, select, textarea)) { scroll-margin-block: calc(36px * var(--pn-text-scale) + var(--space-5)); }
 
 /* 3.18.0 Sheet: the offline line above the buttons (brand book, “Feedback and loading”) – wifi-off and the reason,
    set like a field hint. It sits first in the actions, so it stays visible with the buttons while the sheet scrolls. */
@@ -1242,6 +1257,13 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
 .pn-field-affix { flex: none; font-size: calc(16px * var(--pn-text-scale)); line-height: calc(22px * var(--pn-text-scale)); color: var(--ink-muted); white-space: nowrap; cursor: text; user-select: none; }
 .pn-field-affix + input { margin-inline-start: calc(var(--space-1) - var(--space-2)); }
 .pn-field input:has(+ .pn-field-affix) { margin-inline-end: calc(var(--space-1) - var(--space-2)); }
+
+/* 3.22.0 CodeField: the digits of a one-time code in tabular figures, space-1 apart, so that they are easy to compare
+   (with a width, or the spacing would widen the natural size of the input and with it a grid on a phone). */
+.pn-code-field .pn-field input { width: 100%; font-variant-numeric: tabular-nums; letter-spacing: var(--space-1); }
+
+/* 3.22.0: an error that appears while a field has the focus is announced from here, for screen readers only. */
+.pn-field-alert { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* 3.19.0 SectionHeader: a heading on the left (title-2 for level 2, title-3 below, set by the t- classes) and at most
    one action on the right. The title wraps and is never cut; the action keeps its width. */
@@ -1267,7 +1289,7 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
    They come last, as close as a stylesheet gets to where Angular used to add them. Hosts use :where(): every
    class of the app beats them. A custom element is inline by default; where the reference renders a <div>, the host
    takes its place and becomes a block ([hidden] keeps working). */
-pn-accordion:where(:not([hidden])), pn-calendar:where(:not([hidden])), pn-carousel:where(:not([hidden])), pn-date-field:where(:not([hidden])), pn-media-tile:where(:not([hidden])), pn-multi-select:where(:not([hidden])), pn-search-field:where(:not([hidden])), pn-select:where(:not([hidden])), pn-stat:where(:not([hidden])), pn-table:where(:not([hidden])), pn-text-area:where(:not([hidden])), pn-text-field:where(:not([hidden])), pn-timeline:where(:not([hidden])) { display: block; }
+pn-accordion:where(:not([hidden])), pn-calendar:where(:not([hidden])), pn-carousel:where(:not([hidden])), pn-code-field:where(:not([hidden])), pn-date-field:where(:not([hidden])), pn-media-tile:where(:not([hidden])), pn-multi-select:where(:not([hidden])), pn-search-field:where(:not([hidden])), pn-select:where(:not([hidden])), pn-stat:where(:not([hidden])), pn-table:where(:not([hidden])), pn-text-area:where(:not([hidden])), pn-text-field:where(:not([hidden])), pn-timeline:where(:not([hidden])) { display: block; }
 :where(pn-appearance-settings:not([hidden]), pn-card:not([hidden]), pn-glass:not([hidden]), pn-list-row:not([hidden]), pn-list:not([hidden]), pn-palette-switch:not([hidden])), :where(pn-breadcrumb, pn-nav-bar, pn-tabs) { display: block; }
 /* As in React, only the native control or the <svg> inside counts in the layout */
 :where(pn-icon, pn-checkbox, pn-chip, pn-slider, pn-sparkline, pn-switch) { display: contents; }

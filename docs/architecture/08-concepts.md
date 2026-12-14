@@ -26,6 +26,7 @@
 - Target: WCAG 2.2 level AA ([policy](../policies/accessibility.md)).
 - Native elements first; ARIA patterns (radio group, tabs, dialog, menu) where no native element fits.
 - Visible focus ring: 2px `focus`, 2px offset, ≥3:1 on every surface.
+- Focus is never hidden: a presented `Sheet` measures its sticky buttons and scrolls the focused control above them (`scroll-padding`).
 - Touch targets at least `size-touch` (44px).
 - Text contrast ≥4.5:1 (`ink`, `ink-muted`, `ink-subtle` on `bg`, `surface`, `surface-2`), control borders ≥3:1 – tested on the tokens.
 - `prefers-reduced-motion` and `data-reduce-motion`: crossfades only.
@@ -38,12 +39,13 @@
 | Disabled | Native `disabled` where possible, otherwise `aria-disabled`; no interaction, not focus-trapped. |
 | Loading | `aria-busy="true"`, spinner with the built-in `loading` text; actions are blocked while loading. |
 | Empty | `EmptyState` with a short title and an optional action. |
-| Error | Message next to the field, linked with `aria-describedby`; colour is never the only signal. |
+| Error | Message next to the field, linked with `aria-describedby`; colour is never the only signal. `CodeField` also announces an error that appears while it has the focus (`PnFieldAlert` in `internal/field`). |
 | Offline | Banner with the `wifi-off` icon; sheet footers disable actions that need the network. |
 
 ## Testing
 
 - Behaviour: Vitest unit tests written first ([ADR-0005](../adr/0005-vitest-as-unit-test-runner.md)).
 - Appearance: Storybook stories, visual regression tests and axe checks in the pinned Playwright image.
+- Layout and input that jsdom cannot show (focus above the buttons of a sheet, wrapping labels, the caret while typing): Playwright tests on stories in the same image, `e2e/*.spec.ts`.
 - Content Security Policy: every component story under `style-src 'self'` in the same image.
 - Tokens: generation and contrast are tested.

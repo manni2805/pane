@@ -75,6 +75,22 @@ A field describes itself with its hint or error (and its prefix or suffix). When
 
 Several ids are separated by spaces. The ids must be unique on the page.
 
+## One-time codes
+
+`PnCodeField` is the field for the code of an authenticator app or a text message. It lets only digits through, also from a pasted “123 456”, and reports the complete code:
+
+```html
+<form (submit)="$event.preventDefault(); check()">
+  <pn-code-field #field label="Code from the app" enterkeyhint="go" [error]="error()" [(value)]="code" (completed)="check()" />
+  <button pnButton type="submit" size="lg" block [loading]="checking()">Continue</button>
+</form>
+```
+
+- Submitting on `completed` is optional; the visible button stays. Make sure a check that is already running is not started twice.
+- Remove the error when the user tries again. A wrong code is then announced every time, not only the first.
+- Do not disable the field while the code is checked: it would lose the focus, and the error would not be announced.
+- A recovery code has letters: use a `PnTextField`.
+
 ## Rules
 
 - Every control needs a visible label or a `label` input (it becomes the accessible name).

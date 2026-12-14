@@ -148,6 +148,7 @@ The Pane mark stands for the system itself and is the default for apps that don�
 ## Long texts
 
 - Buttons, dialog actions, tabs, chips, segments and badges stay on one line and are truncated with “…”; two dialog actions that don’t fit side by side stack. Choose labels so that they fit at 320px width – tab labels at most about 10 characters (check the German text).
+- Only a `block` button wraps, to at most two lines (3.22.0): it has the line to itself, and a cut primary action no longer says what it does. Short labels still come first; wrapping is the safety net for 320px, large text and longer languages.
 - The title of a `ListRow` stays on one line and is truncated with “…”; the subtitle wraps, at most two lines. Dialogs, toasts, banners and empty states wrap.
 - No automatic hyphenation (since 2.6.0): words are never split in the middle, not even in narrow columns. If a long word doesn’t fit, it breaks only as a last resort. A German name like “Weihnachtsgeschenke” therefore stays on one line with “…”, not on two.
 - The value on the right of a `ListRow` takes at most 45 % of the width; long values belong in the subtitle.

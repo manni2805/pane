@@ -28,6 +28,7 @@ As of 30 Nov 2026 · proposal for the `pane` repo. Storybook is the living refer
 
 - Playwright opens every story (`/iframe.html?id=…`) in the combinations light/dark × 390/1440 × de/en and compares with stored images (`toHaveScreenshot`, threshold 0.1 %).
 - The first reference images come from the first approved version, not from the React prototype (font smoothing and rounding differ slightly).
+- Behaviour that needs a real browser runs on stories too (`e2e/sheet-focus`, `button-wrap` and `code-field.spec.ts`); stories made only for that carry the tag `skip-visual`.
 - Once, for approval: render the same stories with the React bundle (`pane/bundle.js` is self-contained) and show them next to the Angular version.
 
 ## Order

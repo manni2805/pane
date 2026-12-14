@@ -36,6 +36,7 @@ export * from '@manni2805/pane/text-field';
 export * from '@manni2805/pane/text-area';
 export * from '@manni2805/pane/select';
 export * from '@manni2805/pane/multi-select';
+export * from '@manni2805/pane/code-field';
 export * from '@manni2805/pane/date-field';
 export * from '@manni2805/pane/search-field';
 export * from '@manni2805/pane/sheet';

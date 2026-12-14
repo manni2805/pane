@@ -34,7 +34,7 @@ A Markdown section for the PR body:
 
 ```
 ### Pane conformance
-Checked against brand book 3.21.0 and docs/reference/components/<X>.md.
+Checked against brand book 3.22.0 and docs/reference/components/<X>.md.
 | # | Item | Result |
 |---|---|---|
 | 1 | API | ✅ |

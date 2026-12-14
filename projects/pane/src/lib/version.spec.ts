@@ -2,7 +2,7 @@ import { PANE_SPEC_VERSION } from './version';
 
 describe('PANE_SPEC_VERSION', () => {
   it('names the Pane specification version the package implements', () => {
-    expect(PANE_SPEC_VERSION).toBe('3.21.0');
+    expect(PANE_SPEC_VERSION).toBe('3.22.0');
   });
 
   it('is a semantic version', () => {

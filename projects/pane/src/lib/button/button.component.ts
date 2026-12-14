@@ -19,7 +19,8 @@ import { PnSpinner } from '@manni2805/pane/spinner';
  * keep the focus where the user expects it when a long action finishes.
  * The button is `type="button"` unless the template sets `type="submit"`. `trailingIcon` (spec 3.19.0) puts a
  * decorative icon after the label, e.g. `chevron-down` for a button that opens a choice; it stays visible when the
- * label is cut and also while loading.
+ * label is cut and also while loading. The label stays on one line and is cut with “…”; with `block` it wraps to two
+ * lines first (spec 3.22.0).
  */
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector -- attribute component on a native <button> (API of the specification)
