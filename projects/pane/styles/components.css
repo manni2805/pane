@@ -1237,13 +1237,6 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
 .pn-sheet .pn-sheet-actions { position: sticky; bottom: calc(-1 * var(--space-6) - 1px); z-index: 1; margin: var(--space-6) calc(-1 * var(--space-5)) 0; padding: var(--space-3) var(--space-5) var(--space-6); }
 @container scroll-state(scrollable: bottom) { .pn-sheet .pn-sheet-actions { background: var(--glass-thick); -webkit-backdrop-filter: blur(var(--blur-thick)) saturate(var(--saturate-glass)); backdrop-filter: blur(var(--blur-thick)) saturate(var(--saturate-glass)); box-shadow: 0 -1px 0 var(--separator); } }
 @supports not (container-type: scroll-state) { .pn-sheet .pn-sheet-actions { background: var(--glass-thick); } }
-
-/* 3.18.0 Sheet: the offline line above the buttons (brand book, “Feedback and loading”) – wifi-off and the reason,
-   set like a field hint. It sits first in the actions, so it stays visible with the buttons while the sheet scrolls. */
-.pn-sheet-offline { display: flex; align-items: flex-start; gap: var(--space-1); margin: 0; font-size: calc(13px * var(--pn-text-scale)); line-height: calc(18px * var(--pn-text-scale)); color: var(--ink-muted); overflow-wrap: anywhere; hyphens: manual; }
-.pn-sheet-offline svg { width: 14px; height: 14px; flex: none; margin-top: calc((18px * var(--pn-text-scale) - 14px) / 2); }
-
-/* 3.18.0 TextField: a short text before or after the value inside the field, e.g. the currency sign of an amount
 /* 3.22.0: the buttons lie over the content, so the browser scrolls what gets the focus to above them (WCAG 2.4.11).
    --pn-sheet-reserve is their measured height, --pn-sheet-below the part of a presented sheet under the screen edge.
    A focused button down there is visible already and needs no scrolling. The margins add the label above a field and
@@ -1252,11 +1245,22 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
 .pn-sheet:has(.pn-sheet-actions:focus-within) { scroll-padding-bottom: var(--pn-sheet-below, 0px); }
 :where(.pn-sheet :is(a, button, input, select, textarea, summary, [tabindex])) { scroll-margin-block: var(--space-4); }
 :where(.pn-sheet .pn-field :is(button, input, select, textarea)) { scroll-margin-block: calc(36px * var(--pn-text-scale) + var(--space-5)); }
+
+/* 3.18.0 Sheet: the offline line above the buttons (brand book, “Feedback and loading”) – wifi-off and the reason,
+   set like a field hint. It sits first in the actions, so it stays visible with the buttons while the sheet scrolls. */
+.pn-sheet-offline { display: flex; align-items: flex-start; gap: var(--space-1); margin: 0; font-size: calc(13px * var(--pn-text-scale)); line-height: calc(18px * var(--pn-text-scale)); color: var(--ink-muted); overflow-wrap: anywhere; hyphens: manual; }
+.pn-sheet-offline svg { width: 14px; height: 14px; flex: none; margin-top: calc((18px * var(--pn-text-scale) - 14px) / 2); }
+
+/* 3.18.0 TextField: a short text before or after the value inside the field, e.g. the currency sign of an amount
    (“€12.50”, “12,50 €”). Same size as the value, ink-muted like secondary text; a tap on it focuses the input.
    Only space-1 between the sign and the value, so that it reads as one amount; icons keep the space-2 of the field. */
 .pn-field-affix { flex: none; font-size: calc(16px * var(--pn-text-scale)); line-height: calc(22px * var(--pn-text-scale)); color: var(--ink-muted); white-space: nowrap; cursor: text; user-select: none; }
 .pn-field-affix + input { margin-inline-start: calc(var(--space-1) - var(--space-2)); }
 .pn-field input:has(+ .pn-field-affix) { margin-inline-end: calc(var(--space-1) - var(--space-2)); }
+
+/* 3.22.0 CodeField: the digits of a one-time code in tabular figures, space-1 apart, so that they are easy to compare
+   (with a width, or the spacing would widen the natural size of the input and with it a grid on a phone). */
+.pn-code-field .pn-field input { width: 100%; font-variant-numeric: tabular-nums; letter-spacing: var(--space-1); }
 
 /* 3.22.0: an error that appears while a field has the focus is announced from here, for screen readers only. */
 .pn-field-alert { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -1285,7 +1289,7 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
    They come last, as close as a stylesheet gets to where Angular used to add them. Hosts use :where(): every
    class of the app beats them. A custom element is inline by default; where the reference renders a <div>, the host
    takes its place and becomes a block ([hidden] keeps working). */
-pn-accordion:where(:not([hidden])), pn-calendar:where(:not([hidden])), pn-carousel:where(:not([hidden])), pn-date-field:where(:not([hidden])), pn-media-tile:where(:not([hidden])), pn-multi-select:where(:not([hidden])), pn-search-field:where(:not([hidden])), pn-select:where(:not([hidden])), pn-stat:where(:not([hidden])), pn-table:where(:not([hidden])), pn-text-area:where(:not([hidden])), pn-text-field:where(:not([hidden])), pn-timeline:where(:not([hidden])) { display: block; }
+pn-accordion:where(:not([hidden])), pn-calendar:where(:not([hidden])), pn-carousel:where(:not([hidden])), pn-code-field:where(:not([hidden])), pn-date-field:where(:not([hidden])), pn-media-tile:where(:not([hidden])), pn-multi-select:where(:not([hidden])), pn-search-field:where(:not([hidden])), pn-select:where(:not([hidden])), pn-stat:where(:not([hidden])), pn-table:where(:not([hidden])), pn-text-area:where(:not([hidden])), pn-text-field:where(:not([hidden])), pn-timeline:where(:not([hidden])) { display: block; }
 :where(pn-appearance-settings:not([hidden]), pn-card:not([hidden]), pn-glass:not([hidden]), pn-list-row:not([hidden]), pn-list:not([hidden]), pn-palette-switch:not([hidden])), :where(pn-breadcrumb, pn-nav-bar, pn-tabs) { display: block; }
 /* As in React, only the native control or the <svg> inside counts in the layout */
 :where(pn-icon, pn-checkbox, pn-chip, pn-slider, pn-sparkline, pn-switch) { display: contents; }

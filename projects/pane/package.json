@@ -57,6 +57,7 @@
     "./carousel": "./src/lib/carousel/index.ts",
     "./checkbox": "./src/lib/checkbox/index.ts",
     "./chip": "./src/lib/chip/index.ts",
+    "./code-field": "./src/lib/code-field/index.ts",
     "./date-field": "./src/lib/date-field/index.ts",
     "./dialog": "./src/lib/dialog/index.ts",
     "./empty-state": "./src/lib/empty-state/index.ts",
