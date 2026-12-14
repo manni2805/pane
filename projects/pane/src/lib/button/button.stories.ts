@@ -9,7 +9,7 @@ const meta: Meta<PnButton> = {
     docs: {
       description: {
         component:
-          'Pill-shaped button on the native `<button>`: `<button pnButton variant="tinted">…</button>`. `filled` is the one primary action of a screen; `destructive` is `danger` text on thick glass, never filled red. `loading` shows a spinner and disables the button. `trailingIcon` puts an icon after the label. Labels start with a verb, in sentence case, on one line.',
+          'Pill-shaped button on the native `<button>`: `<button pnButton variant="tinted">…</button>`. `filled` is the one primary action of a screen; `destructive` is `danger` text on thick glass, never filled red. `loading` shows a spinner and disables the button. `trailingIcon` puts an icon after the label. Labels start with a verb, in sentence case, on one line; only a `block` button wraps a long label to two lines.',
       },
     },
   },
@@ -125,6 +125,45 @@ export const TrailingIcon: Story = {
         <div class="ov-narrow">
           <button pnButton variant="plain" size="sm" trailingIcon="chevron-down" aria-haspopup="dialog">Shared flat of the whole family</button>
         </div>
+      </div>
+    </div>`,
+  }),
+};
+
+/**
+ * Long labels (3.22.0) at the width of a 320px phone: a `block` button wraps to at most two lines, then “…” cuts it. A
+ * label that fits looks as before, and a button without `block` stays on one line.
+ */
+export const LongLabels: Story = {
+  render: () => ({
+    styles: [
+      `.ov { display: grid; grid-template-columns: repeat(auto-fit, 288px); align-items: start; gap: var(--space-6) var(--space-5); color: var(--ink); }
+       .ov-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+       .ov-large { --pn-text-scale: 1.5; }
+       .ov-label { color: var(--ink-muted); }`,
+    ],
+    template: `<div class="ov">
+      <div class="ov-col">
+        <span class="ov-label t-caption">block md · lg</span>
+        <button pnButton variant="tinted" block>Save the recovery codes</button>
+        <button pnButton variant="tinted" block>Set up another authenticator app</button>
+        <button pnButton size="lg" block lang="de">Zwei-Faktor-Anmeldung einrichten</button>
+        <button pnButton variant="tinted" size="lg" block>Download all recovery codes and then keep them in a safe place</button>
+        <button pnButton variant="tinted" block lang="de">Donaudampfschifffahrtsgesellschaft</button>
+      </div>
+      <div class="ov-col">
+        <span class="ov-label t-caption">icon · trailing icon · loading</span>
+        <button pnButton variant="glass" icon="plus" block>Set up another authenticator app</button>
+        <button pnButton variant="plain" trailingIcon="chevron-down" block>Choose another way to confirm it is you</button>
+        <button pnButton variant="tinted" size="lg" loading block>Set up another authenticator app</button>
+        <span class="ov-label t-caption">without block</span>
+        <button pnButton variant="tinted">Choose another way to confirm it is you</button>
+      </div>
+      <div class="ov-col ov-large">
+        <span class="ov-label t-caption">large text</span>
+        <button pnButton variant="tinted" block>Save the codes</button>
+        <button pnButton variant="tinted" block>Save the recovery codes</button>
+        <button pnButton variant="destructive" size="lg" block>Switch off two-factor sign-in</button>
       </div>
     </div>`,
   }),

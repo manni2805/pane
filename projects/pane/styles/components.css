@@ -82,6 +82,13 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .pn-btn-plain { background: transparent; color: var(--accent); padding: 0 var(--space-3); }
 .pn-btn-destructive { color: var(--danger); }
 .pn-btn svg, .pn-icbtn svg { width: 20px; height: 20px; flex: none; }
+/* 3.22.0: a block button has the line to itself, so its label wraps to two lines before it is cut. The padding above and
+   below is only what one line and the border of glass leave free in the height of the control, so nothing changes for a
+   label that fits. The corners stay those of one line – a taller pill would come too close to the text. */
+.pn-btn-block { --pn-btn-control: var(--size-control-md); --pn-btn-line: calc(22px * var(--pn-text-scale)); padding-block: max(0px, min(var(--space-2), (var(--pn-btn-control) - var(--pn-btn-line) - 2px) / 2)); border-radius: calc(max(var(--pn-btn-control), var(--pn-btn-line)) / 2); }
+.pn-btn-block.pn-btn-sm { --pn-btn-control: var(--size-control-sm); }
+.pn-btn-block.pn-btn-lg { --pn-btn-control: var(--size-control-lg); }
+.pn-btn-block > .pn-btn-label { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; text-wrap: balance; text-align: center; overflow-wrap: anywhere; hyphens: manual; }
 
 /* ---------- IconButton ---------- */
 .pn-icbtn {
