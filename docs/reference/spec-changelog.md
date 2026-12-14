@@ -8,6 +8,14 @@ Pane has a version number following the pattern major.minor.patch. In code it is
 
 Every app notes which version it is on and upgrades deliberately. Every change to the system gets an entry here, newest first.
 
+## 3.21.0 – 14 December 2026
+
+Extends the exception of 3.20.0 to accounts with a second factor. Existing tokens, classes and properties keep working.
+
+**Changed**
+- `Dialog`: signing in again may have a second step for the one-time code. The code field replaces e-mail and password in the same dialog; title, safe action and rules stay, focus moves to the code field, and a `plain` button may switch the field to a recovery code. All other input stays in a `Sheet`.
+- `Pane.version` is `3.21.0`.
+
 ## 3.20.0 – 12 December 2026
 
 A narrow exception to an existing rule, found in FinTrack's re-login dialog. Existing tokens, classes and properties keep working.
