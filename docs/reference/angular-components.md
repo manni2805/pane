@@ -606,7 +606,7 @@ Selector: `pn-code-field` (wraps a `pn-text-field`) · not in `index.d.ts`; the 
 
 | Kind | Name | Type / note |
 |---|---|---|
-| Model | `value` | `string` · `model('')`; only digits from the user, leading zeros stay; bound to forms via `ControlValueAccessor` |
+| Model | `value` | `string` · `model('')`; only digits from the user, at most `length`: a digit too many is refused, a pasted complete code replaces everything; leading zeros stay; bound to forms via `ControlValueAccessor` |
 | Input | `label` (required) | `string` |
 | Input | `length` | `number` · default 6; number of digits of a complete code |
 | Input | `hint` | `string` |

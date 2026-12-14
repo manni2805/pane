@@ -41,6 +41,73 @@ test('the caret stays where the user corrects', async ({ page }) => {
   expect(await caret(page)).toEqual([4, 4]);
 });
 
+/** Copies the text as from another app and pastes it with the keyboard over the given selection. */
+async function paste(page: Page, text: string, from: number, to = from): Promise<void> {
+  await page.evaluate((text) => {
+    const source = document.body.appendChild(document.createElement('textarea'));
+    source.value = text;
+    source.select();
+  }, text);
+  await page.keyboard.press('ControlOrMeta+C');
+  await page.evaluate(() => document.querySelector('textarea')!.remove());
+  await select(page, from, to);
+  await page.keyboard.press('ControlOrMeta+V');
+}
+const select = (page: Page, from: number, to = from) =>
+  field(page).evaluate(
+    (input: HTMLInputElement, [from, to]) => {
+      input.focus();
+      input.setSelectionRange(from!, to!);
+    },
+    [from, to],
+  );
+async function expectCode(page: Page, code: string, at: number, completed: string): Promise<void> {
+  await expect(field(page)).toHaveValue(code);
+  expect(await caret(page)).toEqual([at, at]);
+  await expect(page.locator('#value')).toHaveText(code);
+  await expect(page.locator('#completed')).toHaveText(completed);
+}
+
+test('a digit typed into a complete code is refused, a selected one is replaced', async ({
+  page,
+}) => {
+  await page.keyboard.type('123456');
+  await select(page, 2);
+  await page.keyboard.type('9');
+  await expectCode(page, '123456', 2, '123456');
+  await select(page, 2, 3);
+  await page.keyboard.type('9');
+  await expectCode(page, '129456', 3, '129456');
+});
+
+test('a pasted complete code replaces everything', async ({ page }) => {
+  await page.keyboard.type('1');
+  await paste(page, '123 456', 1);
+  await expectCode(page, '123456', 6, '123456');
+  await paste(page, '654321', 6);
+  await expectCode(page, '654321', 6, '654321');
+  await paste(page, '111222 3', 2, 4);
+  await expectCode(page, '111222', 6, '111222');
+});
+
+test('a shorter paste goes in only when it fits', async ({ page }) => {
+  await page.keyboard.type('1256');
+  await paste(page, '789', 2);
+  await expectCode(page, '1256', 2, '');
+  await paste(page, '3 4', 2);
+  await expect(field(page)).toHaveValue('123456');
+  await expect(page.locator('#completed')).toHaveText('123456');
+});
+
+test('refusing leaves the undo history alone', async ({ page }) => {
+  await page.keyboard.type('12345');
+  await paste(page, '99', 5);
+  await expectCode(page, '12345', 5, '');
+  await page.keyboard.press('ControlOrMeta+Z');
+  expect('12345'.startsWith(await field(page).inputValue())).toBe(true);
+  expect((await field(page).inputValue()).length).toBeLessThan(5);
+});
+
 test('a code the browser fills in counts', async ({ page }) => {
   await field(page).fill('654321');
   await expect(page.locator('#completed')).toHaveText('654321');

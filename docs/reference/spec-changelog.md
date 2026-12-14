@@ -13,7 +13,7 @@ Every app notes which version it is on and upgrades deliberately. Every change t
 New: a field for one-time codes, and two improvements for narrow screens, found while FinTrack built its two-factor screens. Existing tokens, classes and properties keep working.
 
 **Added**
-- `CodeField` (new component): the field for one-time codes – one native input that keeps digits only (also from a pasted “123 456”), cuts them to `length` (default 6), shows them in tabular figures with `space-1` between them, reports the complete code (`onCompleted`) and announces an error that appears while it has the focus. Classes `pn-code-field` and `pn-field-alert`.
+- `CodeField` (new component): the field for one-time codes – one native input that keeps digits only (also from a pasted “123 456”), holds `length` of them (default 6; a digit too many is refused, a pasted complete code replaces everything), shows them in tabular figures with `space-1` between them, reports the complete code (`onCompleted`) and announces an error that appears while it has the focus. Classes `pn-code-field` and `pn-field-alert`.
 
 **Changed**
 - `Button`: the label of a `block` button wraps to at most two lines, about equally long and centred, before it is cut with “…”. All other buttons, dialog actions, tabs, chips, segments and badges stay on one line; a label that fits on one line looks as before.

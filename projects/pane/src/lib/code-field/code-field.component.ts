@@ -27,8 +27,9 @@ const digits = (text: string) =>
  * Pane `CodeField` (spec 3.22.0): `<pn-code-field label="Code from the app" [(value)]="code"
  * (completed)="submit()" />` or with a form control. One native input for a one-time code, so pasting, password managers,
  * the code suggestion of the phone and screen readers work. It is a `pn-text-field` that lets only digits through, up
- * to `length`; the value is a string. `completed` reports the code when the user enters the last digit – keep a visible
- * button all the same. An error that appears while the field has the focus is also announced.
+ * to `length`: a digit too many is refused, a pasted complete code replaces everything. The value is a string.
+ * `completed` reports the code when the user enters the last digit – keep a visible button all the same. An error that
+ * appears while the field has the focus is also announced.
  */
 @Component({
   selector: 'pn-code-field',
@@ -39,7 +40,11 @@ const digits = (text: string) =>
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PnCodeField), multi: true },
   ],
-  host: { class: 'pn-code-field', '(compositionend)': 'composed($event)' },
+  host: {
+    class: 'pn-code-field',
+    '(beforeinput)': 'admit($event)',
+    '(compositionend)': 'composed($event)',
+  },
   template: `<pn-text-field
       type="text"
       inputmode="numeric"
@@ -95,6 +100,27 @@ export class PnCodeField extends PnFieldControl {
     this.field()?.writeValue(code); // the input has it at once, as in the other fields
   }
 
+  /**
+   * More digits than fit are never cut: that would be a wrong code, and `completed` would report it. A complete code
+   * replaces everything, anything shorter is refused before it changes the value, the caret or the undo history.
+   */
+  protected admit(event: InputEvent): void {
+    // Deleting and undoing have no data. An input method cannot be refused; composed() follows.
+    if (!event.data || event.isComposing) return;
+    const input = event.target as HTMLInputElement;
+    const added = digits(event.data);
+    // A drop goes to the pointer, not into the selection.
+    const replaced =
+      event.inputType === 'insertFromDrop'
+        ? ''
+        : input.value.slice(input.selectionStart ?? 0, input.selectionEnd ?? 0);
+    const kept = digits(input.value).length - digits(replaced).length;
+    if (kept + added.length <= this.length()) return;
+    event.preventDefault();
+    if (added.length < this.length()) return;
+    this.enter(input, added.slice(0, this.length()), this.length());
+  }
+
   /** Leaves only digits, at most `length`, and the caret behind the same digit. */
   private clean(event: InputEvent): void {
     const input = event.target as HTMLInputElement;
@@ -111,8 +137,22 @@ export class PnCodeField extends PnFieldControl {
     if (input.matches(':focus')) input.setSelectionRange(caret, caret);
   }
 
+  /** The input method has finished: takes back what does not fit, as admit() does, and cleans the rest. */
   protected composed(event: Event): void {
-    event.target?.dispatchEvent(new Event('input', { bubbles: true }));
+    const input = event.target as HTMLInputElement;
+    const entered = digits(input.value).length;
+    if (entered > this.length()) {
+      const added = entered - this.value().length;
+      this.enter(input, this.value(), Math.max(0, (input.selectionStart ?? 0) - added));
+    } else {
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  }
+
+  private enter(input: HTMLInputElement, code: string, caret: number): void {
+    input.value = code;
+    input.setSelectionRange(caret, caret);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
   protected entered(): void {

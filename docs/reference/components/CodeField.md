@@ -6,7 +6,12 @@ Field for a one-time code, e.g. the six digits of an authenticator app or from a
 
 - One native input, not one box per digit: pasting, password managers, the code suggestion of the phone and screen readers work with a single field. Boxes would have to rebuild all of that, and a screen reader would announce six fields.
 - Looks like a `TextField` and follows its rules for label, hint and error. The digits are easy to compare: tabular figures with `space-1` between them.
-- Only digits stay, when typing as well as when pasting: “123 456” becomes “123456”. What is longer than `length` is cut after that, so a pasted code never loses a digit to a space. Full-width, Arabic and Persian digits count and become 0–9. The caret stays where the user corrects.
+- Only digits stay, when typing as well as when pasting: “123 456” becomes “123456”. Full-width, Arabic and Persian digits count and become 0–9. The caret stays where the user corrects.
+- More digits than `length` are not cut: the result would be a code the user never entered, and an app that submits it loses one of few attempts.
+  - A digit typed into a complete code is refused; value and caret stay, also after an input method has finished. Over selected digits it replaces them as usual.
+  - A pasted complete code replaces everything, wherever the caret is. If the pasted text has more digits, the first `length` count.
+  - A shorter paste that does not fit is refused as a whole.
+  - A value that a password manager or the browser fills in as a whole keeps its first `length` digits.
 - The value is a string; leading zeros stay.
 - The phone shows the numeric keyboard and offers the code it has received (`inputmode="numeric"`, `autocomplete="one-time-code"`).
 - `onCompleted` reports the code when the user enters the last digit, once for every complete code; a value set by the app does not count. The app may submit then, but always keeps a visible button: not everyone notices that something was sent by itself, and after an error there has to be a way to try again.

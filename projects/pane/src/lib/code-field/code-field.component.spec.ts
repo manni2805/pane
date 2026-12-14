@@ -60,6 +60,13 @@ async function setup<T>(type: new () => T) {
   const input = field.querySelector('input')!;
   /** Replaces the selection as typing and pasting do; the caret is behind the new text. */
   const enter = async (text: string, init: InputEventInit = {}) => {
+    const before = new InputEvent('beforeinput', {
+      bubbles: true,
+      cancelable: !init.isComposing,
+      data: text,
+      ...init,
+    });
+    if (!input.dispatchEvent(before)) return await fixture.whenStable();
     input.setRangeText(text, input.selectionStart!, input.selectionEnd!, 'end');
     input.dispatchEvent(new InputEvent('input', { bubbles: true, ...init }));
     await fixture.whenStable();
@@ -221,6 +228,102 @@ describe('PnCodeField', () => {
     });
   });
 
+  // A cut code is always a wrong one, and an app that submits on `completed` would lose an attempt.
+  describe('more digits than fit', () => {
+    async function filled(value: string) {
+      const all = await setup(Host);
+      await all.enter(value);
+      const { fixture, host, input } = all;
+      const reported: string[] = [];
+      const seen: string[] = [];
+      host.onCompleted = (code) => reported.push(code);
+      (fixture.debugElement.children[0]!.componentInstance as PnCodeField).value.subscribe(
+        (value) => seen.push(value),
+      );
+      const state = () => [input.value, input.selectionStart, input.selectionEnd];
+      return { ...all, reported, seen, state };
+    }
+
+    it.each([
+      ['a digit typed into a complete code', '123456', 2, 2, '9'],
+      ['a digit typed behind a complete code', '123456', 6, 6, '9'],
+      ['a shorter paste', '1234', 1, 1, '78 9'],
+      ['a shorter paste over fewer digits', '123456', 1, 3, '789'],
+    ])('refuses %s', async (_, code, from, to, text) => {
+      const { enter, select, reported, seen, state } = await filled(code);
+      select(from, to);
+      await enter(text);
+      expect(state()).toEqual([code, from, to]);
+      expect([seen, reported]).toEqual([[], []]);
+    });
+
+    it('replaces the selected digits as usual', async () => {
+      const { enter, select, reported, state } = await filled('123456');
+      select(2, 3);
+      await enter('9');
+      expect(state()).toEqual(['129456', 3, 3]);
+      expect(reported).toEqual(['129456']);
+    });
+
+    it.each([
+      ['behind the start of a code', '1', 1, 1, '654 321'],
+      ['before the start of a code', '12', 0, 0, '654321'],
+      ['behind an old code', '123456', 6, 6, '654321'],
+      ['into an old code', '123456', 1, 3, '654321'],
+      ['with more digits than the code has', '12', 1, 1, '654321 99'],
+    ])('lets a complete code pasted %s replace everything', async (_, code, from, to, text) => {
+      const { enter, select, reported, seen, state } = await filled(code);
+      select(from, to);
+      await enter(text);
+      expect(state()).toEqual(['654321', 6, 6]);
+      expect([seen, reported]).toEqual([['654321'], ['654321']]);
+    });
+
+    it('does not report the same code pasted again', async () => {
+      const { enter, select, reported, seen, state } = await filled('123456');
+      select(2);
+      await enter('123456');
+      expect(state()).toEqual(['123456', 6, 6]);
+      expect([seen, reported]).toEqual([[], []]);
+    });
+
+    it('does not count selected digits as replaced by a drop', async () => {
+      const { enter, select, reported, state } = await filled('123456');
+      select(2, 4); // Safari keeps the selection while the text is dropped elsewhere
+      await enter('9', { inputType: 'insertFromDrop' });
+      expect(state()).toEqual(['123456', 2, 4]);
+      expect(reported).toEqual([]);
+    });
+
+    it('takes back the surplus of an input method when it has finished', async () => {
+      const { fixture, input, enter, select, reported, seen, state } = await filled('123456');
+      select(2);
+      await enter('９', { isComposing: true });
+      expect(input.value).toBe('12９3456');
+      input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
+      await fixture.whenStable();
+      expect(state()).toEqual(['123456', 2, 2]);
+      expect([seen, reported]).toEqual([[], []]);
+    });
+
+    it('lets the user delete from a longer value of the app', async () => {
+      const { fixture, input, host } = await setup(Host);
+      host.value.set('12345678');
+      await fixture.whenStable();
+      const before = { inputType: 'deleteContentBackward', bubbles: true, cancelable: true };
+      expect(input.dispatchEvent(new InputEvent('beforeinput', before))).toBe(true);
+    });
+
+    it('keeps the first digits of a longer value that was filled in', async () => {
+      const { fixture, input, reported } = await filled('12');
+      input.value = '654 321 99'; // a password manager: no beforeinput
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await fixture.whenStable();
+      expect(input.value).toBe('654321');
+      expect(reported).toEqual(['654321']);
+    });
+  });
+
   describe('completed', () => {
     it('reports the code with the last digit, once', async () => {
       const { enter, host } = await setup(Host);
@@ -249,14 +352,6 @@ describe('PnCodeField', () => {
       host.onCompleted = () => host.value.set('');
       await enter('123456');
       expect([input.value, host.value()]).toEqual(['', '']);
-    });
-
-    it('drops the last digit when one is inserted into a complete code', async () => {
-      const { enter, select, host } = await setup(Host);
-      await enter('123456');
-      select(2);
-      await enter('9');
-      expect(host.completed).toEqual(['123456', '129345']);
     });
 
     it('does not report a code set by the app', async () => {
