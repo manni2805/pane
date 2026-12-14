@@ -24,6 +24,15 @@ const digits = (text: string) =>
   (text.match(DIGIT) ?? []).map((digit) => digit.charCodeAt(0) & 15).join('');
 
 /**
+ * An input method is at work. Safari confirms its text by deleting and inserting it again, the latter without
+ * `isComposing`; neither step is a value of its own.
+ */
+const composing = (event: InputEvent) =>
+  event.isComposing ||
+  event.inputType === 'deleteCompositionText' ||
+  event.inputType === 'insertFromComposition';
+
+/**
  * Pane `CodeField` (spec 3.22.0): `<pn-code-field label="Code from the app" [(value)]="code"
  * (completed)="submit()" />` or with a form control. One native input for a one-time code, so pasting, password managers,
  * the code suggestion of the phone and screen readers work. It is a `pn-text-field` that lets only digits through, up
@@ -101,12 +110,13 @@ export class PnCodeField extends PnFieldControl {
   }
 
   /**
-   * More digits than fit are never cut: that would be a wrong code, and `completed` would report it. A complete code
-   * replaces everything, anything shorter is refused before it changes the value, the caret or the undo history.
+   * Digits that do not fit never push others out: that would be a wrong code, and `completed` would report it. A
+   * complete code replaces everything, anything shorter is refused before it changes the value, the caret or the undo
+   * history.
    */
   protected admit(event: InputEvent): void {
     // Deleting and undoing have no data. An input method cannot be refused; composed() follows.
-    if (!event.data || event.isComposing) return;
+    if (!event.data || composing(event)) return;
     const input = event.target as HTMLInputElement;
     const added = digits(event.data);
     // A drop goes to the pointer, not into the selection.
@@ -118,41 +128,42 @@ export class PnCodeField extends PnFieldControl {
     if (kept + added.length <= this.length()) return;
     event.preventDefault();
     if (added.length < this.length()) return;
-    this.enter(input, added.slice(0, this.length()), this.length());
+    this.show(input, added.slice(0, this.length()), this.length());
+    input.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
   /** Leaves only digits, at most `length`, and the caret behind the same digit. */
   private clean(event: InputEvent): void {
     const input = event.target as HTMLInputElement;
     const code = digits(input.value).slice(0, this.length());
-    if (code === input.value) return;
+    if (code === input.value && event.inputType !== 'deleteCompositionText') return;
     // Changing the text now would break off an input method; composed() comes when it has finished.
-    if (event.isComposing) {
+    if (composing(event)) {
       event.stopPropagation();
       return;
     }
-    const caret = digits(input.value.slice(0, input.selectionStart ?? undefined)).length;
-    input.value = code;
-    // Safari moves the focus to an input whose selection is set (the browser may fill in the code without focus).
-    if (input.matches(':focus')) input.setSelectionRange(caret, caret);
+    this.show(input, code, this.caret(input));
   }
 
   /** The input method has finished: takes back what does not fit, as admit() does, and cleans the rest. */
   protected composed(event: Event): void {
     const input = event.target as HTMLInputElement;
-    const entered = digits(input.value).length;
-    if (entered > this.length()) {
-      const added = entered - this.value().length;
-      this.enter(input, this.value(), Math.max(0, (input.selectionStart ?? 0) - added));
-    } else {
-      input.dispatchEvent(new Event('input', { bubbles: true }));
+    const added = digits(input.value).length - this.value().length;
+    if (digits(input.value).length > this.length()) {
+      this.show(input, this.value(), Math.max(0, this.caret(input) - added));
     }
+    input.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
-  private enter(input: HTMLInputElement, code: string, caret: number): void {
+  /** The number of digits before the caret. */
+  private caret(input: HTMLInputElement): number {
+    return digits(input.value.slice(0, input.selectionStart ?? undefined)).length;
+  }
+
+  private show(input: HTMLInputElement, code: string, caret: number): void {
     input.value = code;
-    input.setSelectionRange(caret, caret);
-    input.dispatchEvent(new Event('input', { bubbles: true }));
+    // Safari moves the focus to an input whose selection is set (the browser may fill in the code without focus).
+    if (input.matches(':focus')) input.setSelectionRange(caret, caret);
   }
 
   protected entered(): void {

@@ -7,7 +7,7 @@ Field for a one-time code, e.g. the six digits of an authenticator app or from a
 - One native input, not one box per digit: pasting, password managers, the code suggestion of the phone and screen readers work with a single field. Boxes would have to rebuild all of that, and a screen reader would announce six fields.
 - Looks like a `TextField` and follows its rules for label, hint and error. The digits are easy to compare: tabular figures with `space-1` between them.
 - Only digits stay, when typing as well as when pasting: “123 456” becomes “123456”. Full-width, Arabic and Persian digits count and become 0–9. The caret stays where the user corrects.
-- More digits than `length` are not cut: the result would be a code the user never entered, and an app that submits it loses one of few attempts.
+- A digit that does not fit never pushes out another one: the result would be a code the user never entered, and an app that submits it loses one of few attempts.
   - A digit typed into a complete code is refused; value and caret stay, also after an input method has finished. Over selected digits it replaces them as usual.
   - A pasted complete code replaces everything, wherever the caret is. If the pasted text has more digits, the first `length` count.
   - A shorter paste that does not fit is refused as a whole.

@@ -234,6 +234,7 @@ describe('PnCodeField', () => {
       const all = await setup(Host);
       await all.enter(value);
       const { fixture, host, input } = all;
+      const button = document.body.appendChild(document.createElement('button'));
       const reported: string[] = [];
       const seen: string[] = [];
       host.onCompleted = (code) => reported.push(code);
@@ -241,7 +242,7 @@ describe('PnCodeField', () => {
         (value) => seen.push(value),
       );
       const state = () => [input.value, input.selectionStart, input.selectionEnd];
-      return { ...all, reported, seen, state };
+      return { ...all, button, reported, seen, state };
     }
 
     it.each([
@@ -298,12 +299,41 @@ describe('PnCodeField', () => {
     it('takes back the surplus of an input method when it has finished', async () => {
       const { fixture, input, enter, select, reported, seen, state } = await filled('123456');
       select(2);
-      await enter('９', { isComposing: true });
-      expect(input.value).toBe('12９3456');
+      await enter('第９', { isComposing: true });
+      expect(input.value).toBe('12第９3456');
       input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
       await fixture.whenStable();
       expect(state()).toEqual(['123456', 2, 2]);
       expect([seen, reported]).toEqual([[], []]);
+    });
+
+    it('does not take the focus back when leaving the field ends the input method', async () => {
+      const { input, button, enter, select } = await filled('123456');
+      const range = vi.spyOn(input, 'setSelectionRange');
+      select(2);
+      await enter('９', { isComposing: true });
+      button.focus();
+      range.mockClear();
+      input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
+      expect(input.value).toBe('123456');
+      expect(range).not.toHaveBeenCalled();
+    });
+
+    // Safari confirms a composition in two steps: it deletes the composed text and inserts it again.
+    it.each([
+      ['takes back a surplus', '９９９', '123456', []],
+      ['reports a code only once', '78', '127856', ['127856']],
+    ])('%s of an input method in Safari', async (_, text, code, completed) => {
+      const { fixture, input, enter, select, reported } = await filled('123456');
+      select(2, 4);
+      await enter(text, { isComposing: true, inputType: 'insertCompositionText' });
+      input.setSelectionRange(2, 2 + text.length);
+      await enter('', { isComposing: true, inputType: 'deleteCompositionText', data: null });
+      await enter(text, { inputType: 'insertFromComposition' });
+      input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
+      await fixture.whenStable();
+      expect(input.value).toBe(code);
+      expect(reported).toEqual(completed);
     });
 
     it('lets the user delete from a longer value of the app', async () => {
