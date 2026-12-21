@@ -8,6 +8,10 @@ The package version is independent of the version of the Pane specification it i
 
 ## [Unreleased]
 
+### Fixed
+
+- `PnSheetComponent`: the grabber follows the finger even if the browser refuses to capture the pointer, e.g. because it is already gone. Before, the sheet threw a `NotFoundError` and moved without its dragging state. Tests of an app with jsdom 31.1 or newer, which has `setPointerCapture()`, no longer fail when they pull a sheet.
+
 ## [0.3.0] - 2026-12-14
 
 ### Added
