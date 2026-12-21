@@ -375,6 +375,20 @@ describe('PnSheetComponent', () => {
     expect(host.closedCount).toBe(1);
   });
 
+  it('can be pulled even if the browser refuses to capture the pointer', () => {
+    openByButton();
+    const zone = panel().querySelector<HTMLElement>('.pn-sheet-grabzone')!;
+    zone.setPointerCapture = () => {
+      throw new DOMException('No active pointer with the given id is found.', 'NotFoundError');
+    };
+    pointer(zone, 'pointerdown', 100);
+    expect(panel().classList).toContain('pn-dragging');
+    vi.advanceTimersByTime(1000);
+    pointer(zone, 'pointermove', 221);
+    pointer(zone, 'pointerup', 221);
+    expect(host.closedCount).toBe(1);
+  });
+
   it('closes on a quick flick', () => {
     openByButton();
     const zone = panel().querySelector('.pn-sheet-grabzone')!;
