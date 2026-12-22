@@ -1282,7 +1282,13 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
    the lifted row may show its shadow outside. */
 .pn-sort { position: relative; }
 .pn-sort > .pn-list-body { position: relative; overflow: visible; }
-.pn-sort-item { position: relative; border-radius: var(--radius-sm); transition: translate var(--pn-dur-spring) var(--pn-spring); }
+.pn-sort-item { position: relative; border-radius: var(--radius-sm); transition: translate var(--pn-dur-spring) var(--pn-spring), background-color .25s, box-shadow .25s, z-index 0s var(--pn-dur-spring); }
+/* Lifted: opaque like a pressed row, above the others until it has landed. The lines between the rows fade meanwhile. */
+.pn-sort-lifted { z-index: 1; background: var(--surface-2); box-shadow: var(--shadow-float); transition: background-color .25s, box-shadow .25s; }
+.pn-sort-item > .pn-row::before { transition: opacity .25s; }
+.pn-sort-active > .pn-sort-item > .pn-row::before { opacity: 0; }
+.pn-sort-active { -webkit-user-select: none; user-select: none; }
+.pn-sort-lifted .pn-sort-handle { cursor: grabbing; }
 .pn-sort-handle {
   appearance: none; border: 0; padding: 0; background: transparent; color: var(--ink-subtle); cursor: grab; flex: none;
   display: inline-flex; align-items: center; justify-content: center; width: var(--size-touch); height: var(--size-touch);
@@ -1295,8 +1301,8 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
 @media (hover: hover) and (pointer: fine) { .pn-sort-handle:enabled:hover { background-image: linear-gradient(var(--hover), var(--hover)); } }
 /* Read out after a move, for screen readers only. */
 .pn-sort-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .pn-sort-item { transition: none; } }
-[data-reduce-motion] .pn-sort-item { transition: none; }
+@media (prefers-reduced-motion: reduce) { .pn-sort-item { transition: background-color .25s, box-shadow .25s; } }
+[data-reduce-motion] .pn-sort-item { transition: background-color .25s, box-shadow .25s; }
 
 /* 3.19.0 Avatar: the square shape for logos of brands, banks and places. Neutral surface-2 with ink, not the accent,
    so that the tile also holds on a selected row; the logo is shown whole. In the icon tile of a list row it fills it. */

@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   Injector,
   ViewEncapsulation,
@@ -14,10 +15,12 @@ import {
   input,
   output,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { PnI18n } from '@manni2805/pane/core';
 import { PnMenu, type PnMenuItem } from '@manni2805/pane/menu';
+import { RowDrag } from './row-drag';
 import { PN_SORT_HOST, PnSortableRow, type PnSortHost } from './sortable-row.component';
 
 /** A row was moved: take it out at `from`, then put it in at `to`. */
@@ -82,6 +85,11 @@ export class PnSortableList implements PnSortHost {
   protected readonly messages = signal<{ text: string }[]>([]);
   /** From the event until the app has rendered its answer. */
   private moving = false;
+  private drag: RowDrag | null = null;
+  /** Rows at the start of the drag; another order means that the app has changed it. */
+  private dragged: readonly PnSortableRow[] = [];
+  /** The click after a drag is no tap. */
+  private swallowClick = false;
 
   protected readonly menuLabel = computed(() =>
     this.i18n.texts().moveItem(this.menuRow()?.title() ?? ''),
@@ -112,16 +120,60 @@ export class PnSortableList implements PnSortHost {
         this.menuRow.set(null);
       }
     });
+    effect(() => {
+      const rows = this.rows();
+      const disabled = this.disabled();
+      const same =
+        rows.length === this.dragged.length && rows.every((row, i) => row === this.dragged[i]);
+      if (this.drag && (disabled || !same)) untracked(() => this.drag?.cancel());
+    });
+    inject(DestroyRef).onDestroy(() => this.drag?.destroy());
   }
 
   /** @internal */
-  openMenu(row: PnSortableRow): void {
-    if (!this.disabled()) this.menuRow.set(row);
+  press(row: PnSortableRow, e: PointerEvent): void {
+    if (this.drag?.moving) return; // a second finger
+    this.drag?.destroy(); // a press whose release was lost
+    this.drag = null;
+    this.swallowClick = false;
+    const rows = this.rows();
+    const handle = row.handle()?.nativeElement;
+    if (this.disabled() || this.moving || e.button !== 0 || !handle) return;
+    this.dragged = rows;
+    const list = this.body().nativeElement;
+    this.drag = new RowDrag({
+      event: e,
+      handle,
+      body: list,
+      rows: rows.map((r) => r.element),
+      from: rows.indexOf(row),
+      started: () => {
+        this.swallowClick = true;
+        list.classList.add('pn-sort-active');
+        row.element.classList.add('pn-sort-lifted');
+      },
+      ended: (to) => {
+        this.drag = null;
+        // The app may have changed the order on the way; then the old positions mean nothing.
+        const same = this.rows() === rows;
+        if (to !== null && this.move(row, to)) return;
+        this.settle(same ? this.positions() : new Map());
+      },
+    });
+  }
+
+  /** @internal */
+  openMenu(row: PnSortableRow, e: MouseEvent): void {
+    // A click without a pointer (`detail` 0) comes from the keyboard or a screen reader.
+    const swallow = this.swallowClick && e.detail > 0;
+    this.swallowClick = false;
+    if (!swallow && !this.disabled()) this.menuRow.set(row);
   }
 
   /** @internal */
   key(row: PnSortableRow, e: KeyboardEvent): void {
-    if (this.disabled() || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (this.disabled() || this.drag?.moving || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)
+      return;
     const last = this.rows().length - 1;
     const at = this.rows().indexOf(row);
     const to = { ArrowUp: at - 1, ArrowDown: at + 1, Home: 0, End: last }[e.key];
@@ -130,9 +182,10 @@ export class PnSortableList implements PnSortHost {
     this.move(row, Math.max(0, Math.min(last, to)));
   }
 
-  private move(row: PnSortableRow, to: number): void {
+  /** Asks the app for the move and shows its answer; `false` when there is nothing to ask. */
+  private move(row: PnSortableRow, to: number): boolean {
     const from = this.rows().indexOf(row);
-    if (this.moving || this.disabled() || from < 0 || to === from) return;
+    if (this.moving || this.disabled() || from < 0 || to === from) return false;
     // Moving an element in the DOM takes the focus away from it.
     const focused = this.doc.activeElement === row.handle()?.nativeElement;
     const before = this.positions();
@@ -153,6 +206,7 @@ export class PnSortableList implements PnSortHost {
       },
       { injector: this.injector },
     );
+    return true;
   }
 
   /** Where every row is on screen, relative to the list, so that scrolling in between does not count. */
@@ -179,10 +233,13 @@ export class PnSortableList implements PnSortHost {
       const distance = (before.get(row) ?? now.get(row) ?? 0) - (now.get(row) ?? 0);
       if (distance) styles[i]?.setProperty('translate', `0 ${distance}px`);
     });
-    void this.body().nativeElement.offsetHeight; // apply the start before the transition comes back
+    const body = this.body().nativeElement;
+    void body.offsetHeight; // apply the start before the transition comes back
     for (const style of styles) {
       style.transition = '';
       style.setProperty('translate', '');
     }
+    body.classList.remove('pn-sort-active');
+    for (const row of this.rows()) row.element.classList.remove('pn-sort-lifted');
   }
 }

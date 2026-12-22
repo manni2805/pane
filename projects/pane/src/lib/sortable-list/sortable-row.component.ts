@@ -19,8 +19,9 @@ export interface PnSortHost {
   readonly sortable: Signal<boolean>;
   /** The row whose menu is open. */
   readonly menuRow: Signal<PnSortableRow | null>;
+  press(row: PnSortableRow, event: PointerEvent): void;
   key(row: PnSortableRow, event: KeyboardEvent): void;
-  openMenu(row: PnSortableRow): void;
+  openMenu(row: PnSortableRow, event: MouseEvent): void;
 }
 
 /** Internal: how a row finds its list. */
@@ -60,8 +61,9 @@ export const PN_SORT_HOST = new InjectionToken<PnSortHost>('PN_SORT_HOST');
         [attr.aria-expanded]="list.menuRow() === this"
         [attr.aria-label]="i18n.texts().moveItem(title())"
         [disabled]="list.disabled()"
+        (pointerdown)="list.press(this, $event)"
         (keydown)="list.key(this, $event)"
-        (click)="list.openMenu(this)"
+        (click)="list.openMenu(this, $event)"
       >
         <svg
           width="20"
