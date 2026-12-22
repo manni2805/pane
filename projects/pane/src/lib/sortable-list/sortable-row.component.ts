@@ -17,7 +17,10 @@ export interface PnSortHost {
   readonly disabled: Signal<boolean>;
   /** Whether there is anything to reorder, i.e. at least two rows. */
   readonly sortable: Signal<boolean>;
+  /** The row whose menu is open. */
+  readonly menuRow: Signal<PnSortableRow | null>;
   key(row: PnSortableRow, event: KeyboardEvent): void;
+  openMenu(row: PnSortableRow): void;
 }
 
 /** Internal: how a row finds its list. */
@@ -52,10 +55,13 @@ export const PN_SORT_HOST = new InjectionToken<PnSortHost>('PN_SORT_HOST');
         #handle
         type="button"
         class="pn-sort-handle"
+        aria-haspopup="menu"
         aria-keyshortcuts="ArrowUp ArrowDown Home End"
+        [attr.aria-expanded]="list.menuRow() === this"
         [attr.aria-label]="i18n.texts().moveItem(title())"
         [disabled]="list.disabled()"
         (keydown)="list.key(this, $event)"
+        (click)="list.openMenu(this)"
       >
         <svg
           width="20"

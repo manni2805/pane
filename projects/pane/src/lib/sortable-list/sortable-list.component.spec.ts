@@ -58,7 +58,9 @@ async function setup(names?: string[]) {
     await fixture.whenStable();
     return event;
   };
-  return { fixture, host, el, list, titles, handles, handle, status, key };
+  const entries = () =>
+    Array.from(document.querySelectorAll<HTMLButtonElement>('.pn-layer-menu .pn-menu-item'));
+  return { fixture, host, el, list, titles, handles, handle, status, key, entries };
 }
 
 describe('PnSortableList', () => {
@@ -194,12 +196,63 @@ describe('PnSortableList', () => {
     });
   });
 
+  describe('menu of the handle', () => {
+    it('opens with a click and moves the row without dragging', async () => {
+      const { fixture, handle, entries, titles, status } = await setup();
+      expect(handle('Goals').getAttribute('aria-haspopup')).toBe('menu');
+      expect(handle('Goals').getAttribute('aria-expanded')).toBe('false');
+      handle('Goals').focus();
+      handle('Goals').click();
+      await fixture.whenStable();
+      expect(handle('Goals').getAttribute('aria-expanded')).toBe('true');
+      expect(document.querySelector('.pn-layer-menu [role="menu"]')!.ariaLabel).toBe('Move Goals');
+      expect(entries().map((e) => e.textContent!.trim())).toEqual([
+        'Move up',
+        'Move down',
+        'Move to the top',
+        'Move to the bottom',
+      ]);
+      entries()[3]!.click();
+      await fixture.whenStable();
+      expect(titles()).toEqual(['Figures', 'Payments', 'Accounts', 'Goals']);
+      expect(status()).toBe('Goals, position 4 of 4');
+      expect(handle('Goals').getAttribute('aria-expanded')).toBe('false');
+      expect(document.activeElement).toBe(handle('Goals'));
+    });
+
+    it('disables what the first and the last row cannot do', async () => {
+      const { fixture, handle, entries } = await setup();
+      handle('Figures').click();
+      await fixture.whenStable();
+      expect(entries().map((e) => e.disabled)).toEqual([true, false, true, false]);
+    });
+
+    it('offers only up and down for two rows', async () => {
+      const { fixture, handle, entries } = await setup(['Figures', 'Goals']);
+      handle('Goals').click();
+      await fixture.whenStable();
+      expect(entries()).toHaveLength(2);
+    });
+
+    it('closes when its row goes away', async () => {
+      const { host, fixture, handle } = await setup();
+      handle('Goals').click();
+      await fixture.whenStable();
+      host.names.set(['Figures', 'Payments', 'Accounts']);
+      await fixture.whenStable();
+      expect(document.querySelector('.pn-layer-menu.pn-layer-in')).toBeNull();
+    });
+  });
+
   it('disabled: the handles stay as disabled buttons and nothing moves', async () => {
-    const { host, fixture, handles, key } = await setup();
+    const { host, fixture, handles, handle, key, entries } = await setup();
     host.disabled.set(true);
     await fixture.whenStable();
     expect(handles().map((h) => h.disabled)).toEqual([true, true, true, true]);
     await key('Goals', 'ArrowDown');
+    handle('Goals').click();
+    await fixture.whenStable();
     expect(host.moves).toEqual([]);
+    expect(entries()).toHaveLength(0);
   });
 });

@@ -9,6 +9,7 @@ import {
   booleanAttribute,
   computed,
   contentChildren,
+  effect,
   inject,
   input,
   output,
@@ -16,6 +17,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { PnI18n } from '@manni2805/pane/core';
+import { PnMenu, type PnMenuItem } from '@manni2805/pane/menu';
 import { PN_SORT_HOST, PnSortableRow, type PnSortHost } from './sortable-row.component';
 
 /** A row was moved: take it out at `from`, then put it in at `to`. */
@@ -25,8 +27,8 @@ export interface PnSortMove {
 }
 
 /**
- * Pane `SortableList`: a `pn-list` whose rows people put in another order – with the arrow keys, Home and End on
- * the handle of a row.
+ * Pane `SortableList`: a `pn-list` whose rows people put in another order – by dragging the handle, with the arrow
+ * keys, Home and End on it, or with the menu it opens on a tap.
  * `<pn-sortable-list (moved)="move($event)">@for (s of sections(); track s.id) {
  * <pn-sortable-row [title]="s.name" />}</pn-sortable-list>`
  * The app owns the order: it renders the new one in answer to `moved`, straight away. Track the rows by identity and
@@ -35,6 +37,7 @@ export interface PnSortMove {
 @Component({
   selector: 'pn-sortable-list',
   standalone: true,
+  imports: [PnMenu],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'pn-list pn-sort' },
@@ -46,7 +49,14 @@ export interface PnSortMove {
       @for (message of messages(); track message) {
         <span>{{ message.text }}</span>
       }
-    </div>`,
+    </div>
+    <pn-menu
+      [items]="menuItems()"
+      [label]="menuLabel()"
+      [open]="menuRow() !== null"
+      [anchor]="menuRow()?.handle()"
+      (closed)="menuRow.set(null)"
+    />`,
 })
 export class PnSortableList implements PnSortHost {
   /** Short, in sentence case. */
@@ -58,6 +68,8 @@ export class PnSortableList implements PnSortHost {
   /** Asks the app to move a row; indexes of the rendered order. */
   readonly moved = output<PnSortMove>();
 
+  /** @internal */
+  readonly menuRow = signal<PnSortableRow | null>(null);
   private readonly rows = contentChildren(PnSortableRow);
   /** @internal */
   readonly sortable = computed(() => this.rows().length > 1);
@@ -70,6 +82,42 @@ export class PnSortableList implements PnSortHost {
   protected readonly messages = signal<{ text: string }[]>([]);
   /** From the event until the app has rendered its answer. */
   private moving = false;
+
+  protected readonly menuLabel = computed(() =>
+    this.i18n.texts().moveItem(this.menuRow()?.title() ?? ''),
+  );
+  protected readonly menuItems = computed<PnMenuItem[]>(() => {
+    const texts = this.i18n.texts();
+    const row = this.menuRow();
+    const last = this.rows().length - 1;
+    const at = row ? this.rows().indexOf(row) : -1;
+    const entry = (label: string, to: number, disabled: boolean): PnMenuItem => ({
+      label,
+      disabled,
+      onSelect: () => row && this.move(row, to),
+    });
+    const step = [entry(texts.moveUp, at - 1, at <= 0), entry(texts.moveDown, at + 1, at === last)];
+    if (last < 2) return step;
+    return [
+      ...step,
+      entry(texts.moveToTop, 0, at <= 0),
+      entry(texts.moveToBottom, last, at === last),
+    ];
+  });
+
+  constructor() {
+    effect(() => {
+      const row = this.menuRow();
+      if (row && (this.disabled() || !this.sortable() || !this.rows().includes(row))) {
+        this.menuRow.set(null);
+      }
+    });
+  }
+
+  /** @internal */
+  openMenu(row: PnSortableRow): void {
+    if (!this.disabled()) this.menuRow.set(row);
+  }
 
   /** @internal */
   key(row: PnSortableRow, e: KeyboardEvent): void {
