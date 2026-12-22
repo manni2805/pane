@@ -82,11 +82,18 @@ for (const story of ['playground', 'in-sheet']) {
     test('the keyboard moves the row and the focus goes with it', async ({ page }) => {
       await open(page, story);
       await handle(page, 'Accounts').focus();
-      for (const key of ['ArrowUp', 'ArrowUp', 'End', 'Home']) {
+      const steps = [
+        ['ArrowUp', 2],
+        ['ArrowUp', 1],
+        ['End', 4],
+        ['Home', 0],
+      ] as const;
+      for (const [key, place] of steps) {
         await page.keyboard.press(key);
+        // The app renders its answer with the next frame; until then the list takes no further key.
+        await expect.poll(async () => (await titles(page)).indexOf('Accounts')).toBe(place);
         await expect(handle(page, 'Accounts')).toBeFocused();
       }
-      expect((await titles(page))[0]).toBe('Accounts');
     });
 
     test('a tap opens the menu, which moves the row without dragging', async ({ page }) => {
@@ -94,7 +101,7 @@ for (const story of ['playground', 'in-sheet']) {
       await handle(page, 'Goals coming due').click();
       await page.getByRole('menuitem', { name: 'Move to the bottom' }).click();
       await expect(page.getByRole('menu')).toHaveCount(0);
-      expect((await titles(page)).at(-1)).toBe('Goals coming due');
+      await expect.poll(async () => (await titles(page)).at(-1)).toBe('Goals coming due');
       await expect(handle(page, 'Goals coming due')).toBeFocused();
     });
   });
