@@ -1318,7 +1318,8 @@ pn-media-tile .pn-media-slot:empty, pn-media-tile .pn-media-cap > :empty, pn-med
 [data-reduce-motion] .pn-field-multi > pn-icon:last-child > svg { transition: none; }
 /* MultiSelect: the row class sits on pn-checkbox and not on the label; the ring of the focused button is the one of
    the field; a disabled field fades like the others, which the rules above find by their native control */
-.pn-multi-row > .pn-check { padding: var(--space-2) 0; }
+/* Not squeezed when the list scrolls: labels of three or more lines would overlap. */
+.pn-multi-row > .pn-check { flex: none; padding: var(--space-2) 0; }
 .pn-multi-trigger:focus-visible { outline: none; }
 .pn-field-multi:has(.pn-multi-trigger:disabled) { opacity: var(--opacity-disabled); }
 .pn-field-multi:has(.pn-multi-trigger:disabled), .pn-multi-trigger:disabled { cursor: default; }
