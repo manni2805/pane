@@ -1277,6 +1277,27 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
 .pn-row-item-disabled { pointer-events: none; }
 .pn-row-item-disabled > .pn-row { opacity: var(--opacity-disabled); }
 
+/* SortableList: a List whose rows end with a handle. The handle is size-touch big but does not make the row higher; it
+   takes the touch, the rest of the row scrolls the page. The rows are transparent, so nothing needs to be clipped and
+   the lifted row may show its shadow outside. */
+.pn-sort { position: relative; }
+.pn-sort > .pn-list-body { position: relative; overflow: visible; }
+.pn-sort-item { position: relative; border-radius: var(--radius-sm); transition: translate var(--pn-dur-spring) var(--pn-spring); }
+.pn-sort-handle {
+  appearance: none; border: 0; padding: 0; background: transparent; color: var(--ink-subtle); cursor: grab; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; width: var(--size-touch); height: var(--size-touch);
+  margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0; border-radius: var(--radius-sm);
+  touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+.pn-sort-handle svg { pointer-events: none; }
+.pn-sort-handle:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.pn-sort-handle:disabled { opacity: var(--opacity-disabled); cursor: default; }
+@media (hover: hover) and (pointer: fine) { .pn-sort-handle:enabled:hover { background-image: linear-gradient(var(--hover), var(--hover)); } }
+/* Read out after a move, for screen readers only. */
+.pn-sort-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .pn-sort-item { transition: none; } }
+[data-reduce-motion] .pn-sort-item { transition: none; }
+
 /* 3.19.0 Avatar: the square shape for logos of brands, banks and places. Neutral surface-2 with ink, not the accent,
    so that the tile also holds on a selected row; the logo is shown whole. In the icon tile of a list row it fills it. */
 .pn-avatar-square { border-radius: var(--radius-xs); background: var(--surface-2); color: var(--ink); }
@@ -1290,7 +1311,7 @@ h1.pn-nav-large-text { margin: 0; font: inherit; letter-spacing: inherit; }
    class of the app beats them. A custom element is inline by default; where the reference renders a <div>, the host
    takes its place and becomes a block ([hidden] keeps working). */
 pn-accordion:where(:not([hidden])), pn-calendar:where(:not([hidden])), pn-carousel:where(:not([hidden])), pn-code-field:where(:not([hidden])), pn-date-field:where(:not([hidden])), pn-media-tile:where(:not([hidden])), pn-multi-select:where(:not([hidden])), pn-search-field:where(:not([hidden])), pn-select:where(:not([hidden])), pn-stat:where(:not([hidden])), pn-table:where(:not([hidden])), pn-text-area:where(:not([hidden])), pn-text-field:where(:not([hidden])), pn-timeline:where(:not([hidden])) { display: block; }
-:where(pn-appearance-settings:not([hidden]), pn-card:not([hidden]), pn-glass:not([hidden]), pn-list-row:not([hidden]), pn-list:not([hidden]), pn-palette-switch:not([hidden])), :where(pn-breadcrumb, pn-nav-bar, pn-tabs) { display: block; }
+:where(pn-appearance-settings:not([hidden]), pn-card:not([hidden]), pn-glass:not([hidden]), pn-list-row:not([hidden]), pn-list:not([hidden]), pn-palette-switch:not([hidden]), pn-sortable-list:not([hidden]), pn-sortable-row:not([hidden])), :where(pn-breadcrumb, pn-nav-bar, pn-tabs) { display: block; }
 /* As in React, only the native control or the <svg> inside counts in the layout */
 :where(pn-icon, pn-checkbox, pn-chip, pn-slider, pn-sparkline, pn-switch) { display: contents; }
 /* A component cannot ask whether a slot is filled, so an empty part stays in the DOM (React leaves it out) and is

@@ -1,0 +1,140 @@
+import { DOCUMENT } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  Injector,
+  ViewEncapsulation,
+  afterNextRender,
+  booleanAttribute,
+  computed,
+  contentChildren,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { PnI18n } from '@manni2805/pane/core';
+import { PN_SORT_HOST, PnSortableRow, type PnSortHost } from './sortable-row.component';
+
+/** A row was moved: take it out at `from`, then put it in at `to`. */
+export interface PnSortMove {
+  from: number;
+  to: number;
+}
+
+/**
+ * Pane `SortableList`: a `pn-list` whose rows people put in another order – with the arrow keys, Home and End on
+ * the handle of a row.
+ * `<pn-sortable-list (moved)="move($event)">@for (s of sections(); track s.id) {
+ * <pn-sortable-row [title]="s.name" />}</pn-sortable-list>`
+ * The app owns the order: it renders the new one in answer to `moved`, straight away. Track the rows by identity and
+ * not by `$index`, or focus, motion and announcement stay with the wrong row.
+ */
+@Component({
+  selector: 'pn-sortable-list',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  host: { class: 'pn-list pn-sort' },
+  providers: [{ provide: PN_SORT_HOST, useExisting: PnSortableList }],
+  template: `<div class="pn-list-head">{{ header() }}<ng-content select="[pnHeader]" /></div>
+    <div #body class="pn-list-body" role="list"><ng-content /></div>
+    <div class="pn-list-foot">{{ footer() }}<ng-content select="[pnFooter]" /></div>
+    <div class="pn-sort-status" aria-live="polite">
+      @for (message of messages(); track message) {
+        <span>{{ message.text }}</span>
+      }
+    </div>`,
+})
+export class PnSortableList implements PnSortHost {
+  /** Short, in sentence case. */
+  readonly header = input<string>();
+  /** An explanatory sentence. */
+  readonly footer = input<string>();
+  /** The order cannot be changed for now, e.g. offline: the handles fade, the rows stay readable. */
+  readonly disabled = input(false, { transform: booleanAttribute });
+  /** Asks the app to move a row; indexes of the rendered order. */
+  readonly moved = output<PnSortMove>();
+
+  private readonly rows = contentChildren(PnSortableRow);
+  /** @internal */
+  readonly sortable = computed(() => this.rows().length > 1);
+
+  private readonly i18n = inject(PnI18n);
+  private readonly doc = inject(DOCUMENT);
+  private readonly injector = inject(Injector);
+  private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
+  /** One entry or none: a new object makes a new element, so that the same text is read out again. */
+  protected readonly messages = signal<{ text: string }[]>([]);
+  /** From the event until the app has rendered its answer. */
+  private moving = false;
+
+  /** @internal */
+  key(row: PnSortableRow, e: KeyboardEvent): void {
+    if (this.disabled() || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const last = this.rows().length - 1;
+    const at = this.rows().indexOf(row);
+    const to = { ArrowUp: at - 1, ArrowDown: at + 1, Home: 0, End: last }[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); // also at the ends: the page must not scroll now and then
+    this.move(row, Math.max(0, Math.min(last, to)));
+  }
+
+  private move(row: PnSortableRow, to: number): void {
+    const from = this.rows().indexOf(row);
+    if (this.moving || this.disabled() || from < 0 || to === from) return;
+    // Moving an element in the DOM takes the focus away from it.
+    const focused = this.doc.activeElement === row.handle()?.nativeElement;
+    const before = this.positions();
+    this.moving = true;
+    this.moved.emit({ from, to });
+    afterNextRender(
+      () => {
+        this.moving = false;
+        this.settle(before, () => {
+          if (focused) row.handle()?.nativeElement.focus({ preventScroll: true });
+          row.element.scrollIntoView?.({ block: 'nearest' }); // jsdom has none
+        });
+        // Where the app has really put it.
+        const at = this.rows().indexOf(row);
+        if (at < 0 || at === from) return;
+        const text = this.i18n.texts().movedTo(row.title(), at + 1, this.rows().length);
+        this.messages.set([{ text }]);
+      },
+      { injector: this.injector },
+    );
+  }
+
+  /** Where every row is on screen, relative to the list, so that scrolling in between does not count. */
+  private positions(): Map<PnSortableRow, number> {
+    const top = this.body().nativeElement.getBoundingClientRect().top;
+    return new Map(
+      this.rows().map((row) => [row, row.element.getBoundingClientRect().top - top] as const),
+    );
+  }
+
+  /**
+   * Lets the rows spring from where they were to their place in the layout; components.css has the motion and leaves
+   * it out with reduced motion. `inPlace` runs while they are at their final place.
+   */
+  private settle(before: Map<PnSortableRow, number>, inPlace?: () => void): void {
+    const styles = this.rows().map((row) => row.element.style);
+    for (const style of styles) {
+      style.transition = 'none';
+      style.setProperty('translate', 'none');
+    }
+    const now = this.positions();
+    inPlace?.();
+    this.rows().forEach((row, i) => {
+      const distance = (before.get(row) ?? now.get(row) ?? 0) - (now.get(row) ?? 0);
+      if (distance) styles[i]?.setProperty('translate', `0 ${distance}px`);
+    });
+    void this.body().nativeElement.offsetHeight; // apply the start before the transition comes back
+    for (const style of styles) {
+      style.transition = '';
+      style.setProperty('translate', '');
+    }
+  }
+}
