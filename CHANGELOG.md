@@ -8,6 +8,10 @@ The package version is independent of the version of the Pane specification it i
 
 ## [Unreleased]
 
+### Changed
+
+- Development: Node.js 26.14.0 → 26.15.0 (`.nvmrc`, `engines`), a security release of Node.js. The published package is unchanged; contributors switch with `nvm install 26.15.0` and `nvm use 26.15.0`.
+
 ### Fixed
 
 - `PnSheetComponent`: the grabber follows the finger even if the browser refuses to capture the pointer, e.g. because it is already gone. Before, the sheet threw a `NotFoundError` and moved without its dragging state. Tests of an app with jsdom 31.1 or newer, which has `setPointerCapture()`, no longer fail when they pull a sheet.
