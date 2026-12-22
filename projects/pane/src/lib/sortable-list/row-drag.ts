@@ -1,3 +1,5 @@
+import { EdgeScroll } from './edge-scroll';
+
 /** From here on a press is a drag and no tap. */
 const THRESHOLD = 6;
 /** How far a row can be pulled over the ends of the list. */
@@ -31,6 +33,7 @@ export class RowDrag {
   private y: number;
   private readonly start: number;
   private to: number;
+  private scroll: EdgeScroll | null = null;
 
   constructor(private readonly options: RowDragOptions) {
     const { event, body, rows, from } = options;
@@ -67,6 +70,7 @@ export class RowDrag {
   /** Stops listening and reports nothing, when the list itself goes away. */
   destroy(): void {
     this.off.abort();
+    this.scroll?.stop();
   }
 
   private move(e: PointerEvent): void {
@@ -80,9 +84,11 @@ export class RowDrag {
       } catch {
         // The pointer is already gone; the listeners on the document do without.
       }
+      this.scroll = new EdgeScroll(this.options.body, e.clientY - this.y, () => this.follow());
       this.options.started();
     }
     this.y = e.clientY;
+    this.scroll?.point(this.y);
     this.follow();
   }
 

@@ -320,4 +320,74 @@ describe('PnSortableList: dragging the handle', () => {
     expect(getComputedStyle(rows()[1]!).transition).not.toContain('translate');
     document.documentElement.removeAttribute('data-reduce-motion');
   });
+
+  describe('at the edge of a scrolling container', () => {
+    /** Runs the animation frames by hand, 16ms apart. */
+    function frames() {
+      let next: FrameRequestCallback | null = null;
+      let time = 0;
+      vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+        next = callback;
+        return 1;
+      });
+      vi.stubGlobal('cancelAnimationFrame', () => (next = null));
+      return (count: number) => {
+        for (let i = 0; i < count; i++) {
+          const run = next;
+          next = null;
+          run?.((time += 16));
+        }
+      };
+    }
+
+    async function scrolling() {
+      const all = await setup();
+      const scroller = all.el.querySelector<HTMLElement>('.scroller')!;
+      scroller.style.overflowY = 'auto';
+      vi.spyOn(scroller, 'scrollHeight', 'get').mockReturnValue(4 * ROW);
+      vi.spyOn(scroller, 'clientHeight', 'get').mockReturnValue(120);
+      return { ...all, scroller };
+    }
+
+    it('scrolls on while the finger rests there, and the row stays under it', async () => {
+      const { drag, pointer, scroller, shifts, host } = await scrolling();
+      const run = frames();
+      drag('A', 90); // to 115 of 120
+      run(3);
+      const some = scroller.scrollTop;
+      expect(some).toBeGreaterThan(0);
+      expect(shifts()[0]).toBeCloseTo(90 + some);
+      run(200);
+      expect(scroller.scrollTop).toBeGreaterThanOrEqual(4 * ROW - 120); // no further than the list
+      expect(scroller.scrollTop).toBeLessThan(4 * ROW - 120 + 20);
+      pointer('pointerup', document, 115);
+      expect(host.moves).toEqual([{ from: 0, to: 3 }]);
+      const end = scroller.scrollTop;
+      run(3);
+      expect(scroller.scrollTop).toBe(end);
+    });
+
+    it('does not scroll in the middle, nor away from the direction of the finger', async () => {
+      const { drag, pointer, scroller } = await scrolling();
+      const run = frames();
+      drag('A', 35);
+      run(5);
+      expect(scroller.scrollTop).toBe(0);
+      pointer('pointercancel', document, 0);
+      const { handle } = { handle: scroller.querySelectorAll<HTMLElement>('.pn-sort-handle')[2]! };
+      pointer('pointerdown', handle, 118);
+      pointer('pointermove', document, 108);
+      run(5);
+      expect(scroller.scrollTop).toBe(0);
+    });
+
+    it('counts what lies over the lower edge, e.g. the buttons of a sheet', async () => {
+      const { drag, scroller } = await scrolling();
+      scroller.style.setProperty('scroll-padding-bottom', '40px');
+      const run = frames();
+      drag('A', 35); // to 60 of 80
+      run(3);
+      expect(scroller.scrollTop).toBeGreaterThan(0);
+    });
+  });
 });
