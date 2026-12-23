@@ -18,6 +18,7 @@ export * from '@manni2805/pane/glass';
 export * from '@manni2805/pane/card';
 export * from '@manni2805/pane/list';
 export * from '@manni2805/pane/list-row';
+export * from '@manni2805/pane/sortable-list';
 export * from '@manni2805/pane/section-header';
 export * from '@manni2805/pane/empty-state';
 export * from '@manni2805/pane/banner';

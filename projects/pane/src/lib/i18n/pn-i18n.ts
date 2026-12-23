@@ -62,6 +62,14 @@ export interface PnTexts {
   showAll: string;
   /** SectionHeader: the screen-reader label of “Show all”, starting with the visible text */
   showAllOf: (what: string) => string;
+  /** SortableList: the name of the handle and of its menu */
+  moveItem: (what: string) => string;
+  moveUp: string;
+  moveDown: string;
+  moveToTop: string;
+  moveToBottom: string;
+  /** SortableList: announced after a move, “Goals, position 2 of 5” */
+  movedTo: (what: string, n: number, count: number) => string;
 }
 
 export type PnLang = 'de' | 'en';
@@ -123,6 +131,12 @@ export const PN_TEXTS_DE: PnTexts = {
   lowerContrast: 'Schwächerer Kontrast',
   showAll: 'Alle anzeigen',
   showAllOf: (what) => `Alle anzeigen: ${what}`,
+  moveItem: (what) => `${what} verschieben`,
+  moveUp: 'Nach oben verschieben',
+  moveDown: 'Nach unten verschieben',
+  moveToTop: 'An den Anfang verschieben',
+  moveToBottom: 'Ans Ende verschieben',
+  movedTo: (what, n, count) => `${what}, Position ${n} von ${count}`,
 };
 
 export const PN_TEXTS_EN: PnTexts = {
@@ -182,6 +196,12 @@ export const PN_TEXTS_EN: PnTexts = {
   lowerContrast: 'Lower contrast',
   showAll: 'Show all',
   showAllOf: (what) => `Show all ${what}`,
+  moveItem: (what) => `Move ${what}`,
+  moveUp: 'Move up',
+  moveDown: 'Move down',
+  moveToTop: 'Move to the top',
+  moveToBottom: 'Move to the bottom',
+  movedTo: (what, n, count) => `${what}, position ${n} of ${count}`,
 };
 
 /** Optional override per language, e.g. `{ provide: PN_TEXTS, useValue: { en: { ...PN_TEXTS_EN, close: 'Done' } } }`. */

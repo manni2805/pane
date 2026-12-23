@@ -89,6 +89,7 @@
     "./sidebar": "./src/lib/sidebar/index.ts",
     "./skeleton": "./src/lib/skeleton/index.ts",
     "./slider": "./src/lib/slider/index.ts",
+    "./sortable-list": "./src/lib/sortable-list/index.ts",
     "./sparkline": "./src/lib/sparkline/index.ts",
     "./spinner": "./src/lib/spinner/index.ts",
     "./split-view": "./src/lib/split-view/index.ts",

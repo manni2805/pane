@@ -8,6 +8,10 @@ The package version is independent of the version of the Pane specification it i
 
 ## [Unreleased]
 
+### Added
+
+- `PnSortableList` with `PnSortableRow` (`pn-sortable-list`, `pn-sortable-row`, `@manni2805/pane/sortable-list`): a list whose rows people put in another order – by dragging the handle at the end of a row, with the arrow keys, Home and End on it, or with the menu it opens on a tap. The app owns the order: `(moved)` reports `{ from, to }`, every move is read out, a sheet around the list scrolls at its edge, and `disabled` locks the order. New built-in texts `moveItem`, `moveUp`, `moveDown`, `moveToTop`, `moveToBottom` and `movedTo`; an app that provides `PN_TEXTS` without spreading `PN_TEXTS_DE` or `PN_TEXTS_EN` has to add them. The component is an addition of the package, not of the specification ([ADR-0015](docs/adr/0015-sortable-list-as-its-own-component.md)).
+
 ### Changed
 
 - Development: Node.js 26.14.0 → 26.15.0 (`.nvmrc`, `engines`), a security release of Node.js. The published package is unchanged; contributors switch with `nvm install 26.15.0` and `nvm use 26.15.0`.

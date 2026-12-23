@@ -10,7 +10,7 @@ describe('built-in texts', () => {
     for (const texts of [PN_TEXTS_DE, PN_TEXTS_EN]) {
       for (const [key, value] of Object.entries(texts)) {
         const text =
-          typeof value === 'function' ? (value as (...a: number[]) => string)(2, 3) : value;
+          typeof value === 'function' ? (value as (...a: number[]) => string)(2, 3, 4) : value;
         expect(text, key).not.toHaveLength(0);
         expect(String(text), key).not.toContain('undefined');
       }
@@ -38,6 +38,8 @@ describe('built-in texts', () => {
     expect(PN_TEXTS_DE.ratingOf('4,5', 5)).toBe('4,5 von 5 Sternen');
     expect(PN_TEXTS_EN.ratingOf('4.5', 5)).toBe('4.5 of 5 stars');
     expect(PN_TEXTS_DE.selectedCount(2)).toBe('2 ausgewählt');
+    expect(PN_TEXTS_DE.movedTo('Ziele', 2, 5)).toBe('Ziele, Position 2 von 5');
+    expect(PN_TEXTS_EN.movedTo('Goals', 2, 5)).toBe('Goals, position 2 of 5');
   });
 
   it('switches the texts with the language and takes overrides', () => {

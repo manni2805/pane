@@ -600,6 +600,25 @@ Selector: `pn-section-header` · not in `index.d.ts`; the API follows `component
 | Output | `showAllClick` | `output<void>()`; React `onShowAll: () => void` |
 | Slot | `[pnAction]` | `<ng-content select="[pnAction]">`; one action of its own, e.g. `<button pnButton pnAction variant="tinted" size="sm">` |
 
+### SortableList · addition of the package
+
+Selector: `pn-sortable-list` with `pn-sortable-row` · not in the specification 3.22.0; the API follows `components/SortableList.md`
+
+| Kind | Name | Type / note |
+|---|---|---|
+| Input | `header`, `footer` | `string`; rich content via `[pnHeader]` and `[pnFooter]` |
+| Input | `disabled` | `boolean` · `input(false, { transform: booleanAttribute })`; the order cannot be changed, the rows stay readable |
+| Output | `moved` | `output<PnSortMove>()`; `{ from, to }`, indexes of the rendered order: take the row out at `from`, put it in at `to` |
+
+`pn-sortable-row`:
+
+| Kind | Name | Type / note |
+|---|---|---|
+| Input | `title` (required) | `string`; also names the handle and is read out after a move |
+| Input | `subtitle` | `string` |
+| Input | `icon` | `IconName`; custom SVG via `<ng-content select="[pnIcon]">` |
+| Slot | `[pnValue]` | `<ng-content select="[pnValue]">` |
+
 ### CodeField · new in 3.22.0
 
 Selector: `pn-code-field` (wraps a `pn-text-field`) · not in `index.d.ts`; the API follows `components/CodeField.md`
