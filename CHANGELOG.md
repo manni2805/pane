@@ -8,6 +8,8 @@ The package version is independent of the version of the Pane specification it i
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-23
+
 ### Added
 
 - `PnSortableList` with `PnSortableRow` (`pn-sortable-list`, `pn-sortable-row`, `@manni2805/pane/sortable-list`): a list whose rows people put in another order – by dragging the handle at the end of a row, with the arrow keys, Home and End on it, or with the menu it opens on a tap. The app owns the order: `(moved)` reports `{ from, to }`, every move is read out, a sheet around the list scrolls at its edge, and `disabled` locks the order. New built-in texts `moveItem`, `moveUp`, `moveDown`, `moveToTop`, `moveToBottom` and `movedTo`; an app that provides `PN_TEXTS` without spreading `PN_TEXTS_DE` or `PN_TEXTS_EN` has to add them. The component is an addition of the package, not of the specification ([ADR-0015](docs/adr/0015-sortable-list-as-its-own-component.md)).
@@ -153,7 +155,8 @@ The package is the same as 0.2.0, which never reached npm: its release workflow 
 
 - Development dependencies: overrides in `pnpm-workspace.yaml` lift `webpack-dev-middleware` to 7.4.6 (GHSA-g84c-rxfj-3j2c), `minimatch` to 11.0.10 (GHSA-c859-jr93-m5j4, GHSA-3924-r96c-gp9w), `http-proxy-middleware` to 4.2.2 (GHSA-hvp5-3mrg-q5hg) and `terser` to 5.51.4 (GHSA-6jpm-p5cq-9q44); the lockfile lifts `cross-spawn` to 7.1.2 (Dependabot). The published package is not affected.
 
-[Unreleased]: https://github.com/manni2805/pane/compare/v0.3.0...develop
+[Unreleased]: https://github.com/manni2805/pane/compare/v0.4.0...develop
+[0.4.0]: https://github.com/manni2805/pane/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/manni2805/pane/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/manni2805/pane/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/manni2805/pane/compare/v0.1.0...v0.2.0
