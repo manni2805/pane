@@ -46,6 +46,6 @@
 
 - Behaviour: Vitest unit tests written first ([ADR-0005](../adr/0005-vitest-as-unit-test-runner.md)).
 - Appearance: Storybook stories, visual regression tests and axe checks in the pinned Playwright image.
-- Layout and input that jsdom cannot show (focus above the buttons of a sheet, wrapping labels, the caret while typing): Playwright tests on stories in the same image, `e2e/*.spec.ts`.
+- Layout and input that jsdom cannot show (focus above the buttons of a sheet, wrapping labels, the caret while typing, dragging a row): Playwright tests on stories in the same image, `e2e/*.spec.ts`.
 - Content Security Policy: every component story under `style-src 'self'` in the same image.
 - Tokens: generation and contrast are tested.

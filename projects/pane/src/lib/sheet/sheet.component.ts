@@ -108,7 +108,11 @@ export class PnSheetComponent {
   protected down(e: PointerEvent): void {
     if (!this.presented()) return;
     this.drag = { y: e.clientY, time: Date.now(), distance: 0 };
-    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    try {
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    } catch {
+      // The pointer is already gone; pulling still works on the grabber.
+    }
     this.panel()?.nativeElement.classList.add('pn-dragging');
   }
 

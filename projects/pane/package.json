@@ -1,6 +1,6 @@
 {
   "name": "@manni2805/pane",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Pane – the design system of a collection of self-hostable everyday apps, as an Angular library",
   "keywords": [
     "angular",
@@ -89,6 +89,7 @@
     "./sidebar": "./src/lib/sidebar/index.ts",
     "./skeleton": "./src/lib/skeleton/index.ts",
     "./slider": "./src/lib/slider/index.ts",
+    "./sortable-list": "./src/lib/sortable-list/index.ts",
     "./sparkline": "./src/lib/sparkline/index.ts",
     "./spinner": "./src/lib/spinner/index.ts",
     "./split-view": "./src/lib/split-view/index.ts",
