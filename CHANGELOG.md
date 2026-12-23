@@ -21,6 +21,10 @@ The package version is independent of the version of the Pane specification it i
 - `PnSheetComponent`: the grabber follows the finger even if the browser refuses to capture the pointer, e.g. because it is already gone. Before, the sheet threw a `NotFoundError` and moved without its dragging state. Tests of an app with jsdom 31.1 or newer, which has `setPointerCapture()`, no longer fail when they pull a sheet.
 - `PnMultiSelect`: options with labels of three or more lines no longer overlap once the list is long enough to scroll; every option keeps the height of its label. `components.css` has the fix, the classes are unchanged.
 
+### Security
+
+- Development: `domutils` 4.0.2 → 4.1.2 under `beasties` (Angular build), which fixes six advisories, two of them high (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr). `domutils` 2.8.0 stays under `pretty-error` (error output of the Storybook build): 2.x has no fixed release, and its parents do not run with 4.x. The published package contains neither and is unchanged.
+
 ## [0.3.0] - 2026-12-14
 
 ### Added
